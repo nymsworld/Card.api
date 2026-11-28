@@ -186,6 +186,24 @@
     .show-row p strong { color: #fff; }
     .show-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
     .show-links .panel-link { margin-top: 0; }
+    /* Our apps (/apps): one card per app, its download and web buttons below */
+    .app-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .app-tile {
+      display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 18px;
+      background: #fff; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(20, 10, 10, 0.06);
+    }
+    .app-head { display: flex; align-items: center; gap: 14px; }
+    .app-icon { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; overflow: hidden; background: var(--red); color: #fff; }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .app-icon svg { width: 30px; height: 30px; }
+    .app-head h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .app-tag { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+    .app-tile p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+    .app-links .btn { padding: 10px 18px; font-size: 0.95rem; }
+    .btn-soft { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { background: var(--tile); }
+    .app-links .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; box-shadow: none; }
     .page-empty { padding: 28px; text-align: center; color: var(--muted); background: var(--bg-soft); border-radius: 18px; }
     .arrivals { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 24px 18px; }
     @media (max-width: 640px) {
@@ -471,6 +489,7 @@
           <div class="nav-menu" id="menu-packs"><div class="nav-menu-box" id="menuBox-packs"></div></div></li>
         <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-app">App <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-app"><div class="nav-menu-box">
+            <a href="/apps"><span>Get our apps<span class="menu-sub">Downloads and links</span></span></a>
             <a href="https://demo.kantomisplay.cc" target="_blank" rel="noopener"><span>Demo site<span class="menu-sub">Try our shop app yourself</span></span></a>
             <div class="menu-sep"></div>
             <a href="/updates"><span>Developer's updates<span class="menu-sub">What's new in the app</span></span></a>
@@ -649,6 +668,37 @@
         </form>
       </div>
       <p class="page-more"><a href="/updates">Developer's updates →</a></p>
+    </section>
+    <section data-page="apps" data-title="Our apps" hidden>
+      <h1 class="page-title">Our apps</h1>
+      <p class="page-lead">Download our apps, or open them right in your browser.</p>
+      <!-- One .app-tile per app (owner's request, Nov 2026); more apps get added as their links are ready. A store
+           link that isn't ready yet keeps aria-disabled="true" (shown greyed out). -->
+      <div class="app-list">
+        <article class="app-tile">
+          <div class="app-head">
+            <span class="app-icon"><img src="/app-icons/misplay-collecting.png" width="64" height="64" alt=""></span>
+            <div><h2>Misplay Collecting</h2><span class="app-tag">Free · Web</span></div>
+          </div>
+          <p>Track your Pokémon, Magic and Yu-Gi-Oh! collection: every set, its value, folders that fill themselves, and a card scanner. No ads, nothing to buy.</p>
+          <div class="app-links">
+            <a class="btn btn-red" href="https://collect.kantomisplay.cc" target="_blank" rel="noopener">Open in browser</a>
+            <a class="btn btn-soft" href="#" aria-disabled="true">Google Play</a>
+            <a class="btn btn-soft" href="#" aria-disabled="true">App Store</a>
+          </div>
+        </article>
+        <article class="app-tile">
+          <div class="app-head">
+            <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <div><h2>Shop app demo</h2><span class="app-tag">Web</span></div>
+          </div>
+          <p>Try the app we built to run our shop: pricing, sales and inventory. Nothing you do is saved.</p>
+          <div class="app-links">
+            <a class="btn btn-red" href="https://demo.kantomisplay.cc" target="_blank" rel="noopener">Open the demo</a>
+          </div>
+        </article>
+      </div>
+      <p class="page-more"><a href="/updates">Developer's updates →</a> <a href="/beta">Request beta access →</a></p>
     </section>
     <section data-page="new-arrivals" data-title="New arrivals" hidden>
       <h1 class="page-title">Newest Illustration Rares in stock</h1>
