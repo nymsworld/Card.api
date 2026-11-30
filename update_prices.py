@@ -1789,15 +1789,16 @@ def update_condition_market(catalog, stock=()):
             write_condition_prices(old, catalog)
             return
 
-    # Cards on a shop's shelf now (the app's shop_stock_<shop>.json files) come first at any price, then
-    # stock-list and expensive cards by price, so the most expensive keep their data
+    # Cards on a shop's shelf now (the app's shop_stock_<shop>.json files) come first at any price (KMS's and GG's
+    # ahead of vendor shops', so a vendor listing every card can't push theirs out), then stock-list and expensive
+    # cards by price, so the most expensive keep their data
     on_shelf = set()
+    own_shelf = set()
     for path in glob.glob("shop_stock*.json"):
-        try:
-            with open(path, encoding="utf-8") as f:
-                on_shelf.update((json.load(f).get("cards") or {}).keys())
-        except (OSError, ValueError, AttributeError):
-            pass
+        ids = shop_stock_cards(path)
+        on_shelf.update(ids)
+        if os.path.basename(path) in OWN_SHOP_STOCK_FILES:
+            own_shelf.update(ids)
     wanted = {}  # TCGplayer product ID -> [(card ID, entry)]
     candidates = []
     for card_id, entry in catalog.items():
@@ -1809,10 +1810,10 @@ def update_condition_market(catalog, stock=()):
             continue
         shelf = card_id in on_shelf
         if shelf or market > CONDITION_MARKET_MIN or loose(product) in stocked:
-            candidates.append((not shelf, -market, card_id, entry, product[0]))
-    candidates.sort(key=lambda c: c[:3])
+            candidates.append((card_id not in own_shelf, not shelf, -market, card_id, entry, product[0]))
+    candidates.sort(key=lambda c: c[:4])
     cards = []
-    for _, _, card_id, entry, pid in candidates:
+    for _, _, _, card_id, entry, pid in candidates:
         if pid not in wanted and len(wanted) >= CONDITION_MARKET_MAX_PRODUCTS:
             continue
         wanted.setdefault(pid, []).append((card_id, entry))
@@ -1881,6 +1882,27 @@ def update_condition_market(catalog, stock=()):
     }, catalog)
 
 
+# KMS's and GG's own stock lists (every other shop_stock_*.json is a vendor shop's)
+OWN_SHOP_STOCK_FILES = ("shop_stock.json", "shop_stock_kms.json", "shop_stock_gg.json")
+
+
+def shop_stock_cards(path):
+    """The card IDs in a shop's stock list (shop_stock*.json, written by the shop app). Vendor shops save their own
+    file, so a broken or hostile one (bad JSON, the wrong shape, brackets nested thousands deep) is skipped with a
+    note naming it, never allowed to stop the price update for every shop."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            cards = json.load(f).get("cards")
+        if cards is None:
+            return set()
+        if not isinstance(cards, dict):
+            raise ValueError("'cards' isn't a list of card IDs")
+        return {str(card_id) for card_id in cards}
+    except Exception as e:  # also RecursionError and TypeError, which aren't ValueErrors
+        print(f"Skipped {path} (a shop's stock list that can't be read): {type(e).__name__}: {str(e)[:200]}")
+        return set()
+
+
 def normalize_id(card_id):
     """Same as the price page's normalizeId: case and leading zeros don't matter (MEP-023 = mep-23)."""
     return re.sub(r"-0+(?=\d)", "-", str(card_id).strip().lower())
@@ -1925,11 +1947,7 @@ def write_stock_catalog(catalog, market):
     their card file by the page."""
     wanted = set()
     for path in glob.glob("shop_stock*.json"):
-        try:
-            with open(path, encoding="utf-8") as f:
-                wanted.update(normalize_id(card_id) for card_id in (json.load(f).get("cards") or {}))
-        except (OSError, ValueError, AttributeError):
-            continue
+        wanted.update(normalize_id(card_id) for card_id in shop_stock_cards(path))
     market_prices = market.get("prices") or {}
     cards = {}
     for card_id, entry in catalog.items():
