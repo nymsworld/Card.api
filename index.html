@@ -1222,6 +1222,31 @@
       { code: 'HP', label: 'Heavily Played', percent: 50 },
       { code: 'DMG', label: 'Damaged', percent: 30 }
     ];
+
+    // Graded slabs (owner's request, Dec 2026): a grade is a condition code, never in CONDITIONS (the five condition
+    // buttons stay as they are). Code = grader + grade + an optional extra, letters and digits only, at most 8 (the
+    // stock list's check): PSA10, BGS95 (9.5), PSA1 (1), BGS10BL (Black Label), CGC10P (Pristine), PSA9OC (off-center),
+    // PSAA (Authentic). A slab is priced only by staff (conditionPrices[code]): no TCGplayer price, no percent.
+    // The shop app's grade picker (app/lib/grades.js) uses these lists.
+    var GRADING = {
+      graders: ['PSA', 'BGS', 'CGC', 'SGC', 'TAG', 'ACE'],
+      grades: ['10', '9.5', '9', '8.5', '8', '7.5', '7', '6.5', '6', '5.5', '5', '4.5', '4', '3.5', '3', '2.5', '2', '1.5', '1', 'A'],
+      extras: { BL: 'Black Label', P: 'Pristine', OC: 'OC', ST: 'ST', PD: 'PD', OF: 'OF', MC: 'MC', MK: 'MK' },
+      code: function (grader, grade, extra) {
+        return grader + (grade === 'A' ? 'A' : String(grade).replace('.', '')) + (extra || '');
+      }
+    };
+
+    // { code, label, short, graded: true, grader, grade, extra } for a grade code, else null
+    function parseGrade(code) {
+      var m = /^(PSA|BGS|CGC|SGC|TAG|ACE)(10|[1-9]5|[1-9]|A)(BL|P|OC|ST|PD|OF|MC|MK)?$/.exec(String(code || '').toUpperCase());
+      if (!m || (m[2] === 'A' && m[3])) return null;
+      var grade = m[2] === 'A' ? 'A' : m[2].length === 2 && m[2] !== '10' ? m[2].charAt(0) + '.5' : m[2];
+      var name = m[1] + ' ' + (grade === 'A' ? 'Authentic' : grade);
+      var extra = m[3] ? GRADING.extras[m[3]] : '';
+      return { code: m[0], label: name + (extra ? ' ' + extra : ''), short: name.replace(' Authentic', ' Auth') + (m[3] ? ' ' + m[3] : ''),
+        graded: true, grader: m[1], grade: grade, extra: m[3] || null };
+    }
     var html5QrScanner = null;
     var scannerStopping = Promise.resolve();
     var scanHandled = false;
@@ -1500,7 +1525,7 @@
       for (var i = 0; i < CONDITIONS.length; i++) {
         if (CONDITIONS[i].code === code) return CONDITIONS[i];
       }
-      return null;
+      return parseGrade(code);
     }
 
     // Same rounding as update_prices.py: round up from 30 cents, $1.00 minimum, except that a card under
@@ -1641,6 +1666,8 @@
     }
 
     function conditionSource(card, condition) {
+      // A graded slab: its staff price, else "Ask staff" (never the raw card's market price or a percent of it)
+      if (condition && condition.graded) return card.conditionPrices && card.conditionPrices[condition.code] != null ? 'staff' : null;
       if (onePrice(card)) {
         var set = card.conditionPrices && card.conditionPrices.price != null;
         if (set && !(card.rawMarket != null && card.marketAt && card.conditionPrices.updatedAt &&
@@ -1668,7 +1695,7 @@
       if (source === 'staff') {
         // A staff price typed as a market price (basis 'market', owner's request) goes through the store's price
         // rules each time, so it follows rule changes; older ones and exact store prices are used as they are
-        var code = onePrice(card) ? 'price' : condition && condition.percent !== 100 ? condition.code : 'NM';
+        var code = condition && condition.graded ? condition.code : onePrice(card) ? 'price' : condition && condition.percent !== 100 ? condition.code : 'NM';
         var staff = Number(card.conditionPrices[code]);
         return card.conditionPrices.basis && card.conditionPrices.basis[code] === 'market' ? storePrice(staff, card) : staff;
       }
@@ -1681,7 +1708,7 @@
     function priceForCondition(card, condition) {
       var price = conditionPrice(card, condition);
       if (price != null) return price;
-      return condition && card.rawMarket != null ? storePrice(card.rawMarket * condition.percent / 100, card) : 0;
+      return condition && !condition.graded && card.rawMarket != null ? storePrice(card.rawMarket * condition.percent / 100, card) : 0;
     }
 
     function setCondition(code) {
@@ -1697,14 +1724,18 @@
       currentCardData = card;
       // Overnumbered cards and Classic Collection cards are priced by condition
       var hasConditions = (card.conditionPricing || card.overnumbered) && !onePrice(card);
-      currentCondition = hasConditions ? (findCondition(conditionCode) || CONDITIONS[0]) : null;
+      // A graded slab's sticker (cond=PSA10...) shows that grade on any single, with or without conditions
+      var graded = !card.sealed && !card.bulk ? parseGrade(conditionCode) : null;
+      currentCondition = graded || (hasConditions ? (findCondition(conditionCode) || CONDITIONS[0]) : null);
       var price = conditionPrice(card, currentCondition);
       var source = conditionSource(card, currentCondition);
 
       var floorNote = '';
-      var conditionRaw = card.rawMarket != null && currentCondition ? card.rawMarket * currentCondition.percent / 100 : card.rawMarket;
+      var conditionRaw = graded ? null : card.rawMarket != null && currentCondition ? card.rawMarket * currentCondition.percent / 100 : card.rawMarket;
       if (price == null) {
-        floorNote = '<div class="floor-note">' + (currentCondition ? currentCondition.label + ' copies are' : card.sealed ? 'This item is' : 'This card is') + ' priced by staff · ask at the counter</div>';
+        floorNote = '<div class="floor-note">' + (graded ? 'This ' + esc(graded.label) + ' slab is' : currentCondition ? currentCondition.label + ' copies are' : card.sealed ? 'This item is' : 'This card is') + ' priced by staff · ask at the counter</div>';
+      } else if (graded) {
+        floorNote = '<div class="floor-note">Graded ' + esc(graded.label) + ' · priced by staff</div>';
       } else if (source === 'staff') {
         floorNote = '<div class="floor-note">' + (currentCondition ? currentCondition.label + ' · priced by staff' : 'Priced by staff') + '</div>';
       } else if (source === 'market') {
@@ -1720,10 +1751,12 @@
       var conditionHtml = '';
       if (currentCondition) {
         conditionHtml = '<div class="condition-picker"><div class="label">Condition</div><div class="condition-options">';
-        for (var i = 0; i < CONDITIONS.length; i++) {
+        // A slab shows only its grade (data-grade: the shop app opens its grade picker from it)
+        for (var i = 0; i < CONDITIONS.length && !graded; i++) {
           var c = CONDITIONS[i];
           conditionHtml += '<button class="condition-btn' + (c.code === currentCondition.code ? ' active' : '') + '" onclick="setCondition(\'' + c.code + '\')" title="' + c.label + '">' + c.code + '</button>';
         }
+        if (graded) conditionHtml += '<button class="condition-btn active" data-grade="' + graded.code + '" title="' + esc(graded.label) + '">' + esc(graded.short) + '</button>';
         conditionHtml += '</div></div>';
       }
 
@@ -1743,7 +1776,7 @@
             '<div class="set-info">' + esc((card.game && card.game !== 'Pokémon' ? card.game + ' · ' : '') + (card.setName || '') + (card.number ? ' · #' + card.number + numTotal : '')) + '</div>' +
             conditionHtml +
             '<div class="price-container">' +
-              '<div class="label">Store Price' + (currentCondition ? ' · ' + currentCondition.code : '') + '</div>' +
+              '<div class="label">Store Price' + (currentCondition ? ' · ' + esc(currentCondition.short || currentCondition.code) : '') + '</div>' +
               '<div class="price">' + (price == null ? 'Ask staff' : money(price)) + '</div>' +
               floorNote +
             '</div>' +
@@ -2351,10 +2384,12 @@
         if (typeof counts === 'number') counts = { '': counts };
         var hasConditions = (card.conditionPricing || card.overnumbered) && !onePrice(card);
         var conds = [];
-        CONDITIONS.concat([{ code: '', label: '' }]).forEach(function (c) {
+        // Graded slabs (PSA10...) after the conditions, each with its own price
+        var slabs = card.sealed ? [] : Object.keys(counts).map(parseGrade).filter(Boolean);
+        CONDITIONS.concat([{ code: '', label: '' }], slabs).forEach(function (c) {
           if (!(counts[c.code] > 0)) return;
-          var price = conditionPrice(card, hasConditions && c.code ? c : null);
-          conds.push({ code: c.code, label: c.label, qty: counts[c.code], price: price });
+          var price = conditionPrice(card, (hasConditions || c.graded) && c.code ? c : null);
+          conds.push({ code: c.code, label: c.label, short: c.short, qty: counts[c.code], price: price });
         });
         if (!conds.length) return;
         var prices = conds.map(function (c) { return c.price; }).filter(function (p) { return p != null; });
@@ -2426,7 +2461,7 @@
       if (row.item) return stockItemHtml(row);
       var card = row.card;
       var condHtml = row.conds.map(function (c) {
-        return '<div class="stock-cond"><span>' + (c.code ? c.code + ' ' : '') + '× ' + c.qty + '</span>' +
+        return '<div class="stock-cond"><span>' + (c.code ? esc(c.short || c.code) + ' ' : '') + '× ' + c.qty + '</span>' +
           '<span class="stock-cond-price">' + (c.price == null ? 'Ask staff' : money(c.price)) + '</span></div>';
       }).join('');
       var numTotal = card.printedTotal ? '/' + esc(card.printedTotal) : '';
