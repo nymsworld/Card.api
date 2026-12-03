@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T00:39:33.447Z",
+ "updatedAt": "2026-12-03T01:13:12.849Z",
  "featured": {
   "kind": "card",
   "id": "sm12-165",
@@ -246,22 +246,22 @@
   },
   {
    "kind": "card",
-   "id": "me55-144",
+   "id": "me55-139",
    "cond": "NM",
-   "name": "Meowth",
+   "name": "Alolan Meowth",
    "setName": "30th Celebration",
-   "number": "144",
+   "number": "139",
    "rarity": "Illustration Rare",
-   "price": 4,
+   "price": 3,
    "printedTotal": 128,
-   "image": "https://images.carddex.dev/cards/30c/30c-144--sm.webp",
-   "tcgUrl": "https://www.tcgplayer.com/product/714358"
+   "image": "https://images.carddex.dev/cards/30c/30c-139--sm.webp",
+   "tcgUrl": "https://www.tcgplayer.com/product/714360"
   }
  ],
  "singles": [
   {
    "name": "Pokémon",
-   "count": 811
+   "count": 814
   },
   {
    "name": "Japanese Pokémon",
