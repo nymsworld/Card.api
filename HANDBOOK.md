@@ -1,4 +1,4 @@
-Last updated: 2026-12-04 - covers commits up to 4cf4839d
+Last updated: 2026-12-05 - covers commits up to 1ef52f26
 
 # Card.api Recovery Handbook
 
@@ -41,7 +41,7 @@ How the other projects in `C:\Users\nmartin\Documents\GitHub` relate (from files
 | `publish_r2.py` | Uploads the `r2/` folder (huge Magic / Yu-Gi-Oh! price files, not kept in git) to the Cloudflare R2 bucket. Run by the workflow after part 12. |
 | `.github/workflows/daily_pricing.yml` | The only automation: runs the price update every night in 12 parts, commits results. |
 | `index.html` | The **price-check page** (about 140 KB, all its code inline). Loads prices from raw.githubusercontent.com and data.kantomisplay.cc. |
-| `home.html` | The shop's **homepage and its other pages** (contact, schedule, etc.), one file that draws the right page from the address. |
+| `home.html` | The shop's **homepage and its other pages** (contact, schedule, terms of service, privacy policy, etc.), one file that draws the right page from the address. The footer carries TCGplayer's credit line and links to Terms and Privacy. |
 | `functions/` | Cloudflare Pages "Functions" (small server code). `index.js` decides homepage vs price page for `/`. `contact.js`, `schedule.js`, `condition-guide.js`, `how-we-price.js`, `updates.js`, `feature-request.js`, `beta.js`, `new-arrivals.js`, `apps.js`, `terms.js`, `privacy.js` each just serve `home.html`. `lib/home.js` does the serving; `lib/security.js` adds security headers and redirects `*.pages.dev` addresses. |
 | `_headers` | Security rules sent with every file (what scripts/sites the page may load). When the page starts using a new outside site, add it here AND in `functions/lib/security.js` (they must match). |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Make the price page installable on a phone and open offline. Change `VERSION` in `sw.js` to make phones drop the old copy. |
@@ -131,6 +131,7 @@ Pull first, because the nightly job pushes to `main` constantly. Commits made by
 - **Run a new public vote**: add `vote-polls/<id>.json` per `vote-polls/README.md`, put pictures in `vote-img/<id>/`, set `vote-polls/current.json` to it. To close, set `"open": false`.
 - **Add a new outside website the page loads from**: add it to both `_headers` and `functions/lib/security.js`.
 - **Add a new website page**: add a `functions/<name>.js` like `contact.js` and make `home.html` draw it (look at how `apps.js` was added in commit `893a6f2c`).
+- **Change the terms of service or privacy policy** (kantomisplay.cc/terms and /privacy, for shops using the paid shop app): edit the `data-page="terms"` / `data-page="privacy"` sections in `home.html` and change their "Last updated" date. If a promise changes (price, late-payment grace period, how long data is kept), change the kms-app shop app to match, and email vendors 30 days ahead (section 15 of the terms says so).
 - **Make phones refresh the installed page**: bump `VERSION` in `sw.js`.
 
 ## 8. Automatic jobs
@@ -169,6 +170,7 @@ Other automatic commits (made by kms-app / other tools, not by a workflow here):
 - The `*.pages.dev` addresses should not be indexed or used; visitors are redirected to kantomisplay.cc, and `www.kantomisplay.cc` goes to kantomisplay.cc.
 - Pins on action versions in the workflow are deliberate; don't loosen them casually.
 - Other sibling apps depend on these file names and formats; renaming files breaks them.
+- The kms-app shop app links to `kantomisplay.cc/terms` and `/privacy`; don't rename those addresses. Keep TCGplayer's credit line ("This product uses TCGplayer data but is not endorsed or certified by TCGplayer.") in the footer: TCGplayer's API terms ask for it wherever its data is shown.
 - Sibling project rule (kms-collection's CLAUDE.md): several sessions may work in these folders at once: commit only your own files by path, and never force-push.
 
 ## 11. Glossary
@@ -189,6 +191,7 @@ Other automatic commits (made by kms-app / other tools, not by a workflow here):
 - **Service worker**: browser code that lets a website work offline.
 - **`[skip ci]`**: tells GitHub not to run automation on that commit.
 - **KMS / GG**: Kanto Misplay Society / the second shop in the stock files.
+- **Terms of service (ToS)**: the rules vendors agree to when paying for the shop app.
 
 ## 12. How to get help without an AI
 
@@ -196,6 +199,10 @@ Hire a **freelance web developer comfortable with Python and Cloudflare Pages / 
 
 ## Change log (auto-updated daily)
 
+- 2026-12-05:
+  - New website pages: **Terms of service** (kantomisplay.cc/terms) and **Privacy policy** (kantomisplay.cc/privacy) for shops using the shop app, served from `home.html` by new `functions/terms.js` and `functions/privacy.js`.
+  - The website footer now shows TCGplayer's credit line and links to those pages.
+  - The usual automatic nightly price updates, shop stock updates and homepage art-card refreshes ran (Dec 2-4); nothing to do.
 - 2026-12-04: Initial handbook written.
 
-Last commit covered: 4cf4839d
+Last commit covered: 1ef52f26
