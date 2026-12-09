@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 import time
 import json
 import math
+import statistics
+import zlib
 import requests
 
 from pokemon_cards import PokemonCards
@@ -283,6 +285,21 @@ CONDITION_MARKET_EVERY_HOURS = JUSTTCG_PLANS[JUSTTCG_PLAN]["every_hours"]
 # is ready before the switch is turned on.
 JUSTTCG_PRIVATE = os.environ.get("JUSTTCG_PRIVATE", "").strip() == "1"
 PRIVATE_MARKET_KEY = "condition_market.json"
+
+# Learned condition shares (owner's request, Dec 2026): for cards with no TCGplayer price for a condition, what cards
+# like them sell for in it, as a share of Near Mint, learned from the cards that do have one, instead of the flat
+# CONDITIONS percents. A small public table (condition_ratios.json: groups, never per-card prices), the derived
+# "aggregate valuations" JustTCG's terms (§7.1) allow on a paid plan only: written only with JUSTTCG_PLAN=starter, and
+# deleted when the plan isn't paid (the right to use JustTCG data ends with the subscription, §7.2), so the page goes
+# back to the flat percents. Groups: Near Mint price band x era (a regulation mark = 'modern', else 'older') x rarity
+# group; a group needs CONDITION_RATIO_MIN cards for a condition. The page's conditionShare (index.html) walks
+# CONDITION_RATIO_LOOKUP from the finest group to the coarsest: keep band / era / rarity / lookup the same there.
+# KMS Collection learns its own table the same way (kms-collection-data's scripts/cond-ratios.mjs), from free-plan data
+# only, and stops learning once this repo's plan is paid.
+CONDITION_RATIOS_FILE = "condition_ratios.json"
+CONDITION_RATIO_BANDS = [5, 20, 50, 200]
+CONDITION_RATIO_MIN = 12
+CONDITION_RATIO_LOOKUP = [[1, 1, 1], [1, 1, 0], [1, 0, 1], [1, 0, 0], [0, 0, 0]]
 # Bumped when the card choice or matching changes, so the next part 5 / all run fetches again at once
 # instead of keeping a week of prices picked the old way (2: stocked cards at any price, 1st Edition matched).
 CONDITION_MARKET_VERSION = 2
@@ -1757,11 +1774,132 @@ def write_condition_prices(data, catalog):
             prices[card_id] = clean
     data["prices"] = prices
     data["cleaned"] = counts
+    # Which plan fetched them: KMS Collection's data build stops learning from this file once it's a paid plan's
+    data["plan"] = JUSTTCG_PLAN
     with open(CONDITION_MARKET_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
     save_private_market()
     print(f"Condition prices: {len(prices)} cards usable ({counts['capped']} capped at a better condition, "
           f"{counts['outOfOrder']} out of order and {counts['stale']} stale left for staff)")
+    write_condition_ratios(prices, catalog, data.get("fetchedAt"))
+
+
+def condition_ratio_parts(entry):
+    """(band, era, rarity group) of a card for the learned shares. Must match conditionShare in index.html."""
+    nm = entry.get("rawMarket")
+    band = sum(1 for b in CONDITION_RATIO_BANDS if nm >= b)
+    era = "modern" if entry.get("mark") else "older"
+    r = re.sub(r"\s*reverse holo$", "", str(entry.get("rarity") or "").lower()).strip()
+    if "promo" in r:
+        rarity = "promo"
+    elif not r or r in ("common", "uncommon", "c", "u", "land", "token", "short print"):
+        rarity = "common"
+    elif r in ("rare", "holo rare", "rare holo", "r", "super rare"):
+        rarity = "rare"
+    else:
+        rarity = "high"
+    return [str(band), era, rarity]
+
+
+def condition_ratio_keys(parts):
+    return ["|".join(p if use[i] else "*" for i, p in enumerate(parts)) for use in CONDITION_RATIO_LOOKUP]
+
+
+def condition_ratio_samples(prices, catalog):
+    """[(card id, NM price, parts, { code: share })] for every card with a NM market price and condition prices."""
+    out = []
+    for card_id, cond in prices.items():
+        entry = catalog.get(card_id) or {}
+        nm = entry.get("rawMarket")
+        if entry.get("sealed") or not isinstance(nm, (int, float)) or nm <= 0:
+            continue
+        shares = {}
+        for code in JUSTTCG_CONDITIONS.values():
+            v = cond.get(code)
+            # Far above NM is a stale or mismatched entry, near zero a typo
+            if isinstance(v, (int, float)) and v > 0 and 0.01 <= v / nm <= 1.25:
+                shares[code] = min(1.0, v / nm)
+        if shares:
+            out.append((card_id, nm, condition_ratio_parts(entry), shares))
+    return out
+
+
+def robust_median(values):
+    """The median after dropping values outside 1.5 IQR of the quartiles (with 8 or more)."""
+    x = sorted(values)
+    if len(x) >= 8:
+        def q(p):
+            i = (len(x) - 1) * p
+            lo = int(i)
+            return x[lo] + (x[min(lo + 1, len(x) - 1)] - x[lo]) * (i - lo)
+        q1, q3 = q(0.25), q(0.75)
+        kept = [v for v in x if q1 - 1.5 * (q3 - q1) <= v <= q3 + 1.5 * (q3 - q1)]
+        x = kept or x
+    return statistics.median(x)
+
+
+def learn_condition_ratios(samples):
+    groups = {}
+    for _, _, parts, shares in samples:
+        for key in condition_ratio_keys(parts):
+            g = groups.setdefault(key, {})
+            for code, share in shares.items():
+                g.setdefault(code, []).append(share)
+    table = {}
+    for key in sorted(groups):
+        row = {code: [round(robust_median(v), 3), len(v)] for code, v in groups[key].items()
+               if len(v) >= CONDITION_RATIO_MIN}
+        if row:
+            table[key] = row
+    return table
+
+
+def condition_ratio_lookup(table, parts, code):
+    for key in condition_ratio_keys(parts):
+        if code in table.get(key, {}):
+            return table[key][code][0]
+    return None
+
+
+def write_condition_ratios(prices, catalog, fetched_at):
+    """condition_ratios.json on a paid plan; removed otherwise (see CONDITION_RATIOS_FILE). Prints how far the learned
+    shares and the flat percents are off on a fifth of the cards held out (median and mean, as a share of the price)."""
+    if JUSTTCG_PLAN == "free":
+        if os.path.exists(CONDITION_RATIOS_FILE):
+            os.remove(CONDITION_RATIOS_FILE)
+            print("Condition shares: removed (JustTCG's free plan doesn't allow derived prices)")
+        return
+    samples = condition_ratio_samples(prices, catalog)
+    flat = {"LP": 0.85, "MP": 0.70, "HP": 0.50, "DMG": 0.30}  # the page's CONDITIONS percents
+    held = lambda card_id: zlib.crc32(card_id.encode("utf-8")) % 5 == 0
+    train = learn_condition_ratios([s for s in samples if not held(s[0])])
+    check = {}
+    for code in flat:
+        learned_err, flat_err = [], []
+        for card_id, nm, parts, shares in samples:
+            if not held(card_id) or code not in shares:
+                continue
+            real = shares[code] * nm
+            share = condition_ratio_lookup(train, parts, code)
+            learned_err.append(abs(nm * (share if share is not None else flat[code]) - real) / real)
+            flat_err.append(abs(nm * flat[code] - real) / real)
+        if learned_err:
+            check[code] = {"cards": len(learned_err),
+                           "learned": round(statistics.median(learned_err) * 100, 1),
+                           "flat": round(statistics.median(flat_err) * 100, 1)}
+    # A condition whose learned shares don't beat its flat percent on the held-out cards keeps the flat percent
+    table = {}
+    for key, row in learn_condition_ratios(samples).items():
+        row = {code: v for code, v in row.items() if code in check and check[code]["learned"] < check[code]["flat"]}
+        if row:
+            table[key] = row
+    out = {"builtAt": datetime.now(timezone.utc).isoformat(), "fetchedAt": fetched_at, "samples": len(samples),
+           "min": CONDITION_RATIO_MIN, "bands": CONDITION_RATIO_BANDS, "lookup": CONDITION_RATIO_LOOKUP,
+           "table": table, "check": check}
+    with open(CONDITION_RATIOS_FILE, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+    print(f"Condition shares: {len(out['table'])} groups from {len(samples)} cards; median miss learned vs flat: " +
+          ", ".join(f"{k} {v['learned']}% vs {v['flat']}%" for k, v in check.items()))
 
 
 def private_market_store():

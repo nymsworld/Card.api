@@ -148,6 +148,8 @@ jobs:
             # JUSTTCG_PRIVATE: condition_market.json leaves the repo (once) and is never added back
             CM=condition_market.json
             if [ "$JUSTTCG_PRIVATE" = "1" ]; then git rm --cached -q --ignore-unmatch condition_market.json; CM=; fi
+            # Learned condition shares: written on a paid JustTCG plan, removed on the free one (update_prices.py)
+            if [ -f condition_ratios.json ]; then git add condition_ratios.json; else git rm --cached -q --ignore-unmatch condition_ratios.json; fi
             git add prices.json prices_*.json prices_version.json cards stock_catalog.json price_history.json $CM card_ids.json $(ls standard_reprints.json 2>/dev/null)
             git commit -m "Auto-update prices.json (part ${{ steps.part.outputs.part }}) [skip ci]" || exit 0
             if git pull --rebase && git push; then exit 0; fi

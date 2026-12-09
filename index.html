@@ -1479,12 +1479,14 @@
 
     var earlyStaffPrices = null;
     function startStaffPrices() {
+      loadConditionRatios();
       if (window.KMSApp) return;
       loadPriceRules();
       if (!earlyStaffPrices) earlyStaffPrices = fetch(CARD_FILES + 'condition_prices.json?v=' + Date.now()).catch(function () { return null; });
     }
     async function addConditionPrices(catalog, staffOnly) {
       var rules = window.KMSApp ? null : loadPriceRules();
+      var ratios = loadConditionRatios();
       await Promise.all([
         ['condition_prices.json', 'conditionPrices'],
         ['condition_market.json', 'conditionMarket', 'conditionMarketAt']
@@ -1511,6 +1513,7 @@
           } catch (e) {}
         }
       }));
+      await ratios;
       if (!window.KMSApp && isVendorShop(SHOP)) { await loadShopStaff(SHOP); applyShopStaff(catalog); }
       if (rules) {
         await rules;
@@ -1707,6 +1710,58 @@
     // Must match CONDITION_MARKET_MIN in update_prices.py.
     var CONDITION_GUESS_MAX = 50;
 
+    // Learned condition shares (condition_ratios.json, update_prices.py's write_condition_ratios; only there on a paid
+    // JustTCG plan): what cards like this one sell for in a condition, as a share of Near Mint, used in place of the
+    // CONDITIONS percent when a card has no price of its own for it. Groups: Near Mint price band x era x rarity group,
+    // finest first (update_prices.py's condition_ratio_parts / CONDITION_RATIO_LOOKUP: keep them the same).
+    var conditionRatios = null, conditionRatiosLoad = null;
+    function loadConditionRatios() {
+      if (!conditionRatiosLoad) conditionRatiosLoad = (async function () {
+        var endpoints = [
+          'https://raw.githubusercontent.com/nymsworld/Card.api/main/condition_ratios.json?v=' + Date.now(),
+          'https://cdn.jsdelivr.net/gh/nymsworld/Card.api@main/condition_ratios.json'
+        ];
+        for (var i = 0; i < endpoints.length; i++) {
+          try {
+            var res = await fetch(endpoints[i]);
+            if (res.status === 404) return; // not on a paid plan: the flat percents
+            if (!res.ok) continue;
+            var data = await res.json();
+            if (data && data.table) conditionRatios = data;
+            return;
+          } catch (e) {}
+        }
+      })();
+      return conditionRatiosLoad;
+    }
+    function learnedShare(card, code) {
+      var t = conditionRatios;
+      if (!t || !card || typeof card.rawMarket !== 'number') return null;
+      var bands = t.bands || [], band = 0;
+      while (band < bands.length && card.rawMarket >= bands[band]) band++;
+      var r = String(card.rarity || '').toLowerCase().replace(/\s*reverse holo$/, '').trim();
+      var rarity = /promo/.test(r) ? 'promo' : !r || /^(common|uncommon|c|u|land|token|short print)$/.test(r) ? 'common'
+        : /^(rare|holo rare|rare holo|r|super rare)$/.test(r) ? 'rare' : 'high';
+      var parts = [String(band), card.mark ? 'modern' : 'older', rarity];
+      var lookup = t.lookup || [];
+      for (var i = 0; i < lookup.length; i++) {
+        var row = t.table[parts.map(function (p, j) { return lookup[i][j] ? p : '*'; }).join('|')];
+        if (row && row[code]) return row[code][0];
+      }
+      return null;
+    }
+    // The share of Near Mint a condition's estimate uses (0.85 = 85%): learned when there is one, else the CONDITIONS
+    // percent; never more than the better condition's. The shop app shows it on its estimate warnings.
+    function conditionShare(card, condition) {
+      var share = 1;
+      for (var i = 1; i < CONDITIONS.length; i++) {
+        var learned = learnedShare(card, CONDITIONS[i].code);
+        share = Math.min(share, learned != null ? learned : CONDITIONS[i].percent / 100);
+        if (CONDITIONS[i].code === condition.code) return share;
+      }
+      return condition.percent / 100;
+    }
+
     // Where a card's price in a condition comes from: 'nm', 'staff' (set in the shop app),
     // 'market' (TCGplayer market for that condition), 'percent' (of Near Mint) or null (ask staff).
     // A staff price holds until it's changed, or until a TCGplayer fetch made after it has a solid
@@ -1753,7 +1808,7 @@
         return card.conditionPrices.basis && card.conditionPrices.basis[code] === 'market' ? storePrice(staff, card) : staff;
       }
       if (source === 'market') return storePrice(card.conditionMarket[condition.code], card);
-      if (source === 'percent') return storePrice(card.rawMarket * condition.percent / 100, card);
+      if (source === 'percent') return storePrice(card.rawMarket * conditionShare(card, condition), card);
       return null;
     }
 
@@ -1761,7 +1816,7 @@
     function priceForCondition(card, condition) {
       var price = conditionPrice(card, condition);
       if (price != null) return price;
-      return condition && !condition.graded && card.rawMarket != null ? storePrice(card.rawMarket * condition.percent / 100, card) : 0;
+      return condition && !condition.graded && card.rawMarket != null ? storePrice(card.rawMarket * conditionShare(card, condition), card) : 0;
     }
 
     function setCondition(code) {
@@ -1784,7 +1839,7 @@
       var source = conditionSource(card, currentCondition);
 
       var floorNote = '';
-      var conditionRaw = graded ? null : card.rawMarket != null && currentCondition ? card.rawMarket * currentCondition.percent / 100 : card.rawMarket;
+      var conditionRaw = graded ? null : card.rawMarket != null && currentCondition ? card.rawMarket * conditionShare(card, currentCondition) : card.rawMarket;
       if (price == null) {
         floorNote = '<div class="floor-note">' + (graded ? 'This ' + esc(graded.label) + ' slab is' : currentCondition ? currentCondition.label + ' copies are' : card.sealed ? 'This item is' : 'This card is') + ' priced by staff · ask at the counter</div>';
       } else if (graded) {
@@ -1798,7 +1853,8 @@
       } else if (conditionRaw != null && conditionRaw < MARKET_PRICE_UNDER) {
         floorNote = '<div class="floor-note">' + (currentCondition && currentCondition.percent !== 100 ? currentCondition.label + ' · ' : '') + 'Under 50¢ · market price</div>';
       } else if (currentCondition && currentCondition.percent !== 100) {
-        floorNote = '<div class="floor-note">' + currentCondition.label + ' · ' + currentCondition.percent + '% of Near Mint</div>';
+        floorNote = '<div class="floor-note">' + currentCondition.label + ' · ' + Math.round(conditionShare(card, currentCondition) * 100) + '% of Near Mint' +
+          (learnedShare(card, currentCondition.code) != null ? ', what cards like this sell for' : '') + '</div>';
       }
 
       var conditionHtml = '';

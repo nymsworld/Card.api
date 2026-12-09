@@ -50,6 +50,7 @@ How the other projects in `C:\Users\nmartin\Documents\GitHub` relate (from files
 | `cards/0.json ... N.json` | Price data split into small pieces so a scanned card can be looked up quickly (a "shard" per card ID). Generated. |
 | `price_history.json` | Price history over time. Generated. |
 | `condition_market.json`, `condition_prices.json` | Prices for worn conditions (LP/MP/HP/DMG). `condition_market.json` is generated from JustTCG data (once the `JUSTTCG_PRIVATE` variable is `1` it's no longer in this repo: it lives in a private R2 bucket, and the website asks kms-app's staff site for the card it shows); `condition_prices.json` holds values for specific cards (commits like "Condition prices: Pikachu (...)" edit it). |
+| `condition_ratios.json` | Learned condition shares: what cards like a given one sell for in each worn condition, as a share of Near Mint, by price band, era and rarity group (no per-card prices). The page's `conditionShare` uses them in place of the flat 85 / 70 / 50 / 30% for cards with no condition price of their own. Written by `update_prices.py` only when `JUSTTCG_PLAN=starter` (JustTCG allows derived prices on paid plans only) and deleted on the free plan; a condition the learned shares don't predict better than the flat percent keeps the flat percent. |
 | `price_rules.json` | The shop's pricing rule (percent, rounding, floors). Edited from the staff app (commit: "Update ..."); see "How we price" page. |
 | `shop_stock.json`, `shop_stock_kms.json`, `shop_stock_gg.json`, `stock_cards.csv`, `stock_catalog.json` | Which cards/products the shop(s) stock ("kms" = Kanto Misplay Society, "gg" = a second shop). `shop_stock_kms.json` is updated automatically from the staff app ("Update KMS shop stock", `[skip ci]`). `stock_catalog.json` is generated. |
 | `added_cards.json`, `standard_reprints.json` | Extra card lists used by the updater (cards added by hand; reprints in Standard). |
@@ -162,7 +163,7 @@ Other automatic commits (made by kms-app / other tools, not by a workflow here):
 
 ## 10. Rules and gotchas the owner set (from code comments and commit history; there is no CLAUDE.md here)
 
-- Price files are generated: never hand-edit `prices*.json`, `cards/`, `price_history.json`, `stock_catalog.json`, `condition_market.json`.
+- Price files are generated: never hand-edit `prices*.json`, `cards/`, `price_history.json`, `stock_catalog.json`, `condition_market.json`, `condition_ratios.json`.
 - The giant Magic/Yu-Gi-Oh! files must **not** go in git (they go to R2). `r2/` is ignored.
 - `prices_version.json` must be pushed only after the R2 upload finished (so it never names files that don't exist yet).
 - Keep `_headers` and `functions/lib/security.js` the same.
