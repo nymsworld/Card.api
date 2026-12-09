@@ -242,21 +242,47 @@ SHARD_COUNT = 128
 STOCK_CATALOG_FILE = "stock_catalog.json"
 HISTORY_DAYS = 8
 
-# TCGplayer market prices by condition (LP / MP / HP / DMG) from JustTCG's free API, for
+# TCGplayer market prices by condition (LP / MP / HP / DMG) from JustTCG's API, for
 # condition-priced cards: every one on a shop's shelf (shop_stock_<shop>.json) at any price first
 # (owner's request: a fixed percent of Near Mint was often wrong), then by price the stock list's
 # (stock_cards.csv) and every one over CONDITION_MARKET_MIN
 # (the price page's CONDITION_GUESS_MAX, above which a card with no data shows "Ask staff"; at or
 # below it the page falls back to a percent). Written to condition_market.json (only this script
-# writes it; staff prices from the app are in condition_prices.json and win over these). Free plan:
-# 100 requests/day, 1,000/month, 10/minute, 20 cards per request, so this runs once a week
-# (part 5 or all; 6.5 days so the nightly run on day 7 always catches it) for at most
-# CONDITION_MARKET_MAX_PRODUCTS TCGplayer products: at most 80 requests a week (~350 a month).
+# writes it; staff prices from the app are in condition_prices.json and win over these). Runs in part 5
+# or all, as often and for as many TCGplayer products as the JustTCG plan allows (JUSTTCG_PLANS).
 # Needs the JUSTTCG_API_KEY repo secret; without it this step is skipped.
 CONDITION_MARKET_FILE = "condition_market.json"
 CONDITION_MARKET_MIN = 50
-CONDITION_MARKET_MAX_PRODUCTS = 1600
-CONDITION_MARKET_EVERY_HOURS = 6.5 * 24
+
+# JustTCG's plans (justtcg.com/pricing, Dec 2026), picked with the repo variable JUSTTCG_PLAN (owner's request: moving
+# to a paid plan is one step; the API key stays the same on an upgrade, JustTCG's terms §9.4). Each run stays well
+# inside the plan's limits:
+#   free:    100 requests/day, 1,000/month, 10/minute, 20 cards a request. Once a week (6.5 days, so the nightly
+#            part 5 on day 7 always catches it), at most 1,600 products: 80 requests a week (~350 a month).
+#            Personal, non-commercial use only (terms §6).
+#   starter: $19/month. 1,000/day, 10,000/month, 50/minute, 100 cards a request. Every night (20 hours), at most
+#            8,000 products: 80 requests a night (~2,400 a month). Commercial use allowed (terms §7.1).
+JUSTTCG_PLANS = {
+    "free": {"batch": 20, "delay": 6.5, "max_products": 1600, "every_hours": 6.5 * 24},
+    "starter": {"batch": 100, "delay": 1.3, "max_products": 8000, "every_hours": 20},
+}
+JUSTTCG_PLAN = os.environ.get("JUSTTCG_PLAN", "").strip().lower() or "free"
+if JUSTTCG_PLAN not in JUSTTCG_PLANS:
+    print(f"JUSTTCG_PLAN '{JUSTTCG_PLAN}' isn't a known plan: using free")
+    JUSTTCG_PLAN = "free"
+CONDITION_MARKET_MAX_PRODUCTS = JUSTTCG_PLANS[JUSTTCG_PLAN]["max_products"]
+CONDITION_MARKET_EVERY_HOURS = JUSTTCG_PLANS[JUSTTCG_PLAN]["every_hours"]
+
+# JustTCG's prices kept private (owner's request, Dec 2026, A2b): its terms (§7.2) allow showing them to the people
+# using the website and app, but not publishing them as a dataset. With the repo variable JUSTTCG_PRIVATE=1,
+# condition_market.json lives in a private Cloudflare R2 bucket (secrets R2_PRIVATE_BUCKET, R2_PRIVATE_ACCESS_KEY_ID,
+# R2_PRIVATE_SECRET_ACCESS_KEY, with R2_ACCOUNT_ID; an R2 token for that bucket only), never in git, and the public
+# card files (cards/<n>.json, stock_catalog.json) carry none of its prices: the website asks the staff site for the
+# card it shows (kms-app's functions/api/site/condition) and the shop app for all of them (functions/api/condition),
+# both reading that bucket. Without the switch, a run that has those secrets also saves a copy there, so the bucket
+# is ready before the switch is turned on.
+JUSTTCG_PRIVATE = os.environ.get("JUSTTCG_PRIVATE", "").strip() == "1"
+PRIVATE_MARKET_KEY = "condition_market.json"
 # Bumped when the card choice or matching changes, so the next part 5 / all run fetches again at once
 # instead of keeping a week of prices picked the old way (2: stocked cards at any price, 1st Edition matched).
 CONDITION_MARKET_VERSION = 2
@@ -266,8 +292,8 @@ CONDITION_MARKET_VERSION = 2
 # if the price drops (mark_priced keeps the last run's flag), so printed condition stickers keep working.
 CONDITION_PICKER_MIN = 2
 JUSTTCG_URL = "https://api.justtcg.com/v1/cards"
-JUSTTCG_BATCH = 20
-JUSTTCG_DELAY = 6.5  # seconds between requests (10 per minute)
+JUSTTCG_BATCH = JUSTTCG_PLANS[JUSTTCG_PLAN]["batch"]
+JUSTTCG_DELAY = JUSTTCG_PLANS[JUSTTCG_PLAN]["delay"]  # seconds between requests (the plan's per-minute limit)
 JUSTTCG_CONDITIONS = {"Lightly Played": "LP", "Moderately Played": "MP", "Heavily Played": "HP", "Damaged": "DMG"}
 CONDITION_ORDER = ["LP", "MP", "HP", "DMG"]  # best to worst, after Near Mint
 # Inconclusive condition prices are left out, so the price page shows "Ask staff" for them:
@@ -1733,8 +1759,73 @@ def write_condition_prices(data, catalog):
     data["cleaned"] = counts
     with open(CONDITION_MARKET_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+    save_private_market()
     print(f"Condition prices: {len(prices)} cards usable ({counts['capped']} capped at a better condition, "
           f"{counts['outOfOrder']} out of order and {counts['stale']} stale left for staff)")
+
+
+def private_market_store():
+    """(boto3 client, bucket) for the private copy of condition_market.json (JUSTTCG_PRIVATE), or None without the
+    R2_PRIVATE_* secrets or boto3."""
+    names = ("R2_ACCOUNT_ID", "R2_PRIVATE_ACCESS_KEY_ID", "R2_PRIVATE_SECRET_ACCESS_KEY", "R2_PRIVATE_BUCKET")
+    if not all(os.environ.get(name) for name in names):
+        return None
+    try:
+        import boto3
+        from botocore.config import Config
+    except ImportError:
+        print("Condition prices: boto3 isn't installed, so the private copy can't be read or saved")
+        return None
+    s3 = boto3.client(
+        "s3",
+        endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+        aws_access_key_id=os.environ["R2_PRIVATE_ACCESS_KEY_ID"],
+        aws_secret_access_key=os.environ["R2_PRIVATE_SECRET_ACCESS_KEY"],
+        region_name="auto",
+        # R2 doesn't take the checksums newer boto3 adds to every upload by default (as in publish_r2.py)
+        config=Config(retries={"max_attempts": 5, "mode": "standard"},
+                      request_checksum_calculation="when_required", response_checksum_validation="when_required"),
+    )
+    return s3, os.environ["R2_PRIVATE_BUCKET"]
+
+
+def load_private_market():
+    """JUSTTCG_PRIVATE: puts the private copy in place of the local condition_market.json. True when it can be used
+    (also when the bucket has none yet and the local file, the last public one, is kept); False when it couldn't be
+    read, so the JustTCG step is skipped: a failed read never costs a new fetch or overwrites the saved prices."""
+    store = private_market_store()
+    if not store:
+        print("Condition prices: JUSTTCG_PRIVATE is on but the R2_PRIVATE_* secrets (or boto3) aren't there: skipped")
+        return False
+    s3, bucket = store
+    try:
+        s3.download_file(bucket, PRIVATE_MARKET_KEY, CONDITION_MARKET_FILE)
+        print("Condition prices: read the private copy")
+        return True
+    except Exception as e:
+        code = str(getattr(e, "response", {}).get("Error", {}).get("Code", ""))
+        if code in ("404", "NoSuchKey", "NotFound"):
+            print("Condition prices: no private copy yet: starting from " +
+                  ("the local file" if os.path.exists(CONDITION_MARKET_FILE) else "nothing"))
+            return True
+        print(f"Condition prices: couldn't read the private copy ({type(e).__name__}: {str(e)[:200]}): skipped")
+        return False
+
+
+def save_private_market():
+    """Saves condition_market.json to the private bucket when its secrets are there (with JUSTTCG_PRIVATE, the only
+    copy kept; without it, a copy so the bucket is ready before the switch is turned on). Never stops the run."""
+    store = private_market_store()
+    if not store:
+        return
+    s3, bucket = store
+    try:
+        s3.upload_file(CONDITION_MARKET_FILE, bucket, PRIVATE_MARKET_KEY,
+                       ExtraArgs={"ContentType": "application/json", "CacheControl": "private, no-store"})
+        print(f"Condition prices: saved the private copy ({bucket})")
+    except Exception as e:
+        print(f"Condition prices: couldn't save the private copy ({type(e).__name__}: {str(e)[:200]})"
+              + (": the next part 5 run fetches again" if JUSTTCG_PRIVATE else ""))
 
 
 def update_condition_market(catalog, stock=()):
@@ -1750,6 +1841,9 @@ def update_condition_market(catalog, stock=()):
     if not key:
         print("Condition prices: no JUSTTCG_API_KEY, skipped")
         return
+    if JUSTTCG_PRIVATE and not load_private_market():
+        return
+    print(f"Condition prices: JustTCG {JUSTTCG_PLAN} plan; {'private' if JUSTTCG_PRIVATE else 'public'} file")
     try:
         with open(CONDITION_MARKET_FILE, encoding="utf-8") as f:
             old = json.load(f)
@@ -1898,12 +1992,14 @@ def write_card_shards(catalog):
     """The price page's fast path: prices.json split into SHARD_COUNT small files (cards/<n>.json), so a
     customer's scan downloads one ~30 KB file instead of every card. TCGplayer condition prices
     (condition_market.json) are included; staff condition prices change any time, so the page still
-    reads condition_prices.json (small) live."""
-    try:
-        with open(CONDITION_MARKET_FILE, encoding="utf-8") as f:
-            market = json.load(f)
-    except (OSError, ValueError):
-        market = {}
+    reads condition_prices.json (small) live. With JUSTTCG_PRIVATE they're left out (the page asks the staff site)."""
+    market = {}
+    if not JUSTTCG_PRIVATE:
+        try:
+            with open(CONDITION_MARKET_FILE, encoding="utf-8") as f:
+                market = json.load(f)
+        except (OSError, ValueError):
+            market = {}
     market_prices = market.get("prices") or {}
     shards = [{} for _ in range(SHARD_COUNT)]
     for card_id, entry in catalog.items():

@@ -1458,6 +1458,25 @@
     // staffOnly: just condition_prices.json (the small card files already include the market ones).
     // startStaffPrices(): starts condition_prices.json and price_rules.json alongside a card's own file, so a
     // scanned card's price waits for one round of downloads less; addConditionPrices takes the download started.
+    // TCGplayer's condition prices are JustTCG's: once its terms' switch is on (update_prices.py's JUSTTCG_PRIVATE)
+    // they're in none of this repo's files, and the card being shown gets them from the staff site (kms-app's
+    // functions/api/site/condition), a few cards at a time. A card that already has them (the files still public,
+    // or the shop app, which keeps all of them) doesn't ask; a slow answer never holds up the price.
+    var CONDITION_API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8788' : 'https://kms-staff.pages.dev') + '/api/site/condition';
+    async function addPrivateMarket(card) {
+      if (window.KMSApp || !card || !card.id || card.sealed || card.conditionMarket || !(card.conditionPricing || card.overnumbered)) return;
+      try {
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 2500);
+        var res = await fetch(CONDITION_API + '?ids=' + encodeURIComponent(card.id), ctrl ? { signal: ctrl.signal } : undefined);
+        if (timer) clearTimeout(timer);
+        if (!res.ok) return;
+        var data = await res.json();
+        var found = data.prices && data.prices[card.id];
+        if (found) { card.conditionMarket = found; card.conditionMarketAt = data.fetchedAt || null; }
+      } catch (e) {}
+    }
+
     var earlyStaffPrices = null;
     function startStaffPrices() {
       if (window.KMSApp) return;
@@ -1874,6 +1893,7 @@
         }
 
         if (!card.id) card.id = targetId;
+        await addPrivateMarket(card);
         displayCard(card, conditionCode);
       } catch (err) {
         container.innerHTML = '<div class="error">' + esc(err.message) + '<br><br><button class="btn btn-link" onclick="location.reload()">Tap to Retry</button></div>';
