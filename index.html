@@ -195,7 +195,6 @@
   <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Card pictures: connect early, so the picture of a scanned card starts sooner -->
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
-  <link rel="preconnect" href="https://images.carddex.dev">
   <link rel="preconnect" href="https://tcgplayer-cdn.tcgplayer.com">
   <style>
     /* Montserrat (SIL Open Font License), kept on this site so visitors' browsers don't contact Google */
@@ -350,7 +349,7 @@
       margin: 0 auto 0.85rem auto;
       /* A card-shaped placeholder until the picture arrives (it can take seconds), so the name, price and
          buttons don't jump down when it does; once loaded (or failed) the picture keeps its own shape.
-         342 x 470 is the card pictures' own size (images.carddex.dev; TCGplayer's are within a pixel or two).
+         342 x 470 is the card pictures' own size (TCGplayer's are within a pixel or two of it).
          It looks like a blank card: a soft sheen, an inner frame where a card's border is (the inset shadows,
          covered by the picture once it's in) and a slow shine across it. CSS only: nothing to download, and
          the shine stops once the picture is in (or with reduce motion). */

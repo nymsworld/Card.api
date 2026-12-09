@@ -13,7 +13,7 @@ Customers use the website; staff use the separate shop app (kms-app), which read
 ## 2. Big-picture map
 
 ```
- TCGplayer data (tcgcsv.com)   Pokemon card API (api.carddex.dev)   JustTCG (condition prices)
+ TCGplayer data (tcgcsv.com)   TCGdex (api.tcgdex.net)              JustTCG (condition prices)
             \                          |                                /
              +--------- update_prices.py (Python, run by GitHub Actions nightly, 12 parts) ---------+
                                          |                                                         |
@@ -53,6 +53,7 @@ How the other projects in `C:\Users\nmartin\Documents\GitHub` relate (from files
 | `price_rules.json` | The shop's pricing rule (percent, rounding, floors). Edited from the staff app (commit: "Update ..."); see "How we price" page. |
 | `shop_stock.json`, `shop_stock_kms.json`, `shop_stock_gg.json`, `stock_cards.csv`, `stock_catalog.json` | Which cards/products the shop(s) stock ("kms" = Kanto Misplay Society, "gg" = a second shop). `shop_stock_kms.json` is updated automatically from the staff app ("Update KMS shop stock", `[skip ci]`). `stock_catalog.json` is generated. |
 | `added_cards.json`, `standard_reprints.json` | Extra card lists used by the updater (cards added by hand; reprints in Standard). |
+| `pokemon_cards.py`, `card_ids.json` | Where the English Pokémon cards of parts 1-4 (and Standard legality) come from: TCGplayer's data plus TCGdex. `card_ids.json` keeps every card's ID by TCGplayer product (frozen from prices.json when carddex was dropped, Dec 2026), so IDs printed on stickers never change; new cards get `<set>-<number>` and are added to it by the nightly job. Never edit or renumber an ID there. |
 | `home_kms.json`, `home_kms_cards.json` | Homepage settings (featured item, socials, contact, store link) and the 12 art cards shown. Auto-committed by the staff app ("Website homepage settings/cards"). |
 | `dev_updates.json` | Developer's updates posts shown on /updates (currently none). |
 | `vote-polls/`, `vote-img/`, `vote.html` | The "vote on our new look" feature (`kantomisplay.cc/vote`). Each vote is one JSON file; `vote-polls/README.md` explains the format. `current.json` picks the active vote. Votes themselves are stored in a database in kms-app's Cloudflare setup (table `site_votes`), not here. |
@@ -68,7 +69,8 @@ How the other projects in `C:\Users\nmartin\Documents\GitHub` relate (from files
 | **GitHub** (user/org `nymsworld`, repo `Card.api`) | Holds the code AND the price data; runs the nightly job (Actions); serves price files via raw.githubusercontent.com | Repo secrets: `JUSTTCG_API_KEY`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (Settings > Secrets and variables > Actions) | Lose GitHub access = lose the site's data feed. Keep recovery codes for 2-factor. Keep a local clone (this folder) as backup. |
 | **Cloudflare** | Hosts the website (Pages), the domains/DNS for kantomisplay.cc, and the R2 bucket (`kms-card-data`, public at data.kantomisplay.cc) | R2 access key pair (made in Cloudflare > R2 > API tokens, "Object Read & Write" on that bucket only) | Create a new R2 token and update the four R2 secrets in GitHub. If the Pages project is lost, recreate it and point it at the GitHub repo (see below). |
 | **JustTCG** (api.justtcg.com) | Paid/limited API giving worn-condition prices | `JUSTTCG_API_KEY` in GitHub secrets | Without it the condition step is simply skipped; get a new key from their site and replace the secret. |
-| **tcgcsv.com / TCGplayer data, api.carddex.dev** | Free sources of card lists and market prices | none | If one is down the nightly part may fail; retry later. |
+| **tcgcsv.com / TCGplayer data** | Free source of card lists, market prices and card pictures | none | If it is down the nightly part may fail; retry later. |
+| **TCGdex** (api.tcgdex.net) | Free, MIT-licensed Pokémon card data: artists, regulation marks, Standard legality, card kinds and game text, matched to TCGplayer's cards by set + number (`pokemon_cards.py`). Replaced api.carddex.dev in Dec 2026. | none | If it is down, parts 1-4 stop without changing prices.json, and Standard legality is kept from the last run; retry later. |
 | **Cloudflare Turnstile** | Bot check on forms (`challenges.cloudflare.com` allowed in headers) | Keys unsure (likely in the kms-app/Cloudflare settings) | Unsure. |
 | **Domain kantomisplay.cc** | The shop's address | registrar login: unsure which registrar | Keep registrar login safe; unsure otherwise. |
 
@@ -123,7 +125,7 @@ Pull first, because the nightly job pushes to `main` constantly. Commits made by
 ## 7. Everyday tasks
 
 - **Change the shop's pricing rule**: edit `price_rules.json` (or use the staff app, which commits it). The page and next nightly run use it. Explanation of fields is in `update_prices.py` comments near "price_rules" (unsure of exact location; search for `price_rules`).
-- **Add a card to the stocked list by hand**: add its ID to `SINGLE_CARD_IDS` near the top of `update_prices.py` (Pokemon TCG IDs like `sv5-114`), commit, then run workflow part 1 manually (see section 8).
+- **Add a card to the stocked list by hand**: add its ID to `SINGLE_CARD_IDS` near the top of `update_prices.py` (card IDs as in prices.json, like `sv5-114`), commit, then run workflow part 1 manually (see section 8).
 - **Add a card by an artist / a whole set**: edit the lists at the top of `update_prices.py` (`ARTISTS`, `ALL_CARD_SETS`, `ALL_HOLO_SETS`, `CONDITION_PRICING_SETS`).
 - **Set a specific card's condition prices**: edit `condition_prices.json` (see recent "Condition prices: ..." commits for the pattern).
 - **Update the homepage featured item / art cards / socials**: `home_kms.json`, `home_kms_cards.json` (normally written automatically by the staff app).

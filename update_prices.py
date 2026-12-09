@@ -10,15 +10,19 @@ import json
 import math
 import requests
 
+from pokemon_cards import PokemonCards
+
 PAGE_SIZE = 250
 REQUEST_DELAY = 1.5  # seconds between requests, to stay under the API's rate limit
 MAX_RETRIES = 6
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
-API_BASE = "https://api.carddex.dev/compat/pokemontcg/v2"
-CARD_FIELDS = "id,name,number,set,tcgplayer,images,rarity,supertype,subtypes,regulationMark"
+# English Pokémon cards (the rarity, single, whole-set, holo, overnumbered and artist steps, and Standard legality)
+# come from pokemon_cards.py: TCGplayer's data (tcgcsv.com) for the cards, prices and pictures, TCGdex for artists,
+# regulation marks, legality and kinds. Their IDs are kept in card_ids.json, so they never change (owner, Dec 2026:
+# api.carddex.dev is no longer used).
 
-# Rarities pulled from the Pokemon TCG API (Scarlet & Violet + Mega Evolution only)
+# Rarities stocked in full (Scarlet & Violet + Mega Evolution only)
 RARITY_QUERIES = ["Double Rare", "ACE SPEC Rare"]
 
 # Individual cards stocked by request (a reverse holo entry is added when one exists)
@@ -46,8 +50,7 @@ OVERNUMBERED_SERIES = ["Scarlet & Violet", "Mega Evolution"]
 # reprints keep their original numbers (e.g. Magikarp 203 in a 30-card set)
 OVERNUMBERED_SKIP_SETS = ["svp", "me55c"]
 
-# Black Star Promo sets pulled straight from TCGplayer's data via tcgcsv.com
-# (the Pokemon TCG API is missing many SV promos and has no Mega Evolution promos)
+# Black Star Promo sets pulled straight from TCGplayer's data via tcgcsv.com (their own svp- / mep- IDs)
 TCGCSV_BASE = "https://tcgcsv.com/tcgplayer/3"
 # tcgcsv.com blocks requests that don't name the app sending them
 TCGCSV_HEADERS = {"User-Agent": "KantoMisplaySociety-PriceSync/1.0"}
@@ -156,10 +159,10 @@ R2_FILES = {"Magic: The Gathering": ["prices_magic_all_1.json", "prices_magic_al
             "Yu-Gi-Oh!": ["prices_yugioh_all_1.json"]}
 
 # Every English card by these illustrators, in every printing TCGplayer prices (regular, holo,
-# reverse holo, 1st Edition, Unlimited...), from the Pokémon card API's artist field. Names must be
+# reverse holo, 1st Edition, Unlimited...), from TCGdex's artist (illustrator) field. Names must be
 # spelled as printed on the cards; each run logs how many cards each name found.
 ARTISTS = ["Mitsuhiro Arita", "Ken Sugimori", "Shinji Kanda", "Yuka Morii", "Kagemaru Himeno", "Tomokazu Komiya"]
-# The card API's printing names: the first one a card has is its main entry (plain ID); reverse holos
+# TCGplayer's printing names (as price keys): the first one a card has is its main entry (plain ID); reverse holos
 # get -reverse like everywhere else; the rest get a suffix and a label, e.g. base1-4-1st-edition-holofoil
 PRINTING_ORDER = ["holofoil", "normal", "unlimitedHolofoil", "unlimited", "1stEditionHolofoil", "1stEditionNormal", "1stEdition"]
 PRINTING_LABELS = {
@@ -293,8 +296,16 @@ PARTS = {
     "12": "Every Magic: The Gathering and Yu-Gi-Oh! single, published to Cloudflare R2 (not git)",
 }
 
-_tcgcsv_groups = None
-_tcgcsv_prices = {}
+_cards = None
+
+
+def cards():
+    """The English Pokémon cards (pokemon_cards.py), read as the steps ask for them."""
+    global _cards
+    if _cards is None:
+        _cards = PokemonCards(get_json, REQUEST_DELAY, os.environ.get("CARD_SOURCE_CACHE"))
+        _cards.reserve(read_catalog())  # new cards never take an ID prices.json already has
+    return _cards
 
 
 # Cards whose market price is under this show it as is, to the cent, with no rounding or $1.00 floor (owner's
@@ -343,29 +354,6 @@ def get_json(url, headers=None):
     raise RuntimeError(f"Could not fetch {url}: {error}")
 
 
-def fetch_cards(query, fields=CARD_FIELDS):
-    """Returns every card matching a Pokemon TCG API search, across all pages."""
-    cards = []
-    page = 1
-
-    while True:
-        url = f"{API_BASE}/cards?q={query}&page={page}&pageSize={PAGE_SIZE}&select={fields}"
-        data = get_json(url)
-        page_cards = data.get("data", [])
-        if not page_cards:
-            break
-        cards.extend(page_cards)
-
-        if page * PAGE_SIZE >= data.get("totalCount", 0):
-            break
-
-        page += 1
-        time.sleep(REQUEST_DELAY)
-
-    time.sleep(REQUEST_DELAY)
-    return cards
-
-
 def market_price(card, variants):
     prices = card.get("tcgplayer", {}).get("prices", {})
     for variant in variants:
@@ -378,8 +366,8 @@ def has_variant(card, variant):
     return variant in card.get("tcgplayer", {}).get("prices", {})
 
 
-# Card kinds (an entry's "kind", Pokémon cards only; the stock lists' "Card type" filter): from the card API's
-# supertype / subtypes or TCGplayer's "Card Type" ("Trainer - Supporter", "Fire", "Special Multi Energy")
+# Card kinds (an entry's "kind", Pokémon cards only; the stock lists' "Card type" filter): from TCGdex's
+# category / trainer and energy type (as supertype / subtypes) or TCGplayer's "Card Type" ("Trainer - Supporter", "Fire", "Special Multi Energy")
 TRAINER_KINDS = {"item": "Item", "supporter": "Supporter", "stadium": "Stadium", "pokemon tool": "Pokémon Tool",
                  "pokémon tool": "Pokémon Tool", "technical machine": "Pokémon Tool"}
 
@@ -407,8 +395,34 @@ def tcgplayer_kind(card_type):
     return "Pokémon"  # the Pokémon's type: Fire, Water, Colorless...
 
 
-def add_card(catalog, card, raw_market, card_id=None, reverse=False):
+_listed = None  # (product ID, printing kind) -> its ID in prices.json at the start of the run
+
+
+def listed_elsewhere(card_id, card, kind):
+    """True when a card that's new to prices.json is already listed under another ID (a tcg- entry from the stock
+    list, a whole set, the variants...): that ID stays the only one, so its stickers keep working and the other
+    steps don't drop it as "listed another way"."""
+    global _listed
+    if _listed is None:
+        previous = read_catalog()
+        _listed = {"ids": set(previous), "products": {}}
+        for k, v in previous.items():
+            key = entry_product_key(k, v)
+            if key:
+                _listed["products"].setdefault(key, k)
+    if card_id in _listed["ids"]:
+        return False
+    match = re.search(r"/product/(\d+)", card.get("tcgplayer", {}).get("url", ""))
+    other = match and _listed["products"].get((match.group(1), kind))
+    return bool(other) and other != card_id
+
+
+def add_card(catalog, card, raw_market, card_id=None, reverse=False, kind=None):
+    """Adds a card's entry; False (and nothing added) when it's new and already listed under another ID."""
     card_id = card_id or card.get("id")
+    kind = kind or ("reverse" if reverse else "1st" if "-1st-edition" in card_id else "base")
+    if listed_elsewhere(card_id, card, kind):
+        return False
     name = card.get("name")
     rarity = card.get("rarity") or "Single"
     if reverse:
@@ -427,7 +441,8 @@ def add_card(catalog, card, raw_market, card_id=None, reverse=False):
         "image": card.get("images", {}).get("small", ""),
         "tcgUrl": card.get("tcgplayer", {}).get("url", "https://www.tcgplayer.com")
     }
-    kind = api_kind(card)
+    cards().remember(card)  # its ID stays the same from now on (card_ids.json)
+    kind = api_kind(card) or tcgplayer_kind(card.get("cardType"))
     if kind:
         entry["kind"] = kind
     if card.get("regulationMark"):
@@ -438,40 +453,13 @@ def add_card(catalog, card, raw_market, card_id=None, reverse=False):
     if entry.get("overnumbered") or card.get("set", {}).get("id") in CONDITION_PRICING_SETS:
         entry["conditionPricing"] = True
     catalog[card_id] = entry
+    return True
 
 
 def add_reverse_holo(catalog, card):
     if has_variant(card, "reverseHolofoil"):
         add_card(catalog, card, market_price(card, ["reverseHolofoil"]),
                  card_id=f"{card['id']}-reverse", reverse=True)
-
-
-def tcgplayer_reverse_price(card):
-    """Looks up a card's reverse holo price straight from TCGplayer's data, for
-    cards where the Pokemon TCG API is missing it. Returns None if there isn't one."""
-    global _tcgcsv_groups
-    match = re.search(r"/product/(\d+)", card.get("tcgplayer", {}).get("url", ""))
-    if not match:
-        return None
-
-    if _tcgcsv_groups is None:
-        groups = get_json(f"{TCGCSV_BASE}/groups", headers=TCGCSV_HEADERS).get("results", [])
-        # "SV: White Flare" / "SV08: Surging Sparks" -> "white flare" / "surging sparks"
-        _tcgcsv_groups = {g["name"].split(": ", 1)[-1].lower(): g["groupId"] for g in groups}
-
-    group_id = _tcgcsv_groups.get(card.get("set", {}).get("name", "").lower())
-    if not group_id:
-        return None
-
-    if group_id not in _tcgcsv_prices:
-        rows = get_json(f"{TCGCSV_BASE}/{group_id}/prices", headers=TCGCSV_HEADERS).get("results", [])
-        _tcgcsv_prices[group_id] = rows
-        time.sleep(REQUEST_DELAY)
-
-    for row in _tcgcsv_prices[group_id]:
-        if row["productId"] == int(match.group(1)) and row.get("subTypeName") == "Reverse Holofoil":
-            return row.get("marketPrice")
-    return None
 
 
 def is_overnumbered(card):
@@ -488,9 +476,8 @@ def is_overnumbered(card):
 def fetch_rarity(catalog, rarity):
     print(f"Fetching live prices for all {rarity} cards...")
     count = 0
-    for card in fetch_cards(f'rarity:"{rarity}"'):
-        series = card.get("set", {}).get("series", "")
-        if "Scarlet" not in series and "Mega" not in series:
+    for card in cards().cards_in_series(OVERNUMBERED_SERIES):
+        if card.get("rarity") != rarity:
             continue
         add_card(catalog, card, market_price(card, ["holofoil", "normal", "reverseHolofoil"]))
         count += 1
@@ -499,27 +486,20 @@ def fetch_rarity(catalog, rarity):
 
 def fetch_singles(catalog):
     print("Fetching live prices for individual cards...")
-    query = " OR ".join(f"id:{card_id}" for card_id in SINGLE_CARD_IDS)
-    cards = fetch_cards(query)
-    for card in cards:
+    singles = cards().cards_by_id(SINGLE_CARD_IDS)
+    for card in singles:
         add_card(catalog, card, market_price(card, ["holofoil", "normal", "reverseHolofoil"]))
-        if has_variant(card, "reverseHolofoil"):
-            add_reverse_holo(catalog, card)
-        else:
-            # e.g. Hilda 084/086: TCGplayer sells a reverse holo the API doesn't list
-            reverse_price = tcgplayer_reverse_price(card)
-            if reverse_price is not None:
-                add_card(catalog, card, reverse_price, card_id=f"{card['id']}-reverse", reverse=True)
+        add_reverse_holo(catalog, card)
 
-    found = set(card["id"] for card in cards)
+    found = set(card["id"] for card in singles)
     missing = [card_id for card_id in SINGLE_CARD_IDS if card_id not in found]
-    print(f"Synced {len(cards)} individual cards" + (f" (not found: {', '.join(missing)})" if missing else ""))
+    print(f"Synced {len(singles)} individual cards" + (f" (not found: {', '.join(missing)})" if missing else ""))
 
 
 def fetch_all_holos(catalog, set_id):
     print(f"Fetching live prices for every holo and reverse holo in {set_id}...")
     holos = reverses = 0
-    for card in fetch_cards(f"set.id:{set_id}"):
+    for card in cards().cards_in_set(set_id):
         if has_variant(card, "holofoil"):
             add_card(catalog, card, market_price(card, ["holofoil"]))
             holos += 1
@@ -531,16 +511,15 @@ def fetch_all_holos(catalog, set_id):
 
 def fetch_all_cards(catalog, set_id):
     print(f"Fetching live prices for every card in {set_id}...")
-    cards = fetch_cards(f"set.id:{set_id}")
-    for card in cards:
+    set_cards = cards().cards_in_set(set_id)
+    for card in set_cards:
         add_card(catalog, card, market_price(card, ["holofoil", "normal", "reverseHolofoil"]))
-    print(f"Synced {len(cards)} cards from {set_id}")
+    print(f"Synced {len(set_cards)} cards from {set_id}")
 
 
 def overnumbered_sets(part):
     """Splits the overnumbered sets between parts 2, 3 and 4 (or returns all of them)."""
-    sets = get_json(f"{API_BASE}/sets?pageSize=250").get("data", [])
-    time.sleep(REQUEST_DELAY)
+    sets = [s for s in cards().sets()]
     sets = [s for s in sets if s.get("series") in OVERNUMBERED_SERIES and s.get("id") not in OVERNUMBERED_SKIP_SETS]
     sets.sort(key=lambda s: s.get("releaseDate", ""))
 
@@ -554,7 +533,7 @@ def fetch_overnumbered(catalog, part):
     print("Fetching live prices for overnumbered cards...")
     for card_set in overnumbered_sets(part):
         count = 0
-        for card in fetch_cards(f"set.id:{card_set['id']}"):
+        for card in cards().cards_in_set(card_set["id"]):
             if is_overnumbered(card):
                 add_card(catalog, card, market_price(card, ["holofoil", "normal", "reverseHolofoil"]))
                 count += 1
@@ -1058,12 +1037,12 @@ def fetch_artists(catalog, existing):
     stocked = {entry_product_key(k, v) for k, v in existing.items() if is_stock_entry(k, v)} - {None}
     print("Fetching live prices for cards by " + ", ".join(ARTISTS) + "...")
     for artist in ARTISTS:
-        cards = fetch_cards(f'artist:"{artist}"')
-        if not cards:
+        artist_cards = cards().cards_by_artist(artist)
+        if not artist_cards:
             print(f"  WARNING: no cards found for {artist} (check the spelling on the cards)")
             continue
         entries = 0
-        for card in cards:
+        for card in artist_cards:
             prices = card.get("tcgplayer", {}).get("prices", {})
             main = next((p for p in PRINTING_ORDER if p in prices), None)
             match = re.search(r"/product/(\d+)", card.get("tcgplayer", {}).get("url", ""))
@@ -1081,14 +1060,16 @@ def fetch_artists(catalog, existing):
                     card_id = card["id"]
                 else:
                     card_id = f"{card['id']}-{slugify(PRINTING_LABELS[printing])}"
-                add_card(catalog, card, raw_market, card_id=card_id, reverse=reverse)
+                if not add_card(catalog, card, raw_market, card_id=card_id, reverse=reverse,
+                                kind=printing_kind(printing)):
+                    continue
                 if printing and not reverse and printing != main:
                     catalog[card_id]["name"] += f" ({PRINTING_LABELS[printing]})"
                 if printing_kind(printing) == "1st" and "-1st-edition" not in card_id:
                     catalog[card_id]["firstEdition"] = True  # a card only priced as 1st Edition keeps its plain ID
                 catalog[card_id]["artist"] = card.get("artist") or artist
                 entries += 1
-        print(f"  {artist}: {len(cards)} cards, {entries} printings")
+        print(f"  {artist}: {len(artist_cards)} cards, {entries} printings")
 
 
 def is_stock_entry(card_id, entry):
@@ -1493,7 +1474,7 @@ def mark_priced(catalog, previous):
 
 def mark_standard(catalog, previous):
     """Card kind, regulation mark and Standard format legality (the stock lists' filters, owner's request).
-    Every run asks the card API for the cards legal in Standard now, so a rotation needs no change here. An
+    Every run asks TCGdex for the cards legal in Standard now, so a rotation needs no change here. An
     English Pokémon entry is "std" when it's one of those printings (by TCGplayer product, the API's ID or set +
     number), when its regulation mark is one those cards have, or when it's a Basic Energy (always legal).
     Japanese and other languages' cards are never marked (Standard is played with English cards here).
@@ -1504,7 +1485,7 @@ def mark_standard(catalog, previous):
             if field not in entry and old.get(field):
                 entry[field] = old[field]
     try:
-        legal = fetch_cards("legalities.standard:legal")
+        legal = cards().standard_legal()
     except RuntimeError as e:
         kept = 0
         for card_id, entry in catalog.items():
@@ -1543,7 +1524,7 @@ def mark_standard(catalog, previous):
         if card or entry.get("mark") in marks or entry.get("kind") == "Basic Energy":
             entry["std"] = True
             count += 1
-    print(f"Standard legality: {len(legal)} legal printings on the card API and {len(reprints)} older printings "
+    print(f"Standard legality: {len(legal)} legal printings (TCGdex) and {len(reprints)} older printings "
           f"of reprinted cards (marks {', '.join(sorted(marks))}); {count} entries marked Standard legal")
 
 
@@ -1556,10 +1537,8 @@ def mark_standard(catalog, previous):
 # Benched Pokémon with their Active Pokémon.") doesn't count: its wording differs from the legal one's.
 # The list is worked out only when the Standard-legal sets change (a new set comes out, or a rotation; owner's
 # rule), and kept in standard_reprints.json in between. New promos in a promo set already listed don't count.
+# Both sides' text is TCGdex's.
 REPRINTS_FILE = "standard_reprints.json"
-TEXT_FIELDS = "id,name,number,set,tcgplayer,supertype,subtypes,regulationMark,hp,types,rules,abilities,attacks," \
-              "weaknesses,resistances,retreatCost"
-REPRINT_NAMES_PER_QUERY = 15  # the card API allows at most 20 terms per search, the "not legal" one included
 
 
 def card_text_key(card):
@@ -1594,26 +1573,25 @@ def standard_reprints(legal):
     except (OSError, ValueError, KeyError):
         saved = None
     try:
-        legal_text = fetch_cards("legalities.standard:legal", TEXT_FIELDS)
+        legal_text = [t for t in (cards().with_text(c) for c in legal) if t]
         keys = {card_text_key(c) for c in legal_text}
         names = sorted({c["name"] for c in legal_text if api_kind(c) != "Basic Energy"})
+        # A Trainer or Energy TCGdex has no text for (Shining Legends' Switch) can't be compared: it stays a
+        # reprint if the last check found it one
+        before = {c.get("id") for c in (saved or {}).get("cards", [])}
         found, checked = [], 0
-        for i in range(0, len(names), REPRINT_NAMES_PER_QUERY):
-            batch = names[i:i + REPRINT_NAMES_PER_QUERY]
-            ors = " OR ".join('name:"' + n.replace('"', '\\"') + '"' for n in batch)
-            query = requests.utils.quote(f"({ors}) -legalities.standard:legal", safe="")
-            wanted = set(batch)
-            for card in fetch_cards(query, TEXT_FIELDS):
-                if card.get("name") not in wanted:  # name: matches parts of names ("Boss's Orders (Giovanni)")
-                    continue
+        for older in cards().cards_named(names, legal=False):
+            card = cards().with_text(older)
+            if card:
                 checked += 1
-                if card_text_key(card) in keys:
+                no_text = not (card.get("supertype") or "").lower().startswith("pok") and not card.get("rules")
+                if card_text_key(card) in keys or (no_text and card.get("id") in before):
                     found.append({k: card[k] for k in ("id", "name", "number", "set", "tcgplayer", "supertype",
                                                       "subtypes") if k in card})
     except RuntimeError as e:
-        cards = (saved or {}).get("cards", [])
-        print(f"Standard reprints: couldn't check ({e}); kept {len(cards)} from the last run")
-        return cards
+        kept = (saved or {}).get("cards", [])
+        print(f"Standard reprints: couldn't check ({e}); kept {len(kept)} from the last run")
+        return kept
     with open(REPRINTS_FILE, "w", encoding="utf-8") as f:
         json.dump({"updatedAt": datetime.now(timezone.utc).isoformat(), "legalSets": legal_sets, "cards": found},
                   f, separators=(",", ":"))
@@ -1984,6 +1962,10 @@ def write_catalog(catalog):
     now = datetime.now(timezone.utc).isoformat()
     split = {name: {} for name in [CATALOG_FILE] + list(GAME_FILES.values())}
     for card_id, entry in catalog.items():
+        # Pictures from the old card API (images.carddex.dev), on entries no step rebuilds: TCGplayer's instead
+        match = re.search(r"/product/(\d+)", entry.get("tcgUrl") or "")
+        if match and "carddex" in (entry.get("image") or ""):
+            entry["image"] = f"https://tcgplayer-cdn.tcgplayer.com/product/{match.group(1)}_200w.jpg"
         split[GAME_FILES.get(entry.get("game"), CATALOG_FILE)][card_id] = entry
     files = {}
     for name, cards in split.items():
@@ -2154,6 +2136,8 @@ def build_price_catalog(part):
     add_bulk_tags(catalog)
 
     # Save to prices.json and the other games' files
+    if _cards is not None:
+        _cards.save_ids()  # IDs given to cards added this run (card_ids.json)
     files = write_catalog(catalog)
     files.update(write_r2(r2_cards) if r2_cards is not None else r2_files_before())
 
