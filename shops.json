@@ -1,0 +1,29 @@
+{
+ "updatedAt": "2026-12-15T23:50:58.031Z",
+ "shops": {
+  "kms": {
+   "name": "Kanto Misplay Society",
+   "shortName": "KMS",
+   "code": "K",
+   "slug": "",
+   "color": "#e31515",
+   "logo": "logo.jpg"
+  },
+  "gg": {
+   "name": "GG Crafts & Collectibles",
+   "shortName": "GG",
+   "code": "G",
+   "slug": "gg",
+   "color": "#fbdcdc",
+   "logo": "gg-logo.png"
+  },
+  "v-a2test": {
+   "name": "A2 Test Shop",
+   "shortName": "A2 Test",
+   "code": "TST",
+   "slug": "a2-test",
+   "color": "#0d9488",
+   "logo": "shop-logos/v-a2test.png"
+  }
+ }
+}
