@@ -161,3 +161,19 @@ jobs:
             if [ "$R2_ENABLED" = "1" ]; then python publish_r2.py; fi
           done
           exit 1
+
+      # Retiring Card.api, step 1 (kms-app docs/reference/card-api-retirement.md): the public price files, as just
+      # pushed, copied to the public R2 bucket under site/ (data.kantomisplay.cc/site/...), so readers can move off
+      # GitHub. Unchanged files are skipped; never condition_market.json. Same four R2 secrets as part 12.
+      - name: Mirror Price Files to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_ACCESS_KEY_ID" ] || [ -z "$R2_SECRET_ACCESS_KEY" ] || [ -z "$R2_BUCKET" ]; then
+            echo "No R2 secrets: nothing mirrored."; exit 0
+          fi
+          python -c "import boto3" 2>/dev/null || pip install boto3==1.43.100
+          python publish_r2.py mirror
