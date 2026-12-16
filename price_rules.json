@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-28T14:53:34.226Z",
+  "updatedAt": "2026-12-16T00:09:55.928Z",
   "shops": {
     "kms": {
       "percent": 100,
@@ -13,6 +13,19 @@
       "under50Floor": 0.25,
       "exFloor": 1,
       "aceFloor": 1
+    },
+    "v-a2test": {
+      "percent": 100,
+      "mode": "dollar",
+      "upFrom": 30,
+      "step": 1,
+      "direction": "up",
+      "ending99": false,
+      "floor": 1,
+      "under50": "rules",
+      "under50Floor": 0.25,
+      "exFloor": null,
+      "aceFloor": null
     }
   }
 }
