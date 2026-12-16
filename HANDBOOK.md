@@ -167,6 +167,7 @@ Other automatic commits (made by kms-app / other tools, not by a workflow here):
 - `prices_version.json` must be pushed only after the R2 upload finished (so it never names files that don't exist yet).
 - Keep `_headers` and `functions/lib/security.js` the same.
 - Keep the file lists (`R2_FILES` in `update_prices.py`, `R2_GAME_FILES` in `index.html`, and kms-app's `price-cache.js`) the same, or readers break.
+- The header logo `<img class="brand-logo">` in `index.html` has **no `src` of its own**: `setBrandLogo()` gives it KMS's, GG's or a vendor shop's logo once the page knows which shop it is (a new picture stays hidden until it has loaded), so KMS's logo never flashes on a vendor's page. Don't put a static `src` back. The staff app (kms-app) sets its own profile's logo over it.
 - Card IDs like `tcg-<product id>` must not change: printed stickers use them.
 - Once a cheap card is added (over $0.50 threshold) it stays so stickers keep working.
 - The `*.pages.dev` addresses should not be indexed or used; visitors are redirected to kantomisplay.cc, and `www.kantomisplay.cc` goes to kantomisplay.cc.
