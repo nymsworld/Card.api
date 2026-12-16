@@ -119,7 +119,7 @@
       background: none; color: #fff; font: inherit; font-weight: 600; font-size: 0.98rem; white-space: nowrap; cursor: pointer;
     }
     .nav-top:hover, .nav-top:focus-visible, .open > .nav-top { background: rgba(255, 255, 255, 0.12); outline: none; }
-    .nav-top svg { width: 12px; height: 12px; opacity: 0.8; transition: transform 0.15s ease; }
+    .nav-top svg { width: 12px; height: 12px; transition: transform 0.15s ease; }
     .open > .nav-top svg { transform: rotate(180deg); }
     .nav-menu { display: none; position: absolute; top: 100%; left: 0; padding-top: 6px; z-index: 30; }
     .nav-links > li:nth-last-child(-n+3) .nav-menu { left: auto; right: 0; }
@@ -391,7 +391,11 @@
     .rail {
       display: grid; grid-auto-flow: column; grid-auto-columns: 172px; gap: 16px;
       overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin;
+      /* Faded right edge: shows customers there's more to swipe (dropped once they reach the end) */
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
     }
+    .rail.at-end { -webkit-mask-image: none; mask-image: none; }
     .tile { scroll-snap-align: start; text-decoration: none; color: var(--text); }
     .tile-pic {
       aspect-ratio: 63 / 88; border-radius: 10px; background: var(--tile); overflow: hidden;
@@ -403,7 +407,7 @@
     .tile-sub { color: var(--muted); font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tile-price { font-weight: 900; margin-top: 2px; }
     .rarity { display: inline-block; font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 2px 7px; margin-top: 4px; background: #f2e9ff; color: #5a2a9c; }
-    .rarity.sir { background: linear-gradient(90deg, #ffe7a3, #ffc9e0, #c9e4ff); color: #3b2a00; }
+    .rarity.sir { background: linear-gradient(90deg in oklch, #ffe7a3, #ffc9e0, #c9e4ff); color: #3b2a00; }
 
     /* Contact */
     footer { margin-top: 40px; background: linear-gradient(to bottom, var(--nav-top), var(--nav-bottom)); color: #fff; }
@@ -480,19 +484,19 @@
   <nav class="nav" id="nav" aria-label="Main">
     <div class="nav-inner">
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         Menu
       </button>
       <ul class="nav-links" id="navLinks">
         <li class="nav-sub"><a href="/">Home</a></li>
         <li class="nav-sub"><a href="/?scan" data-scan>Scan a card</a></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-singles">TCG Singles <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-singles">TCG Singles <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-singles"><div class="nav-menu-box" id="menuBox-singles"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-supplies">Supplies <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-supplies">Supplies <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-supplies"><div class="nav-menu-box" id="menuBox-supplies"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-packs">Packs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-packs">Packs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-packs"><div class="nav-menu-box" id="menuBox-packs"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-app">App <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-app">App <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-app"><div class="nav-menu-box">
             <a href="/apps"><span>Get our apps<span class="menu-sub">Downloads and links</span></span></a>
             <a href="https://demo.kantomisplay.cc" target="_blank" rel="noopener"><span>Demo site<span class="menu-sub">Try our shop app yourself</span></span></a>
@@ -502,11 +506,11 @@
             <a href="/beta"><span>Request beta access<span class="menu-sub">Try new versions first</span></span></a>
             <a href="/vote"><span>Vote on our new look<span class="menu-sub">Pick the app's new icon and opening screen</span></span></a>
           </div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-contact">Contact <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-contact">Contact <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-contact"><div class="nav-menu-box" id="menuBox-contact"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-schedule">Schedule <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-schedule">Schedule <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-schedule"><div class="nav-menu-box" id="menuBox-schedule"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-resources">Resources <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-resources">Resources <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
           <div class="nav-menu" id="menu-resources"><div class="nav-menu-box" id="menuBox-resources"></div></div></li>
         <li><a href="#" data-tcgplayer>TCGplayer</a></li>
       </ul>
@@ -1003,6 +1007,7 @@
 
         // Newest IR / SIR in stock
         $('newest').innerHTML = (cards.newestArt || []).map(artTile).join('') || '<p>' + (loading ? 'Loading…' : 'Check back soon!') + '</p>';
+        railEdge($('newest'));
 
         // Contact and socials
         var contact = set.contact || {};
@@ -1038,6 +1043,13 @@
         discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.4A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.4C1.8 9.3 1.1 13.1 1.5 16.8a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.4 0l.4.3a10.8 10.8 0 0 1-1.7.8l1.1 1.7a16.7 16.7 0 0 0 5-2.5c.5-4.3-.8-8.1-2.9-11.4zM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>'
       };
       var NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', x: 'X', discord: 'Discord' };
+      // The card row's faded right edge goes once there's nothing more to swipe to
+      function railEdge(rail) {
+        function check() { rail.classList.toggle('at-end', rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4); }
+        if (!rail.dataset.edge) { rail.dataset.edge = 1; rail.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check); }
+        check();
+      }
+
       // One card of the newest Illustration Rares (the homepage's row and the New arrivals page)
       function artTile(c) {
         var sir = /Special/.test(c.rarity);
