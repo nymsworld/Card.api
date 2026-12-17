@@ -1,4 +1,4 @@
-Last updated: 2026-12-05 - covers commits up to 1ef52f26
+Last updated: 2026-12-17 - covers commits up to 8de89fbc1
 
 # Card.api Recovery Handbook
 
@@ -50,17 +50,19 @@ How the other projects in `C:\Users\nmartin\Documents\GitHub` relate (from files
 | `cards/0.json ... N.json` | Price data split into small pieces so a scanned card can be looked up quickly (a "shard" per card ID). Generated. |
 | `price_history.json` | Price history over time. Generated. |
 | `condition_market.json`, `condition_prices.json` | Prices for worn conditions (LP/MP/HP/DMG). `condition_market.json` is generated from JustTCG data; `condition_prices.json` holds values for specific cards (commits like "Condition prices: Pikachu (...)" edit it). |
-| `price_rules.json` | The shop's pricing rule (percent, rounding, floors). Edited from the staff app (commit: "Update ..."); see "How we price" page. |
-| `shop_stock.json`, `shop_stock_kms.json`, `shop_stock_gg.json`, `stock_cards.csv`, `stock_catalog.json` | Which cards/products the shop(s) stock ("kms" = Kanto Misplay Society, "gg" = a second shop). `shop_stock_kms.json` is updated automatically from the staff app ("Update KMS shop stock", `[skip ci]`). `stock_catalog.json` is generated. |
+| `price_rules.json` | Each shop's pricing rule (percent, rounding, floors), one entry per shop under `shops` (`kms`, `gg`, and vendor shops like `v-a2test`). Edited from the staff app (commits like "Price rules (A2 Test): ..."); see "How we price" page. |
+| `shop_stock.json`, `shop_stock_kms.json`, `shop_stock_gg.json`, `shop_stock_<vendor>.json` (e.g. `shop_stock_v-a2test.json`), `stock_cards.csv`, `stock_catalog.json` | Which cards/products the shop(s) stock ("kms" = Kanto Misplay Society, "gg" = a second shop). `shop_stock_kms.json` is updated automatically from the staff app ("Update KMS shop stock", `[skip ci]`). `stock_catalog.json` is generated. |
 | `added_cards.json`, `standard_reprints.json` | Extra card lists used by the updater (cards added by hand; reprints in Standard). |
 | `pokemon_cards.py`, `card_ids.json` | Where the English Pokémon cards of parts 1-4 (and Standard legality) come from: TCGplayer's data plus TCGdex. `card_ids.json` keeps every card's ID by TCGplayer product (frozen from prices.json when carddex was dropped, Dec 2026), so IDs printed on stickers never change; new cards get `<set>-<number>` (never an ID prices.json already has for another card) and are added to it by the nightly job. A card already listed under a `tcg-` ID (stocked, whole sets, variants) keeps only that ID. Never edit or renumber an ID there. |
 | `home_kms.json`, `home_kms_cards.json` | Homepage settings (featured item, socials, contact, store link) and the 12 art cards shown. Auto-committed by the staff app ("Website homepage settings/cards"). |
 | `dev_updates.json` | Developer's updates posts shown on /updates (currently none). |
 | `vote-polls/`, `vote-img/`, `vote.html` | The "vote on our new look" feature (`kantomisplay.cc/vote`). Each vote is one JSON file; `vote-polls/README.md` explains the format. `current.json` picks the active vote. Votes themselves are stored in a database in kms-app's Cloudflare setup (table `site_votes`), not here. |
-| `item-pictures/kms/` | Pictures of the shop's sealed/other items. |
+| `item-pictures/kms/`, `item-pictures/<vendor>/` | Pictures of each shop's sealed/other items ("Shop item picture" commits). |
 | `cond-img/`, `fonts/`, `app-icons/`, `logo.jpg`, `gg-logo.png`, `home-header.*` | Images and fonts. `double_rare_labels.zip`: label art for printing (use unsure). |
 | `.wrangler/`, `__pycache__/`, `r2/` | Temporary/generated, ignored by git. Safe to delete. |
-| `shops.json` | Referenced by `index.html` (vendor shops list) but **not present in this checkout**; probably lives in the vendor-pages work. Unsure. |
+| `shops.json` | The list of shops the price page knows: KMS, GG and **vendor shops** (other shops using the paid shop app; IDs start with `v-`, e.g. `v-a2test` = "A2 Test Shop", a test shop). Each has a name, short name, sticker code, web address part (`slug`), color and logo. Written automatically by the staff site ("Shop list ..." commits). Don't hand-edit. |
+| `shop-logos/` | Vendor shops' logos (e.g. `v-a2test.png`), written by the staff site ("Shop logo: ..." commits). |
+| `condition_prices_<vendor>.json` | A vendor shop's own condition prices for specific cards (like `condition_prices.json` for KMS), e.g. `condition_prices_v-a2test.json`. |
 
 ## 4. Accounts and services
 
@@ -145,7 +147,7 @@ Pull first, because the nightly job pushes to `main` constantly. Commits made by
 - Can be run by hand: GitHub > repo > Actions > "Update Pokemon Card Prices Daily" > Run workflow, choose a part or `all`.
 - Without the R2 secrets, part 12 is skipped; without `JUSTTCG_API_KEY`, the condition step is skipped.
 
-Other automatic commits (made by kms-app / other tools, not by a workflow here): "Update KMS shop stock", "Website homepage cards/settings", "Developer's updates". Where they originate: kms-app (unsure of mechanism).
+Other automatic commits (made by kms-app / other tools, not by a workflow here): "Update KMS shop stock", "Update V-... shop stock", "Shop list", "Shop logo", "Shop item picture", "Price rules (...)", "Website homepage cards/settings", "Developer's updates". Where they originate: kms-app (unsure of mechanism).
 
 **Health check**: GitHub > Actions: the recent runs should be green, 12 per day. `git log --oneline -15` should show "Auto-update prices.json (part N)" commits from today. `prices_version.json` has an `updatedAt` timestamp that should be within about a day. Check the price page shows prices and that `https://data.kantomisplay.cc/` files are fresh (part 12).
 
@@ -157,6 +159,7 @@ Other automatic commits (made by kms-app / other tools, not by a workflow here):
 - **Prices look stale on the page**: the phone may have an old saved page; bump `VERSION` in `sw.js`. Also check Actions.
 - **Page blocks something new (blank image/script, "Refused to ..." in browser console)**: the security headers; update `_headers` and `functions/lib/security.js` together.
 - **`git push` rejected**: the nightly job pushed. `git pull --rebase origin main`, then push again.
+- **A vendor shop's price page shows the wrong name or logo**: check its entry in `shops.json` and that its logo file exists in `shop-logos/`. The page waits for `shops.json` before showing any logo, so a slow connection can briefly show no logo; that is on purpose.
 - **Repo is slow/huge**: normal; price files are committed daily (over 1,200 commits already).
 - **Website not updating after a push**: check Cloudflare Pages deployments (see section 4 uncertainty).
 
@@ -194,6 +197,8 @@ Other automatic commits (made by kms-app / other tools, not by a workflow here):
 - **Service worker**: browser code that lets a website work offline.
 - **`[skip ci]`**: tells GitHub not to run automation on that commit.
 - **KMS / GG**: Kanto Misplay Society / the second shop in the stock files.
+- **Vendor shop**: another card shop that uses the paid shop app; it gets its own price page, stock, price rules and logo here (IDs start with `v-`).
+- **dvh**: a CSS size meaning "the phone screen's real visible height" (so nothing hides under the browser's toolbar).
 - **Terms of service (ToS)**: the rules vendors agree to when paying for the shop app.
 
 ## 12. How to get help without an AI
@@ -202,10 +207,16 @@ Hire a **freelance web developer comfortable with Python and Cloudflare Pages / 
 
 ## Change log (auto-updated daily)
 
+- 2026-12-17:
+  - Vendor shop price pages no longer flash the KMS logo while loading: the header logo now has no picture of its own until the page knows which shop it is (rule added in section 10).
+  - Website design polish: softer see-through borders, matching rounded corners on stock tiles, page heights that fit phones (no hiding under the browser toolbar), the homepage's newest-cards row fades at its right edge, and the theme button / "+ Add to List" fade between states.
+  - English Pokémon cards (parts 1-4) now come from TCGplayer's data plus TCGdex instead of carddex; `pokemon_cards.py` and `card_ids.json` (frozen card IDs so stickers never change) were added. Already described in sections 3 and 4.
+  - The first vendor test shop ("A2 Test Shop", `v-a2test`) appeared: `shops.json`, `shop-logos/`, its own stock, condition prices, item pictures and price rules (whole dollars, $1.00 minimum). File guide updated.
+  - The usual automatic nightly price updates and homepage art-card refreshes ran (Dec 4-16); nothing to do.
 - 2026-12-05:
   - New website pages: **Terms of service** (kantomisplay.cc/terms) and **Privacy policy** (kantomisplay.cc/privacy) for shops using the shop app, served from `home.html` by new `functions/terms.js` and `functions/privacy.js`.
   - The website footer now shows TCGplayer's credit line and links to those pages.
   - The usual automatic nightly price updates, shop stock updates and homepage art-card refreshes ran (Dec 2-4); nothing to do.
 - 2026-12-04: Initial handbook written.
 
-Last commit covered: 1ef52f26
+Last commit covered: 8de89fbc1
