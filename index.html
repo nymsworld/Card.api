@@ -1528,9 +1528,10 @@
       }
     }
 
-    // A vendor shop's own staff prices (condition_prices_<id>.json, set in its shop app): they win over the shared
-    // ones on its page; KMS and GG pages show the shared ones. sharedStaff keeps the shared file's entries, so
-    // switching shops (another shop's sticker) can put them back.
+    // A vendor shop's own staff prices (condition_prices_<id>.json, set in its shop app) are the staff prices on its
+    // page; KMS and GG pages show the shared ones. On a vendor's page a shared price only stands in for an estimate
+    // (source 'shared', see conditionSource), so TCGplayer's condition price beats it (owner's request, Dec 2026, as
+    // in the shop app). sharedStaff keeps the shared file's entries, so switching shops can put them back.
     var sharedStaff = {};
     var shopStaff = {}; // shop id -> { cardId: entry }
     async function loadShopStaff(shop) {
@@ -1545,9 +1546,9 @@
     }
     function applyShopStaff(catalog) {
       if (!catalog || window.KMSApp) return;
-      var own = isVendorShop(SHOP) ? shopStaff[SHOP] || {} : {};
+      var vendor = isVendorShop(SHOP), own = vendor ? shopStaff[SHOP] || {} : {};
       for (var id in catalog) {
-        var next = own[id] || sharedStaff[id];
+        var next = vendor ? own[id] : sharedStaff[id];
         if (next) catalog[id].conditionPrices = next;
         else if (catalog[id].conditionPrices) delete catalog[id].conditionPrices;
       }
@@ -1771,7 +1772,8 @@
     }
 
     // Where a card's price in a condition comes from: 'nm', 'staff' (set in the shop app),
-    // 'market' (TCGplayer market for that condition), 'percent' (of Near Mint) or null (ask staff).
+    // 'market' (TCGplayer market for that condition), 'percent' (of Near Mint) or null (ask staff); on a vendor's
+    // page 'shared' (the shared staff price standing in for 'percent' or null: see sharedFor).
     // A staff price holds until it's changed, or until a TCGplayer fetch made after it has a solid
     // (conclusive) price for that condition; condition_market.json only keeps conclusive ones.
     // Sealed products, and cards TCGplayer has no market price for yet (price null), have one price and no
@@ -1781,7 +1783,25 @@
       return !!card.sealed || (card.price == null && !card.bulk);
     }
 
+    // A vendor's page: the shared price (condition_prices.json) where it would show the percent of Near Mint or
+    // "Ask staff", never for Near Mint. Order: the vendor's own price, TCGplayer's, the shared one, the estimate.
+    // The shop app adds the same step itself, so not there.
+    function sharedCode(card, condition) {
+      if (condition && condition.graded) return condition.code;
+      if (onePrice(card)) return 'price';
+      return condition && condition.percent !== 100 ? condition.code : null;
+    }
+    function sharedFor(card, condition) {
+      if (window.KMSApp || !isVendorShop(SHOP) || !card || !card.id) return null;
+      var code = sharedCode(card, condition), e = code ? sharedStaff[card.id] : null;
+      return e && e[code] != null && Number(e[code]) >= 0 ? e : null;
+    }
+
     function conditionSource(card, condition) {
+      var source = ownConditionSource(card, condition);
+      return (source === 'percent' || source == null) && sharedFor(card, condition) ? 'shared' : source;
+    }
+    function ownConditionSource(card, condition) {
       // A graded slab: its staff price, else "Ask staff" (never the raw card's market price or a percent of it)
       if (condition && condition.graded) return card.conditionPrices && card.conditionPrices[condition.code] != null ? 'staff' : null;
       if (onePrice(card)) {
@@ -1814,6 +1834,11 @@
         var code = condition && condition.graded ? condition.code : onePrice(card) ? 'price' : condition && condition.percent !== 100 ? condition.code : 'NM';
         var staff = Number(card.conditionPrices[code]);
         return card.conditionPrices.basis && card.conditionPrices.basis[code] === 'market' ? storePrice(staff, card) : staff;
+      }
+      if (source === 'shared') {
+        var e = sharedFor(card, condition), sc = sharedCode(card, condition);
+        if (!e) return null;
+        return e.basis && e.basis[sc] === 'market' ? storePrice(Number(e[sc]), card) : Number(e[sc]);
       }
       if (source === 'market') return storePrice(card.conditionMarket[condition.code], card);
       if (source === 'percent') return storePrice(card.rawMarket * conditionShare(card, condition), card);
@@ -1852,7 +1877,7 @@
         floorNote = '<div class="floor-note">' + (graded ? 'This ' + esc(graded.label) + ' slab is' : currentCondition ? currentCondition.label + ' copies are' : card.sealed ? 'This item is' : 'This card is') + ' priced by staff · ask at the counter</div>';
       } else if (graded) {
         floorNote = '<div class="floor-note">Graded ' + esc(graded.label) + ' · priced by staff</div>';
-      } else if (source === 'staff') {
+      } else if (source === 'staff' || source === 'shared') {
         floorNote = '<div class="floor-note">' + (currentCondition ? currentCondition.label + ' · priced by staff' : 'Priced by staff') + '</div>';
       } else if (source === 'market') {
         floorNote = '<div class="floor-note">' + currentCondition.label + ' · TCGplayer market for this condition</div>';
