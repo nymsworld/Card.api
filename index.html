@@ -1421,8 +1421,10 @@
     // scan downloads one small file instead of every card. prices_version.json (a few bytes) says when
     // they last changed, so the browser reuses its saved copy until then. The shop app and staff web
     // app set KMS_FULL_CATALOG: they need every card anyway (search, sales) and keep it offline.
-    // On R2 (a copy of the git files, see fetchCatalog); if they can't be read, the caller falls back to the full download
-    var CARD_FILES = 'https://data.kantomisplay.cc/site/';
+    var CARD_FILES = 'https://raw.githubusercontent.com/nymsworld/Card.api/main/';
+    // The price run's own files (cards/, prices_version.json, stock_catalog.json) are read from their R2 copy (see
+    // fetchCatalog). Files staff save (condition prices, shop stock, item pictures) stay on CARD_FILES for now.
+    var PRICE_FILES = 'https://data.kantomisplay.cc/site/';
     var SHARD_COUNT = 128;
 
     function shardOf(id) {
@@ -1438,10 +1440,10 @@
       startStaffPrices();
       var version = '';
       try {
-        var v = await fetch(CARD_FILES + 'prices_version.json?v=' + Date.now(), { cache: 'no-store' });
+        var v = await fetch(PRICE_FILES + 'prices_version.json?v=' + Date.now(), { cache: 'no-store' });
         if (v.ok) version = (await v.json()).updatedAt || '';
       } catch (e) {}
-      var res = await fetch(CARD_FILES + 'cards/' + shardOf(targetId) + '.json?v=' + encodeURIComponent(version || Date.now()));
+      var res = await fetch(PRICE_FILES + 'cards/' + shardOf(targetId) + '.json?v=' + encodeURIComponent(version || Date.now()));
       if (!res.ok) throw new Error('Card file not available');
       var shard = await res.json();
       var card = findCard(shard, targetId);
@@ -2729,7 +2731,7 @@
       if (window.KMS_FULL_CATALOG || priceCatalog) return fetchCatalog();
       var cards = null, version = '';
       try {
-        var res = await fetch(CARD_FILES + 'stock_catalog.json?v=' + Date.now());
+        var res = await fetch(PRICE_FILES + 'stock_catalog.json?v=' + Date.now());
         if (res.ok) {
           var data = await res.json();
           cards = data.cards || null;
@@ -2744,7 +2746,7 @@
       });
       try {
         await Promise.all(Object.keys(shards).map(async function (n) {
-          var r = await fetch(CARD_FILES + 'cards/' + n + '.json?v=' + encodeURIComponent(version || Date.now()));
+          var r = await fetch(PRICE_FILES + 'cards/' + n + '.json?v=' + encodeURIComponent(version || Date.now()));
           if (!r.ok) throw new Error('Card file not available');
           var shard = await r.json();
           Object.keys(stock.cards).forEach(function (id) {
