@@ -1350,7 +1350,10 @@
     async function fetchCatalog() {
       if (priceCatalog) return priceCatalog;
 
+      // The R2 copy first (every price run copies its public files there: retiring Card.api, kms-app
+      // docs/reference/card-api-retirement.md), then GitHub while it still has them
       var endpoints = [
+        'https://data.kantomisplay.cc/site/prices.json?v=' + Date.now(),
         'https://raw.githubusercontent.com/nymsworld/Card.api/main/prices.json?v=' + Date.now(),
         'https://cdn.jsdelivr.net/gh/nymsworld/Card.api@main/prices.json'
       ];
@@ -1397,6 +1400,7 @@
       }));
       await Promise.all(GAME_FILES.map(async function (file) {
         var endpoints = [
+          'https://data.kantomisplay.cc/site/' + file + '?v=' + Date.now(),
           'https://raw.githubusercontent.com/nymsworld/Card.api/main/' + file + '?v=' + Date.now(),
           'https://cdn.jsdelivr.net/gh/nymsworld/Card.api@main/' + file
         ];
@@ -1417,7 +1421,8 @@
     // scan downloads one small file instead of every card. prices_version.json (a few bytes) says when
     // they last changed, so the browser reuses its saved copy until then. The shop app and staff web
     // app set KMS_FULL_CATALOG: they need every card anyway (search, sales) and keep it offline.
-    var CARD_FILES = 'https://raw.githubusercontent.com/nymsworld/Card.api/main/';
+    // On R2 (a copy of the git files, see fetchCatalog); if they can't be read, the caller falls back to the full download
+    var CARD_FILES = 'https://data.kantomisplay.cc/site/';
     var SHARD_COUNT = 128;
 
     function shardOf(id) {
@@ -1718,6 +1723,7 @@
     function loadConditionRatios() {
       if (!conditionRatiosLoad) conditionRatiosLoad = (async function () {
         var endpoints = [
+          'https://data.kantomisplay.cc/site/condition_ratios.json?v=' + Date.now(),
           'https://raw.githubusercontent.com/nymsworld/Card.api/main/condition_ratios.json?v=' + Date.now(),
           'https://cdn.jsdelivr.net/gh/nymsworld/Card.api@main/condition_ratios.json'
         ];
