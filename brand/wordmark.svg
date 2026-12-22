@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 80" role="img" aria-label="Misplay">
+  <!-- Wordmark for dark backgrounds. Draft: uses the system font. For the final logo, set it in a chosen typeface and convert the text to outlines in a design tool so it looks identical everywhere. -->
+  <g transform="translate(4 6)">
+    <!-- mark: small tilted card -->
+    <rect x="2" y="8" width="38" height="54" rx="6" fill="#2a2a31" transform="rotate(6 21 35)"/>
+    <g transform="rotate(-12 22 36)">
+      <rect x="2" y="8" width="40" height="56" rx="6" fill="#e0304c"/>
+      <!-- Same drawn M as the app icon, scaled to this card -->
+      <polygon transform="translate(2 8) scale(0.2083) translate(-160 -126) translate(256 260) skewX(-10) translate(-256 -260)" fill="#fff"
+        points="198,318 198,200 234,200 256,244 278,200 314,200 314,318 286,318 286,252 264,294 248,294 226,252 226,318"/>
+    </g>
+    <text x="58" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="900" font-style="italic" letter-spacing="-2.5" fill="#f4f4f6">Mis<tspan fill="#ff4d67">play</tspan></text>
+  </g>
+</svg>

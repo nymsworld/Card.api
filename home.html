@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kanto Misplay Society</title>
+  <title>Kanto Misplay Society · Pokémon singles, supplies and packs</title>
   <script>
     // Cloudflare's own address for this site (card-api.pages.dev, never public) and www.kantomisplay.cc: send them to the real one
     if (/((^|\.)card-api\.pages\.dev|^www\.kantomisplay\.cc)$/i.test(location.hostname)) location.replace('https://kantomisplay.cc' + location.pathname + location.search + location.hash);
@@ -12,149 +12,184 @@
     // The website's own pages (not the homepage) show only Home, Scan a card and the search in the menu bar (owner's request)
     if (location.pathname.replace(/\/+$/, '') !== '') document.documentElement.classList.add('subpage');
   </script>
-  <meta name="description" content="Kanto Misplay Society: Pokémon singles, packs and supplies. Check a price, browse our stock, find our next show.">
-  <link rel="icon" href="/icon-192.png">
-  <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="Kanto Misplay Society: Pokémon singles, supplies and packs. New arrivals, this week's price movers and our next show.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="/brand/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon-192.png" sizes="192x192">
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
   <link rel="preconnect" href="https://tcgplayer-cdn.tcgplayer.com">
+  <!-- The Misplay brand (owner's approved redesign, Dec 2026): colors, type and the wordmark. brand/ holds the kit's files unchanged. -->
+  <link rel="stylesheet" href="/brand/misplay-theme.css">
+  <!-- Icons: the Lucide icon library (ISC licence), from unpkg (allowed in _headers / functions/lib/security.js). No custom artwork. -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <style>
-    /* Montserrat (SIL Open Font License), kept on this site so visitors' browsers don't contact Google */
-    @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500 900; font-display: swap; src: url("/fonts/montserrat-latin.woff2") format("woff2"); }
-  </style>
-  <style>
-    /* Landing page (preview). Colors from the KMS logo (#e71516) and the price page. */
+    /* Misplay look: near-black page so card art pops, Misplay red for buttons, Play pink for links (brand/misplay-theme.css).
+       The older names below (--red, --text, ...) are kept so the site's own pages follow the same colors. */
     :root {
-      --red: #e71516;
-      --red-dark: #8a1219;
-      --ink: #121214;
-      --text: #1d1d22;
-      --muted: #5d5f68;
-      --bg: #ffffff;
-      --bg-soft: #f3f4f6;
-      --tile: #e9ecf0;
-      --border: #dfe2e7;
-      --nav-top: #4a4f58;
-      --nav-bottom: #15171c;
-      --shadow: 0 10px 24px rgba(20, 10, 10, 0.18);
-      --panel-top: #2a2c33;
-      --panel-bottom: #121317;
+      --red: #d63049;          /* button red: --mp-red darkened a touch so white text passes 4.5:1 (as in the Misplay app) */
+      --link: var(--mp-pink);
+      --ink: var(--mp-text);
+      --text: var(--mp-text);
+      --muted: var(--mp-muted);
+      --bg: var(--mp-bg);
+      --bg-soft: var(--mp-surface);
+      --tile: var(--mp-surface-2);
+      --border: var(--mp-line);
+      --panel-top: var(--mp-surface-2);
+      --panel-bottom: #141418;
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.4;
-    }
-    a { color: inherit; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: var(--link); }
     img { display: block; max-width: 100%; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip { position: absolute; left: 12px; top: -60px; background: var(--red); color: #fff; padding: 10px 16px; border-radius: var(--mp-radius-sm); z-index: 100; font-weight: 700; text-decoration: none; }
+    .skip:focus { top: 12px; }
+    i[data-lucide], svg.lucide { width: 18px; height: 18px; stroke-width: 2.2; flex: 0 0 auto; }
 
-    /* Header: the logo's red over white, the wordmark sitting on the line between them */
-    /* home-header.png is the logo's wordmark cut out (736 x 270); its red / white line was 51.85% down,
-       so the bands split there: padding + width x 270/736 x 0.5185 */
-    .masthead {
-      --w: min(300px, 62vw);
-      --pad: 14px;
-      position: relative;
-      padding: var(--pad) 0;
-      background: linear-gradient(to bottom, var(--red) calc(var(--pad) + var(--w) * 0.1902), #fff calc(var(--pad) + var(--w) * 0.1902));
-      border-bottom: 1px solid #ece6dc;
-    }
-    .masthead::before {
-      content: ""; position: absolute; inset: 0 0 auto 0; height: 18px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0));
-      pointer-events: none; z-index: 2;
-    }
-    .masthead::after {
-      content: ""; position: absolute; inset: auto 0 0 0; height: 16px;
-      background: linear-gradient(to top, rgba(214, 200, 170, 0.35), rgba(255, 255, 255, 0));
-      pointer-events: none; z-index: 2;
-    }
-    .masthead a { display: block; width: var(--w); margin: 0 auto; position: relative; z-index: 1; }
-    .masthead img { width: 100%; height: auto; }
+    /* ---------- Header: wordmark, search, TCGplayer; the menus on a second row ---------- */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(11, 11, 13, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .bar { display: flex; align-items: center; gap: 20px; min-height: 72px; }
+    .mp-wordmark { font-size: 22px; white-space: nowrap; }
+    .mp-wordmark small { display: block; font-size: 11px; font-style: normal; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .search { flex: 1; max-width: 460px; margin-left: auto; position: relative; }
+    .search input { width: 100%; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font: inherit; font-size: 15px; padding: 0 16px 0 44px; }
+    .search input::placeholder { color: var(--muted); }
+    .search input:focus { border-color: var(--link); outline: none; box-shadow: 0 0 0 3px rgba(255, 77, 103, 0.3); }
+    .search i, .search svg { position: absolute; left: 15px; top: 13px; color: var(--muted); pointer-events: none; }
+    .head-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--mp-radius); border: 0; font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn-red { background: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(224, 48, 76, 0.35); }
+    .btn-red:hover { background: #c22a41; }
+    .btn-ghost, .btn-soft { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover, .btn-soft:hover { border-color: #3d3d47; background: var(--bg-soft); }
+    .btn-lg { min-height: 52px; padding: 0 24px; font-size: 16px; }
+    .menu-toggle { display: none; }
 
-    /* Menu bar */
-    .nav {
-      position: sticky; top: 0; z-index: 20;
-      background: linear-gradient(to bottom, var(--nav-top), var(--nav-bottom));
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
-    .nav-inner {
-      max-width: 1280px; margin: 0 auto; padding: 0 16px;
-      display: flex; align-items: center; gap: 4px; min-height: 48px;
-    }
-    .nav-links { display: flex; flex: 1; justify-content: space-between; gap: 2px; list-style: none; margin: 0; padding: 0; }
-    .nav-links a {
-      display: block; padding: 12px 10px; text-decoration: none;
-      font-weight: 600; font-size: 0.98rem; white-space: nowrap; border-radius: 8px;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible { background: rgba(255, 255, 255, 0.12); outline: none; }
-    /* The website's own pages: only Home and Scan a card next to the search (the homepage has the full menu) */
-    .nav-links > li.nav-sub { display: none; }
-    .subpage .nav-links { justify-content: flex-start; gap: 6px; }
-    .subpage .nav-links > li { display: none; }
-    .subpage .nav-links > li.nav-sub { display: block; }
-    .nav-search { position: relative; margin-left: 12px; flex: 0 0 220px; }
-    .nav-search input {
-      width: 100%; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1); color: #fff; font: inherit; font-size: 0.92rem;
-      padding: 8px 14px 8px 36px;
-    }
-    .nav-search input::placeholder { color: rgba(255, 255, 255, 0.75); font-style: italic; }
-    .nav-search input:focus { outline: none; background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.55); }
-    .nav-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; opacity: 0.8; }
-    .menu-btn {
-      display: none; background: none; border: 0; color: #fff; padding: 10px; margin-left: -8px; cursor: pointer;
-      border-radius: 8px; font: inherit; font-weight: 700; align-items: center; gap: 8px;
-    }
-    .menu-btn svg { width: 22px; height: 22px; }
-
-    /* Dropdowns: a button opens a white panel under it (hover or click on computers, tap on phones) */
+    .main-nav { border-top: 1px solid var(--border); }
+    .nav-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
     .nav-links > li { position: relative; }
-    .nav-top {
-      display: flex; align-items: center; gap: 5px; padding: 12px 10px; border: 0; border-radius: 8px;
-      background: none; color: #fff; font: inherit; font-weight: 600; font-size: 0.98rem; white-space: nowrap; cursor: pointer;
-    }
-    .nav-top:hover, .nav-top:focus-visible, .open > .nav-top { background: rgba(255, 255, 255, 0.12); outline: none; }
-    .nav-top svg { width: 12px; height: 12px; transition: transform 0.15s ease; }
+    .nav-top { display: inline-flex; align-items: center; gap: 4px; min-height: 46px; padding: 0 12px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; text-decoration: none; border-radius: 10px; white-space: nowrap; }
+    .nav-top:hover, .open > .nav-top { color: var(--text); }
+    .nav-top svg { width: 15px; height: 15px; transition: transform 0.15s; }
     .open > .nav-top svg { transform: rotate(180deg); }
-    .nav-menu { display: none; position: absolute; top: 100%; left: 0; padding-top: 6px; z-index: 30; }
-    .nav-links > li:nth-last-child(-n+3) .nav-menu { left: auto; right: 0; }
-    .nav-menu-box {
-      min-width: 250px; max-width: 320px; padding: 8px; border-radius: 14px; background: #fff; color: var(--text);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25); border-top: 3px solid var(--red);
-    }
+    .nav-links > li.nav-sub, .nav-ext, .m-search { display: none; } /* nav-ext: the TCGplayer button in the top row covers it on computers */
+    .nav-menu { display: none; position: absolute; top: 100%; left: 0; padding-top: 4px; z-index: 30; }
+    .nav-links > li.has-menu:nth-last-child(-n+3) .nav-menu { left: auto; right: 0; }
     .open > .nav-menu { display: block; }
-    @media (hover: hover) and (min-width: 981px) {
-      .has-menu:hover > .nav-menu { display: block; }
-    }
-    .nav-menu a, .nav-menu button.menu-link {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
-      padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: var(--text);
-      font: inherit; font-size: 0.93rem; font-weight: 600; text-decoration: none; white-space: normal; cursor: pointer;
-    }
-    .nav-menu a:hover, .nav-menu a:focus-visible, .nav-menu button.menu-link:hover, .nav-menu button.menu-link:focus-visible { background: var(--bg-soft); outline: none; }
-    .menu-count { flex: 0 0 auto; font-size: 0.75rem; font-weight: 800; color: var(--muted); background: var(--tile); border-radius: 999px; padding: 2px 8px; }
-    .menu-sub { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-    .menu-head { padding: 8px 12px 4px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    @media (hover: hover) and (min-width: 901px) { .has-menu:hover > .nav-menu { display: block; } }
+    .nav-menu-box { min-width: 260px; max-width: 330px; background: var(--tile); border: 1px solid var(--border); border-radius: var(--mp-radius); padding: 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+    .nav-menu a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 14.5px; font-weight: 550; }
+    .nav-menu a:hover, .nav-menu a:focus-visible { background: rgba(255, 255, 255, 0.06); }
+    .menu-count { flex: 0 0 auto; color: var(--muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .menu-sub { display: block; color: var(--muted); font-size: 12.5px; font-weight: 500; }
+    .menu-head { padding: 8px 12px 4px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
     .menu-sep { height: 1px; margin: 6px 4px; background: var(--border); }
-    .menu-note { padding: 10px 12px; color: var(--muted); font-size: 0.88rem; }
+    .menu-note { padding: 10px 12px; color: var(--muted); font-size: 14px; }
     .menu-date { flex: 0 0 auto; width: 44px; text-align: center; border-radius: 8px; overflow: hidden; background: var(--bg-soft); font-weight: 900; line-height: 1.1; }
     .menu-date small { display: block; background: var(--red); color: #fff; font-size: 0.6rem; letter-spacing: 0.06em; padding: 2px 0; }
     .menu-date span { display: block; padding: 3px 0; font-size: 1rem; }
     .menu-show { flex: 1; min-width: 0; }
     .nav-menu a.menu-show-row { justify-content: flex-start; }
 
+    /* The website's own pages: only Home and Scan a card next to the search (the homepage has the full menu) */
+    .subpage .nav-links > li { display: none; }
+    .subpage .nav-links > li.nav-sub { display: block; }
+    .subpage .head-actions [data-tcgplayer] { display: none; }
 
-    /* The website's own pages (contact, schedule, guides, new arrivals) */
-    .page { max-width: 960px; margin: 0 auto; padding: 8px 16px 24px; }
-    .page-title { display: flex; align-items: center; gap: 12px; margin: 30px 0 6px; font-size: 1.9rem; font-weight: 900; line-height: 1.15; }
-    .page-title::before { content: ""; flex: 0 0 auto; width: 5px; height: 1em; border-radius: 3px; background: var(--red); }
+    /* ---------- Homepage hero ---------- */
+    .hero { padding: 56px 0 28px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.02; font-weight: 900; font-style: italic; letter-spacing: -0.045em; margin: 0 0 24px; }
+    .hero h1 em { color: var(--mp-pink); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* The two highlighted cards, set down crooked like the Misplay mark */
+    .fan { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .spot { position: relative; background: linear-gradient(180deg, var(--mp-surface-2), #141418); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 16px; display: flex; flex-direction: column; }
+    .spot:nth-child(1) { transform: rotate(-2.5deg) translateY(10px); }
+    .spot:nth-child(2) { transform: rotate(2deg); }
+    .spot-label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+    .spot-label svg { width: 16px; height: 16px; color: var(--mp-gold); }
+    .spot:nth-child(2) .spot-label svg { color: var(--mp-up); }
+    .spot-body { display: flex; flex-direction: column; flex: 1; }
+    .spot-empty { margin: auto 0; padding: 40px 0; text-align: center; color: var(--muted); font-weight: 600; }
+    .card-img { position: relative; aspect-ratio: 5 / 7; border-radius: 10px; overflow: hidden; background: #0f0f12; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-img.item img { object-fit: contain; }
+    .card-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.18) 50%, transparent 62%); pointer-events: none; }
+    .spot h3 { font-size: 16px; font-weight: 800; margin: 14px 0 2px; line-height: 1.25; }
+    .spot h3 a { color: var(--text); text-decoration: none; }
+    .spot h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole box opens the card's price page */
+    .spot:hover h3 a { text-decoration: underline; }
+    .meta { color: var(--muted); font-size: 13px; margin: 0; }
+    .meta b { color: var(--mp-gold); font-weight: 700; }
+    .price-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 12px; }
+    .price { font-size: 26px; font-weight: 850; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .jump { font-size: 13.5px; font-weight: 800; margin-top: 4px; display: block; font-variant-numeric: tabular-nums; }
+    .ext { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 13.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .ext:hover { text-decoration: underline; }
+    .ext svg { width: 14px; height: 14px; }
+
+    /* ---------- Next show + say hi ---------- */
+    .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px 0 8px; }
+    .tile { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
+    .tile .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 77, 103, 0.12); color: var(--mp-pink); flex: 0 0 auto; }
+    .tile h2 { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+    .tile p { margin: 0 0 8px; color: var(--muted); font-size: 14.5px; }
+    .tile p strong { color: var(--text); }
+    .tile-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .tile-links a { font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+    .tile-links a:hover { text-decoration: underline; }
+    .tile-links a svg { width: 15px; height: 15px; }
+    .tile.is-empty { border-style: dashed; border-color: #3a3a44; background: rgba(255, 255, 255, 0.015); }
+    .tile.is-empty .ic { background: rgba(245, 196, 81, 0.12); color: var(--mp-gold); }
+
+    /* ---------- Newest Illustration Rares: a binder page ---------- */
+    .mp-section-head { margin-top: 56px; gap: 12px; }
+    .mp-section-head h2 { font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -0.03em; scroll-margin-top: 140px; }
+    .mp-section-head a { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .mp-section-head a svg { width: 16px; height: 16px; }
+    .binder { background: linear-gradient(180deg, var(--mp-surface-2), #141418); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 20px; }
+    .pockets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 14px; }
+    .pocket a { display: block; color: var(--text); text-decoration: none; border-radius: 10px; }
+    .pocket .card-img { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .pocket a:hover .card-img, .pocket a:focus-visible .card-img { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.6), inset 0 0 0 2px var(--mp-red); }
+    .pocket .name { display: block; font-size: 14px; font-weight: 750; margin-top: 10px; line-height: 1.25; }
+    .pocket .set { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+    .pocket .p { display: block; font-size: 15px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .binder-note { grid-column: 1 / -1; color: var(--muted); text-align: center; padding: 24px 0; }
+
+    /* ---------- Shop the case ---------- */
+    .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cat { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 20px; }
+    .cat h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 850; margin: 0 0 10px; }
+    .cat h3 svg { color: var(--mp-red); width: 20px; height: 20px; }
+    .cat ul { list-style: none; margin: 0; padding: 0; }
+    .cat li a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 15px; font-weight: 550; }
+    .cat li:first-child a { border-top: 0; }
+    .cat li a:hover { color: var(--mp-pink); }
+    .cat .count { color: var(--muted); font-weight: 650; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+    /* ---------- The app ---------- */
+    .app-promo { margin-top: 56px; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; padding: 28px 32px; border-radius: 22px; border: 1px solid var(--border); background: radial-gradient(120% 140% at 0% 0%, rgba(224, 48, 76, 0.22), transparent 55%), var(--bg-soft); }
+    .app-promo > img { width: 72px; height: auto; }
+    .app-promo h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; font-style: italic; letter-spacing: -0.035em; }
+    .app-promo h2 em { color: var(--mp-pink); }
+    .app-promo p { margin: 0; color: #c9c9d2; max-width: 60ch; }
+    .promo-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 14px; }
+    .promo-links a { font-weight: 650; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+    .promo-links a:hover { text-decoration: underline; }
+
+    /* ---------- The website's own pages (contact, schedule, guides, new arrivals) ---------- */
+    .page { max-width: 960px; margin: 0 auto; padding: 8px 24px 24px; }
+    .page-title { display: flex; align-items: center; gap: 12px; margin: 34px 0 6px; font-size: 2rem; font-weight: 900; font-style: italic; letter-spacing: -0.035em; line-height: 1.15; }
+    .page-title::before { content: ""; flex: 0 0 auto; width: 5px; height: 1em; border-radius: 3px; background: var(--mp-red); }
     .page-lead { margin: 0 0 22px; color: var(--muted); font-size: 1.02rem; }
-    .page-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 6px 22px; box-shadow: 0 6px 18px rgba(20, 10, 10, 0.06); }
+    .page-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 6px 22px; }
     .page-text { padding: 18px 22px; }
     .page-text p { margin: 0 0 12px; line-height: 1.6; }
     .page-text p:last-child { margin-bottom: 0; }
@@ -162,65 +197,49 @@
     .page-text.legal h2:first-child { margin-top: 4px; }
     .page-text.legal ul { margin: 0 0 12px; padding-left: 22px; line-height: 1.6; }
     .page-text.legal li { margin-bottom: 4px; }
-    .page-text.legal a { color: var(--red); font-weight: 600; }
+    .page-text.legal a { color: var(--link); font-weight: 600; }
     .page-more { margin: 22px 0 0; display: flex; gap: 22px; flex-wrap: wrap; }
-    .page-more a { color: var(--red); font-weight: 700; text-decoration: none; }
+    .page-more a { color: var(--link); font-weight: 700; text-decoration: none; }
     .page-more a:hover { text-decoration: underline; }
     .page-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .contact-tile {
-      display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 16px; text-decoration: none; color: var(--text);
-      background: #fff; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(20, 10, 10, 0.06); transition: transform 0.15s ease;
-    }
-    a.contact-tile:hover { transform: translateY(-2px); }
-    .contact-icon { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--red); color: #fff; }
+    .contact-tile { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--mp-radius-lg); text-decoration: none; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); transition: transform 0.15s ease, border-color 0.15s ease; }
+    a.contact-tile:hover { transform: translateY(-2px); border-color: #3d3d47; }
+    .contact-icon { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 77, 103, 0.12); color: var(--mp-pink); }
     .contact-icon svg { width: 22px; height: 22px; }
     .contact-tile strong { display: block; font-size: 1.02rem; }
     .contact-tile span span { color: var(--muted); font-size: 0.9rem; word-break: break-word; }
     .contact-wide { grid-column: 1 / -1; }
     .show-list { display: flex; flex-direction: column; gap: 16px; }
-    .show-row {
-      display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 18px; border-radius: 18px; color: #fff; scroll-margin-top: 70px;
-      background: radial-gradient(120% 90% at 0% 100%, rgba(231, 21, 22, 0.45), rgba(231, 21, 22, 0) 60%), linear-gradient(160deg, var(--panel-top), var(--panel-bottom));
-      box-shadow: var(--shadow);
-    }
-    .show-row:target { outline: 3px solid var(--red); outline-offset: 3px; }
-    .show-row .show-cal { width: 76px; align-self: start; }
+    .show-row { display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 18px; border-radius: var(--mp-radius-lg); color: #fff; scroll-margin-top: 130px; border: 1px solid var(--border); background: radial-gradient(120% 90% at 0% 100%, rgba(224, 48, 76, 0.3), rgba(224, 48, 76, 0) 60%), linear-gradient(160deg, var(--panel-top), var(--panel-bottom)); }
+    .show-row:target { outline: 3px solid var(--mp-pink); outline-offset: 3px; }
     .show-row h2 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 800; }
     .show-row p { margin: 0 0 4px; color: rgba(255, 255, 255, 0.78); }
     .show-row p strong { color: #fff; }
+    .show-cal { flex: 0 0 auto; width: 76px; align-self: start; border-radius: 12px; overflow: hidden; background: #fff; color: #121214; text-align: center; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+    .show-cal span { display: block; background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 0; }
+    .show-cal strong { display: block; font-size: 1.7rem; font-weight: 900; padding: 2px 0 4px; }
     .show-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .show-links .panel-link { margin-top: 0; }
+    .panel-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; font-weight: 700; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
+    .panel-link:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.7); }
     /* Our apps (/apps): one card per app, its download and web buttons below */
     .app-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .app-tile {
-      display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 18px;
-      background: #fff; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(20, 10, 10, 0.06);
-    }
+    .app-tile { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: var(--mp-radius-lg); background: var(--bg-soft); border: 1px solid var(--border); }
     .app-head { display: flex; align-items: center; gap: 14px; }
     .app-icon { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; overflow: hidden; background: var(--red); color: #fff; }
     .app-icon img { width: 100%; height: 100%; object-fit: cover; }
     .app-icon svg { width: 30px; height: 30px; }
     .app-head h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
-    .app-tag { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+    .app-tag { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--tile); color: var(--muted); font-size: 0.8rem; font-weight: 700; }
     .app-tile p { margin: 0; color: var(--muted); line-height: 1.55; }
     .app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-    .app-links .btn { padding: 10px 18px; font-size: 0.95rem; }
-    .btn-soft { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
-    .btn-soft:hover { background: var(--tile); }
     .app-links .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; box-shadow: none; }
-    .page-empty { padding: 28px; text-align: center; color: var(--muted); background: var(--bg-soft); border-radius: 18px; }
-    .arrivals { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 24px 18px; }
-    @media (max-width: 640px) {
-      .page-title { font-size: 1.55rem; }
-      .show-row { grid-template-columns: 60px 1fr; gap: 14px; padding: 16px; }
-      .show-row .show-cal { width: 60px; }
-      .arrivals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
-    }
+    .page-empty { padding: 28px; text-align: center; color: var(--muted); background: var(--bg-soft); border: 1px dashed #3a3a44; border-radius: var(--mp-radius-lg); list-style: none; grid-column: 1 / -1; }
+    #pageNew { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 
     /* Developer's updates (posts written in the shop app; formatPost below) */
     .posts { display: flex; flex-direction: column; gap: 18px; }
-    .post { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px 24px; box-shadow: 0 6px 18px rgba(20, 10, 10, 0.06); scroll-margin-top: 70px; }
-    .post-date { display: inline-block; margin-bottom: 6px; color: var(--red); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .post { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 20px 24px; scroll-margin-top: 130px; }
+    .post-date { display: inline-block; margin-bottom: 6px; color: var(--mp-pink); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
     .post h2 { margin: 0 0 10px; font-size: 1.35rem; font-weight: 900; line-height: 1.25; }
     .post-body { line-height: 1.65; overflow-wrap: anywhere; }
     .post-body > :last-child { margin-bottom: 0; }
@@ -229,8 +248,8 @@
     .post-body ul, .post-body ol { margin: 0 0 12px; padding-left: 24px; }
     .post-body li { margin: 0 0 5px; }
     .post-body hr { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
-    .post-body a { color: var(--red); font-weight: 700; }
-    .post-body code { background: var(--bg-soft); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
+    .post-body a { color: var(--link); font-weight: 700; }
+    .post-body code { background: var(--tile); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
     .post-tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.74em; font-weight: 800; color: #fff; background: #555; vertical-align: 1px; }
     .post-tag-new { background: #19692c; } .post-tag-fixed { background: #16409b; } .post-tag-improved { background: #3d2391; } .post-tag-soon { background: #9a5b00; }
 
@@ -238,323 +257,235 @@
     .site-form { display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; }
     .site-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 800; }
     .site-form label small { font-weight: 600; color: var(--muted); }
-    .site-form input, .site-form textarea, .site-form select {
-      width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
-      font: inherit; font-weight: 500; color: var(--text); background: #fff;
-    }
+    .site-form input, .site-form textarea, .site-form select { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #3a3a44; border-radius: 12px; font: inherit; font-weight: 500; color: var(--text); background: var(--bg); }
+    .site-form ::placeholder { color: #8a8a96; }
     .site-form textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
-    .site-form input:focus, .site-form textarea:focus, .site-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: transparent; }
-    .site-form .bad { border-color: var(--red); background: #fff6f6; }
+    .site-form input:focus, .site-form textarea:focus, .site-form select:focus { outline: 2px solid var(--mp-pink); outline-offset: 1px; border-color: transparent; }
+    .site-form .bad { border-color: var(--mp-down); background: #2a1216; }
     .form-row { display: grid; grid-template-columns: minmax(150px, 200px) 1fr; gap: 12px; align-items: end; }
     .form-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .form-note { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
     .form-line { margin: 0; font-weight: 700; min-height: 1.4em; }
-    .form-line.err { color: var(--red); }
+    .form-line.err { color: var(--mp-down); }
     .form-done { padding: 30px 24px; text-align: center; }
     .form-done h2 { margin: 0 0 6px; font-size: 1.4rem; }
     .form-done p { margin: 0; color: var(--muted); }
     .site-form .btn { align-self: flex-start; }
     .site-form .btn[disabled] { opacity: 0.6; cursor: wait; }
-    @media (max-width: 640px) {
-      .post { padding: 16px 18px; }
-      .form-row { grid-template-columns: 1fr; }
-      .site-form { padding: 18px; }
-      .site-form .btn { align-self: stretch; }
-    }
 
     /* The condition guide (owner's pictures, Nov 2026): example cards that turn over, then each condition's box */
     .flip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 34px; }
     .flip-wrap { margin: 0; text-align: center; }
-    .flip {
-      display: block; width: 100%; padding: 0; border: 0; background: none; cursor: grab; perspective: 1400px;
-      touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
-    }
+    .flip { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: grab; perspective: 1400px; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
     .flip:active { cursor: grabbing; }
-    .flip:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; border-radius: 14px; }
+    .flip:focus-visible { outline: 3px solid var(--mp-pink); outline-offset: 4px; border-radius: 14px; }
     .flip-inner { position: relative; display: block; aspect-ratio: var(--ar, 540 / 711); transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .flip.dragging .flip-inner { transition: none; }
-    .flip-face {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    }
-    .flip-face img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 10px 14px rgba(20, 10, 10, 0.25)); }
+    .flip-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-face img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5)); }
     .flip-back { transform: rotateY(180deg); }
     .flip-wrap figcaption { margin-top: 12px; }
     .flip-wrap figcaption strong { display: block; font-size: 1.02rem; }
     .flip-wrap figcaption span { color: var(--muted); font-size: 0.88rem; }
     .cond-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .cond-box { --c: var(--ink); background: #fff; border: 2px solid var(--c); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(20, 10, 10, 0.06); }
+    .cond-box { --c: #555; background: var(--bg-soft); border: 2px solid var(--c); border-radius: 16px; overflow: hidden; }
     .cond-box h2 { margin: 0; padding: 10px 14px; background: var(--c); color: #fff; text-align: center; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.01em; }
     .cond-box > div { padding: 14px 18px 16px; }
     .cond-tag { display: table; margin: 0 auto 8px; padding: 2px 12px; border-radius: 5px; background: var(--c); color: #fff; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
     .cond-box p { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 2px solid var(--c); text-align: center; font-weight: 600; line-height: 1.4; }
     .cond-box ul { margin: 0; padding: 0; list-style: none; }
     .cond-box li { position: relative; padding-left: 20px; margin: 0 0 6px; font-size: 0.93rem; line-height: 1.4; }
-    .cond-box li::before { content: ""; position: absolute; left: 2px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+    .cond-box li::before { content: ""; position: absolute; left: 2px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
     .cond-nm { --c: #19692c; } .cond-lp { --c: #16409b; } .cond-mp { --c: #3d2391; } .cond-hp { --c: #1b2e86; } .cond-dmg { --c: #b5141a; }
+
+    /* ---------- Footer ---------- */
+    footer { margin-top: 72px; border-top: 1px solid var(--border); padding: 40px 0 40px; color: var(--muted); font-size: 14px; }
+    .foot { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 28px; }
+    .foot h2 { color: var(--text); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px; }
+    .foot ul { list-style: none; margin: 0; padding: 0; }
+    .foot li { margin: 2px 0; }
+    .foot li a { display: inline-block; padding: 3px 0; }
+    .foot a { color: var(--muted); text-decoration: none; }
+    .foot a:hover { color: var(--text); }
+    .foot a.mp-wordmark { color: var(--text); }
+    .foot .about p { margin: 14px 0 0; max-width: 34ch; }
+    .foot-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font-size: 13px; }
+    .foot-bottom a { color: var(--muted); }
+    .foot-bottom a:hover { color: var(--text); }
+    .foot-links { display: inline-flex; gap: 18px; flex-wrap: wrap; }
+    .foot-legal { flex-basis: 100%; margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; }
+
+    /* ---------- Narrower screens ---------- */
+    @media (max-width: 1080px) {
+      .pockets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .foot { grid-template-columns: 1fr 1fr 1fr; }
+      .foot .about { grid-column: 1 / -1; }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 36px; }
+      .strip, .cats { grid-template-columns: 1fr; }
+      .app-promo { grid-template-columns: 1fr; }
+      .bar > .search, .head-actions [data-tcgplayer] { display: none; }
+      .head-actions { margin-left: auto; }
+      .menu-toggle { display: inline-flex; width: 48px; min-height: 48px; padding: 0; }
+      .main-nav { display: none; }
+      .site-header.open .main-nav { display: block; max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; padding-bottom: 12px; }
+      .nav-links { flex-direction: column; }
+      .m-search { display: block; padding: 12px 0 4px; }
+      .m-search .search { max-width: none; margin: 0; }
+      .nav-top { width: 100%; justify-content: space-between; min-height: 48px; font-size: 16px; color: var(--text); }
+      .nav-ext { display: block; } /* phones: the top-row button is hidden, so the menu carries the link */
+      .nav-menu { position: static; padding: 0 0 8px; }
+      .nav-menu-box { min-width: 0; max-width: none; box-shadow: none; }
+      .nav-menu a { min-height: 44px; }
+      /* The site's own pages on phones: no menu button, Home / Scan a card and the search always showing */
+      .subpage .menu-toggle { display: none; }
+      .subpage .main-nav { display: flex; align-items: center; gap: 4px; padding-bottom: 8px; }
+      .subpage .m-search { order: 2; flex: 1; min-width: 0; padding: 8px 0 0; }
+      .subpage .nav-links { flex-direction: row; flex: 0 0 auto; padding-top: 8px; }
+      .subpage .nav-top { width: auto; font-size: 15px; padding: 0 8px; }
+      .mp-section-head h2 { scroll-margin-top: 90px; }
+    }
+    @media (max-width: 640px) {
+      .wrap, .page { padding-left: 16px; padding-right: 16px; }
+      .mp-wordmark { font-size: 18px; }
+      .mp-wordmark small { display: none; }
+      .fan { gap: 12px; }
+      .spot { padding: 12px; }
+      .price { font-size: 21px; }
+      .price-row { flex-direction: column; align-items: flex-start; }
+      .pockets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #pageNew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mp-section-head { align-items: flex-start; }
+      .mp-section-head h2 { font-size: 21px; }
+      .app-promo { padding: 24px 20px; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .page-title { font-size: 1.6rem; }
+      .show-row { grid-template-columns: 60px 1fr; gap: 14px; padding: 16px; }
+      .show-row .show-cal { width: 60px; }
+      .post { padding: 16px 18px; }
+      .form-row { grid-template-columns: 1fr; }
+      .site-form { padding: 18px; }
+      .site-form .btn { align-self: stretch; }
+    }
     @media (max-width: 760px) {
       .flip-grid { grid-template-columns: minmax(0, 340px); justify-content: center; gap: 30px; }
     }
-    @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
-
-    main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
-
-    /* Check a price */
-    .scan {
-      margin: 22px 0 6px; padding: 18px 22px;
-      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
-      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 18px;
-    }
-    .scan-icon {
-      flex: 0 0 auto; width: 54px; height: 54px; border-radius: 14px; background: var(--red); color: #fff;
-      box-shadow: 0 4px 12px rgba(231, 21, 22, 0.3);
-      display: grid; place-items: center;
-    }
-    .scan-icon svg { width: 30px; height: 30px; }
-    .scan-text { flex: 1 1 260px; }
-    .scan-text h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
-    .scan-text p { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 999px; border: 0; cursor: pointer;
-      font: inherit; font-weight: 800; text-decoration: none; white-space: nowrap;
-    }
-    .btn-red { background: var(--red); color: #fff; box-shadow: 0 4px 12px rgba(231, 21, 22, 0.3); }
-    .btn-red:hover { background: #cc1012; }
-    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: #b9bdc6; }
-    .scan-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    /* The three boxes: dark, so card art and prices stand out; the shop red as the accent */
-    /* align-items end: a title that wraps to two lines doesn't push its box below the others */
-    .boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 30px 0 8px; align-items: end; }
-    .box h2 {
-      margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.01em;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .box h2::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: var(--red); }
-    .panel, .show {
-      position: relative; overflow: hidden; height: 250px; border-radius: 20px; color: #fff; text-decoration: none;
-      background:
-        radial-gradient(120% 90% at 0% 100%, rgba(231, 21, 22, 0.45), rgba(231, 21, 22, 0) 60%),
-        linear-gradient(160deg, var(--panel-top), var(--panel-bottom));
-      box-shadow: var(--shadow);
-    }
-    .panel {
-      display: grid; grid-template-columns: 42% 1fr; gap: 16px; padding: 16px 18px 16px 14px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    a.panel:hover, a.panel:focus-visible { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(20, 10, 10, 0.28); outline: none; }
-    .panel-pic { display: flex; align-items: center; justify-content: center; min-height: 0; }
-    .panel-pic img {
-      max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4.5%/3.2%;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
-      transition: transform 0.2s ease;
-    }
-    a.panel:hover .panel-pic img { transform: rotate(-2deg) scale(1.03); }
-    .panel-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-top: 2px; }
-    .panel-name { font-weight: 800; font-size: 1.12rem; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .panel-sub { color: rgba(255, 255, 255, 0.68); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .panel-price { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    .panel-price strong { font-size: 1.7rem; font-weight: 900; line-height: 1; }
-    .chip { font-size: clamp(0.62rem, 2.6vw, 0.74rem); white-space: nowrap; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
-    .chip-up { background: rgba(46, 204, 113, 0.18); color: #7af0a8; }
-    .panel-link {
-      margin-top: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff; font-weight: 700; font-size: 0.8rem; text-decoration: none; white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .panel-link:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.7); }
-    .show { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
-    .show-date { display: flex; align-items: center; gap: 14px; }
-    .show-cal {
-      flex: 0 0 auto; width: 64px; border-radius: 12px; overflow: hidden; background: #fff; color: var(--ink); text-align: center;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-    }
-    .show-cal span { display: block; background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 0; }
-    .show-cal strong { display: block; font-size: 1.7rem; font-weight: 900; padding: 2px 0 4px; }
-    .show-name { font-size: 1.22rem; font-weight: 800; line-height: 1.2; }
-    .show-when { color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; margin-top: 2px; }
-    .show-where { margin-top: auto; font-size: 0.92rem; color: rgba(255, 255, 255, 0.75); }
-    .show-where strong { display: block; color: #fff; font-size: 1rem; }
-    .empty { margin: auto; text-align: center; color: rgba(255, 255, 255, 0.85); font-weight: 600; }
-    .preview-tag {
-      display: inline-block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; vertical-align: middle;
-      background: #ffd95a; color: #4a3900; border-radius: 999px; padding: 2px 8px; margin-left: 6px;
-    }
-
-    /* Newest IR / SIR row */
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 34px 0 12px; flex-wrap: wrap; }
-    .section-head h2 { margin: 0; font-size: 1.35rem; font-weight: 800; }
-    .section-head a { font-weight: 700; color: var(--red); text-decoration: none; }
-    .rail {
-      display: grid; grid-auto-flow: column; grid-auto-columns: 172px; gap: 16px;
-      overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin;
-      /* Faded right edge: shows customers there's more to swipe (dropped once they reach the end) */
-      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
-      mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
-    }
-    .rail.at-end { -webkit-mask-image: none; mask-image: none; }
-    .tile { scroll-snap-align: start; text-decoration: none; color: var(--text); }
-    .tile-pic {
-      aspect-ratio: 63 / 88; border-radius: 10px; background: var(--tile); overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); transition: transform 0.15s ease;
-    }
-    .tile:hover .tile-pic { transform: translateY(-3px); }
-    .tile-pic img { width: 100%; height: 100%; object-fit: cover; }
-    .tile-name { margin-top: 8px; font-weight: 700; font-size: 0.92rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tile-sub { color: var(--muted); font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tile-price { font-weight: 900; margin-top: 2px; }
-    .rarity { display: inline-block; font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 2px 7px; margin-top: 4px; background: #f2e9ff; color: #5a2a9c; }
-    .rarity.sir { background: linear-gradient(90deg in oklch, #ffe7a3, #ffc9e0, #c9e4ff); color: #3b2a00; }
-
-    /* Contact */
-    footer { margin-top: 40px; background: linear-gradient(to bottom, var(--nav-top), var(--nav-bottom)); color: #fff; }
-    .foot { max-width: 1280px; margin: 0 auto; padding: 28px 16px 22px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; }
-    .foot h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 800; }
-    .foot p { margin: 0 0 6px; color: rgba(255, 255, 255, 0.8); font-size: 0.92rem; }
-    .foot a { text-decoration: none; }
-    .foot a:hover { text-decoration: underline; }
-    .socials { display: flex; gap: 10px; flex-wrap: wrap; }
-    .socials a {
-      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1); font-weight: 600; font-size: 0.9rem;
-    }
-    .socials a:hover { background: rgba(255, 255, 255, 0.2); text-decoration: none; }
-    .socials svg { width: 16px; height: 16px; }
-    .foot-bottom {
-      max-width: 1280px; margin: 0 auto; padding: 14px 16px 22px; border-top: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: rgba(255, 255, 255, 0.65);
-    }
-    .foot-bottom a { color: rgba(255, 255, 255, 0.85); }
-    .foot-links { display: inline-flex; gap: 18px; flex-wrap: wrap; }
-    .foot-legal { flex-basis: 100%; font-size: 0.74rem; line-height: 1.4; color: rgba(255, 255, 255, 0.55); }
-
-    /* Tablets: boxes two across, the show box under them */
-    @media (max-width: 1100px) {
-      .nav-links a, .nav-top { padding: 12px 7px; font-size: 0.9rem; }
-      .nav-search { flex-basis: 170px; }
-    }
-    @media (max-width: 980px) {
-      .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-      .boxes .box:last-child { grid-column: 1 / -1; }
-      .menu-btn { display: inline-flex; }
-      .nav-inner { flex-wrap: wrap; }
-      .nav-search { flex: 1 1 auto; margin-left: auto; max-width: 340px; }
-      .nav-links {
-        display: none; order: 3; flex-basis: 100%; flex-direction: column; padding: 4px 0 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-      }
-      .nav.open .nav-links { display: flex; }
-      .nav-links a, .nav-top { padding: 12px 8px; font-size: 1rem; width: 100%; justify-content: space-between; }
-      .nav-menu { position: static; padding: 0 0 6px 10px; }
-      .nav-menu-box { min-width: 0; max-width: none; background: rgba(255, 255, 255, 0.06); color: #fff; box-shadow: none; border-top: 0; }
-      .nav-menu a, .nav-menu button.menu-link { color: #fff; }
-      .nav-menu a:hover, .nav-menu button.menu-link:hover { background: rgba(255, 255, 255, 0.1); }
-      .menu-count, .menu-date { background: rgba(255, 255, 255, 0.12); color: #fff; }
-      .menu-sub, .menu-head, .menu-note { color: rgba(255, 255, 255, 0.7); }
-      .menu-sep { background: rgba(255, 255, 255, 0.15); }
-      .subpage .menu-btn { display: none; }
-      .subpage .nav-inner { flex-wrap: nowrap; }
-      .subpage .nav-links { display: flex; order: 0; flex: 0 0 auto; flex-direction: row; padding: 0; border-top: 0; }
-      .subpage .nav-links a { width: auto; padding: 12px 8px; font-size: 0.95rem; }
-      .subpage .nav-search { min-width: 0; }
-    }
-    /* Phones: one column */
-    @media (max-width: 640px) {
-      .boxes { grid-template-columns: minmax(0, 1fr); }
-      .panel, .show { height: 236px; }
-      .scan { padding: 16px; }
-      .scan-actions { width: 100%; }
-      .scan-actions .btn { flex: 1 1 auto; }
-      .foot { grid-template-columns: 1fr; gap: 20px; }
-      .rail { grid-auto-columns: 140px; }
-    }
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
+      * { transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
-  <header class="masthead">
-    <a href="/" aria-label="Kanto Misplay Society home"><img src="/home-header.webp" alt="KMS" width="736" height="270" fetchpriority="high"></a>
-  </header>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <nav class="nav" id="nav" aria-label="Main">
-    <div class="nav-inner">
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        Menu
-      </button>
+  <header class="site-header" id="nav">
+    <div class="wrap bar">
+      <a class="mp-wordmark" href="/" aria-label="Kanto Misplay Society, home">
+        <img class="mp-mark" src="/brand/mark.svg" alt="" width="26" height="34">
+        <span>Kanto Mis<em>play</em> Society<small>Pokémon singles · supplies · packs</small></span>
+      </a>
+      <form class="search" role="search" action="/stock" method="get">
+        <label class="sr-only" for="q">Search our cards and supplies</label>
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="q" name="q" type="search" placeholder="Search cards, sleeves, deck boxes…">
+      </form>
+      <div class="head-actions">
+        <a class="btn btn-ghost" href="#" data-tcgplayer hidden>TCGplayer <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <button class="btn btn-ghost menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <nav class="main-nav wrap" id="mainNav" aria-label="Main">
+      <div class="m-search">
+        <form class="search" role="search" action="/stock" method="get">
+          <label class="sr-only" for="q2">Search our cards and supplies</label>
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input id="q2" name="q" type="search" placeholder="Search cards and supplies…">
+        </form>
+      </div>
       <ul class="nav-links" id="navLinks">
-        <li class="nav-sub"><a href="/">Home</a></li>
-        <li class="nav-sub"><a href="/?scan" data-scan>Scan a card</a></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-singles">TCG Singles <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="nav-sub"><a class="nav-top" href="/">Home</a></li>
+        <li class="nav-sub"><a class="nav-top" href="/?scan" data-scan>Scan a card</a></li>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-singles">TCG Singles <i data-lucide="chevron-down" aria-hidden="true"></i></button>
           <div class="nav-menu" id="menu-singles"><div class="nav-menu-box" id="menuBox-singles"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-supplies">Supplies <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-supplies">Supplies <i data-lucide="chevron-down" aria-hidden="true"></i></button>
           <div class="nav-menu" id="menu-supplies"><div class="nav-menu-box" id="menuBox-supplies"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-packs">Packs <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-packs">Packs <i data-lucide="chevron-down" aria-hidden="true"></i></button>
           <div class="nav-menu" id="menu-packs"><div class="nav-menu-box" id="menuBox-packs"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-app">App <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-app">App <i data-lucide="chevron-down" aria-hidden="true"></i></button>
           <div class="nav-menu" id="menu-app"><div class="nav-menu-box">
             <a href="/apps"><span>Get our apps<span class="menu-sub">Downloads and links</span></span></a>
             <a href="https://demo.kantomisplay.cc" target="_blank" rel="noopener"><span>Demo site<span class="menu-sub">Try our shop app yourself</span></span></a>
             <div class="menu-sep"></div>
             <a href="/updates"><span>Developer's updates<span class="menu-sub">What's new in the app</span></span></a>
             <a href="/feature-request"><span>Feature request<span class="menu-sub">Tell us what the app should do</span></span></a>
-            <a href="/beta"><span>Request beta access<span class="menu-sub">Try new versions first</span></span></a>
             <a href="/vote"><span>Vote on our new look<span class="menu-sub">Pick the app's new icon and opening screen</span></span></a>
           </div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-contact">Contact <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-contact">Contact <i data-lucide="chevron-down" aria-hidden="true"></i></button>
           <div class="nav-menu" id="menu-contact"><div class="nav-menu-box" id="menuBox-contact"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-schedule">Schedule <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-schedule">Schedule <i data-lucide="chevron-down" aria-hidden="true"></i></button>
           <div class="nav-menu" id="menu-schedule"><div class="nav-menu-box" id="menuBox-schedule"></div></div></li>
-        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-resources">Resources <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <li class="has-menu"><button class="nav-top" aria-expanded="false" aria-controls="menu-resources">Resources <i data-lucide="chevron-down" aria-hidden="true"></i></button>
           <div class="nav-menu" id="menu-resources"><div class="nav-menu-box" id="menuBox-resources"></div></div></li>
-        <li><a href="#" data-tcgplayer>TCGplayer</a></li>
+        <li class="nav-ext"><a class="nav-top" href="#" data-tcgplayer>Our TCGplayer store <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></li>
       </ul>
-      <form class="nav-search" role="search" action="/stock" method="get">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" name="q" placeholder="Search" aria-label="Search our cards">
-      </form>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <main id="homeView">
-    <section class="scan" aria-label="Check a price">
-      <div class="scan-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg>
+  <div id="main">
+  <main id="homeView" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Collect smart, trade smarter.<br><em>No misplays.</em></h1>
+        <div class="hero-ctas">
+          <a class="btn btn-red btn-lg" href="#newest-head"><i data-lucide="sparkles" aria-hidden="true"></i> See what's new</a>
+          <a class="btn btn-ghost btn-lg" href="/stock?type=cards">Browse singles</a>
+        </div>
       </div>
-      <div class="scan-text">
-        <h2>Check a price</h2>
-        <p>Scan the QR sticker on any of our cards for today's price, in every condition.</p>
-      </div>
-      <div class="scan-actions">
-        <a class="btn btn-red" href="/?scan" data-scan>Scan a sticker</a>
+      <div class="fan">
+        <article class="spot" aria-labelledby="featuredHead">
+          <h2 class="spot-label" id="featuredHead"><i data-lucide="star" aria-hidden="true"></i> Featured item</h2>
+          <div class="spot-body" id="featured"></div>
+        </article>
+        <article class="spot" aria-labelledby="jumpHead">
+          <h2 class="spot-label" id="jumpHead"><i data-lucide="trending-up" aria-hidden="true"></i> Biggest jump this week</h2>
+          <div class="spot-body" id="jump"></div>
+        </article>
       </div>
     </section>
 
-    <div class="boxes">
-      <section class="box" aria-labelledby="featuredHead">
-        <h2 id="featuredHead">Featured Item</h2>
-        <div id="featured"></div>
-      </section>
-      <section class="box" aria-labelledby="jumpHead">
-        <h2 id="jumpHead">Biggest Price Jump This Week</h2>
-        <div id="jump"></div>
-      </section>
-      <section class="box" id="next-show" aria-labelledby="showHead">
-        <h2 id="showHead">Next Show</h2>
-        <div id="show"></div>
-      </section>
-    </div>
+    <section class="strip" aria-label="Shows and contact">
+      <div class="tile" id="next-show"></div>
+      <div class="tile" id="sayHi"></div>
+    </section>
 
-    <div class="section-head">
-      <h2 id="newest-head">Newest Illustration Rares in stock</h2>
-      <a href="/new-arrivals">See them all →</a>
-    </div>
-    <div class="rail" id="newest" aria-label="Newest Illustration Rares and Special Illustration Rares in stock"></div>
+    <div class="mp-section-head"><h2 id="newest-head">Newest Illustration Rares in stock</h2><a href="/new-arrivals">See them all <i data-lucide="arrow-right" aria-hidden="true"></i></a></div>
+    <section class="binder" aria-labelledby="newest-head">
+      <ul class="pockets" id="newest"></ul>
+    </section>
+
+    <div class="mp-section-head"><h2 id="shop-head">Shop the case</h2><a href="/stock?type=items">All our items <i data-lucide="arrow-right" aria-hidden="true"></i></a></div>
+    <section class="cats" aria-labelledby="shop-head">
+      <div class="cat"><h3><i data-lucide="layers" aria-hidden="true"></i> Singles</h3><ul id="caseSingles"></ul></div>
+      <div class="cat"><h3><i data-lucide="shield" aria-hidden="true"></i> Supplies</h3><ul id="caseSupplies"></ul></div>
+      <div class="cat"><h3><i data-lucide="package" aria-hidden="true"></i> Packs</h3><ul id="casePacks"></ul></div>
+    </section>
+
+    <section class="app-promo" aria-labelledby="app-title">
+      <img src="/brand/mark.svg" alt="" width="72" height="95">
+      <div>
+        <h2 id="app-title">Mis<em>play</em> Collecting</h2>
+        <p>Our own collection app. Track your collection, see what moved this week, and find what's missing from your binder.</p>
+        <div class="promo-links">
+          <a href="https://demo.kantomisplay.cc" target="_blank" rel="noopener">Try the demo</a>
+          <a href="/updates">Developer's updates</a>
+          <a href="/feature-request">Feature request</a>
+          <a href="/vote">Vote on our new look</a>
+        </div>
+      </div>
+      <a class="btn btn-red" href="/apps"><i data-lucide="smartphone" aria-hidden="true"></i> Get our apps</a>
+    </section>
   </main>
 
   <!-- The website's own pages (owner's request, Nov 2026): kantomisplay.cc/contact, /schedule, /condition-guide,
@@ -639,7 +570,7 @@
       <h1 class="page-title">Developer's updates</h1>
       <p class="page-lead">What's new in our shop app.</p>
       <div class="posts" id="pageUpdates"><div class="page-empty">Loading…</div></div>
-      <p class="page-more"><a href="/feature-request">Suggest a feature →</a> <a href="/beta">Request beta access →</a></p>
+      <p class="page-more"><a href="/feature-request">Suggest a feature →</a></p>
     </section>
     <section data-page="feature-request" data-title="Feature request" hidden>
       <h1 class="page-title">Feature request</h1>
@@ -804,7 +735,7 @@
         </article>
         <article class="app-tile">
           <div class="app-head">
-            <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <span class="app-icon"><i data-lucide="monitor" aria-hidden="true"></i></span>
             <div><h2>Shop app demo</h2><span class="app-tag">Web</span></div>
           </div>
           <p>Try the app we built to run our shop: pricing, sales and inventory. Nothing you do is saved.</p>
@@ -813,51 +744,71 @@
           </div>
         </article>
       </div>
-      <p class="page-more"><a href="/updates">Developer's updates →</a> <a href="/beta">Request beta access →</a></p>
+      <p class="page-more"><a href="/updates">Developer's updates →</a></p>
     </section>
     <section data-page="new-arrivals" data-title="New arrivals" hidden>
       <h1 class="page-title">Newest Illustration Rares in stock</h1>
       <p class="page-lead">The latest Illustration Rares and Special Illustration Rares to join our stock. Tap a card for its price in every condition.</p>
-      <div class="arrivals" id="pageNew"></div>
+      <ul class="pockets" id="pageNew"></ul>
       <p class="page-more"><a href="/stock?type=cards">See all our singles →</a></p>
     </section>
   </main>
+  </div>
 
   <footer id="contact">
-    <div class="foot">
-      <div>
-        <h3>Kanto Misplay Society</h3>
-        <p>Pokémon singles, packs and supplies at card shows around the area.</p>
-        <p>We also build our own shop app for pricing, sales and inventory. <a href="https://demo.kantomisplay.cc" target="_blank" rel="noopener">Try the demo</a> or read the <a href="/updates">developer's updates</a>.</p>
-        <p>Find us at our <a href="/schedule">next show</a>, or <a href="/contact">get in touch</a>.</p>
+    <div class="wrap">
+      <div class="foot">
+        <div class="about">
+          <a class="mp-wordmark" href="/" aria-label="Kanto Misplay Society, home"><img class="mp-mark" src="/brand/mark.svg" alt="" width="26" height="34"><span>Kanto Mis<em>play</em> Society</span></a>
+          <p>A local Pokémon card shop. Find us at shows, or shop online any time.</p>
+        </div>
+        <div>
+          <h2>Shop</h2>
+          <ul>
+            <li><a href="/stock?type=cards">TCG Singles</a></li>
+            <li><a href="/stock?type=items">Supplies</a></li>
+            <li><a href="/stock?type=sealed">Packs</a></li>
+            <li><a href="/new-arrivals">New arrivals</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/condition-guide">Card condition guide</a></li>
+            <li><a href="/how-we-price">How our prices work</a></li>
+            <li><a href="/?scan" data-scan>Check a price</a></li>
+            <li><a href="/schedule">Full schedule</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>App</h2>
+          <ul>
+            <li><a href="/apps">Get our apps</a></li>
+            <li><a href="https://demo.kantomisplay.cc" target="_blank" rel="noopener">Demo site</a></li>
+            <li><a href="/updates">Developer's updates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul id="footContact"><li><a href="/contact">All contact details</a></li></ul>
+        </div>
       </div>
-      <div>
-        <h3>Contact</h3>
-        <p id="contactEmail"></p>
-        <p id="contactPhone"></p>
-        <p id="contactNone">Find us at our next show.</p>
+      <div class="foot-bottom">
+        <span>© <span id="year"></span> Kanto Misplay Society. Prices update every night.</span>
+        <span class="foot-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://kms-staff.pages.dev/">Staff login</a></span>
+        <p class="foot-legal">Card names, pictures and trademarks belong to their owners (The Pokémon Company, Nintendo, Creatures,
+          GAME FREAK, Wizards of the Coast, Konami, Bandai, Disney, Ravensburger) and are shown only to identify cards. Prices and card pictures come from TCGplayer.
+          Not affiliated with or endorsed by any of them. This product uses TCGplayer data but is not endorsed or certified by TCGplayer.</p>
       </div>
-      <div id="followBox">
-        <h3>Follow us</h3>
-        <div class="socials" id="socials"></div>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="year"></span> Kanto Misplay Society. Prices update every night.</span>
-      <span class="foot-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://kms-staff.pages.dev/">Staff login</a></span>
-      <span class="foot-legal">Card names, pictures and trademarks belong to their owners (The Pokémon Company, Nintendo, Creatures,
-        GAME FREAK, Wizards of the Coast, Konami, Bandai, Disney, Ravensburger) and are shown only to identify cards. Prices and card pictures come from TCGplayer.
-        Not affiliated with or endorsed by any of them. This product uses TCGplayer data but is not endorsed or certified by TCGplayer.</span>
     </div>
   </footer>
-
 
   <script>
     (function () {
       // Two files the shop app publishes (kms-app's app/lib/website-home.js): home_kms.json (the shop admin's
       // choices: featured item, shows, contact, socials, TCGplayer store) and home_kms_cards.json (worked out from
-      // KMS stock: the featured item in full, the biggest price jump, the newest Illustration Rares). Read from raw
-      // GitHub like the price page's files (the app's commits skip a site rebuild); from this folder when testing locally.
+      // KMS stock: the featured item in full, the biggest price jump, the newest Illustration Rares, the menu counts).
+      // Read from raw GitHub like the price page's files (the app's commits skip a site rebuild); from this folder when testing locally.
       var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
       var FILES = LOCAL ? '' : 'https://raw.githubusercontent.com/nymsworld/Card.api/main/';
 
@@ -922,6 +873,10 @@
         return html.join('');
       }
 
+      // Lucide swaps each <i data-lucide> for its icon; run after every redraw (and once the library has loaded)
+      function icons() { if (window.lucide) window.lucide.createIcons(); }
+      window.addEventListener('load', icons);
+
       // Only plain https links from the files
       function safeUrl(u) {
         try { var x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; }
@@ -931,18 +886,23 @@
         if (c.kind === 'item') return '/stock?type=items';
         return '/?id=' + encodeURIComponent(c.id) + (c.cond ? '&cond=' + encodeURIComponent(c.cond) : '');
       }
-      function picture(c) {
+      // The card's picture (or a custom item's own photo); alt is left empty where the name is printed right under it
+      function picture(c, opts) {
+        opts = opts || {};
+        var alt = opts.alt === '' ? '' : esc(c.name) + (c.kind === 'item' ? '' : ' card');
+        var lazy = opts.eager ? '' : ' loading="lazy"';
         if (c.kind === 'item') {
           return /^item-pictures\/kms\/[a-z0-9]+\.(webp|jpg)$/.test(c.picture || '')
-            ? '<img loading="lazy" alt="' + esc(c.name) + '" src="' + FILES + esc(c.picture) + '">' : '';
+            ? '<img' + lazy + ' alt="' + alt + '" src="' + FILES + esc(c.picture) + '">' : '';
         }
         var product = (String(c.tcgUrl || '').match(/product\/(\d+)/) || [])[1];
         var tcg = product ? 'https://tcgplayer-cdn.tcgplayer.com/product/' + product + '_in_400x400.jpg' : '';
         var src = safeUrl(c.image) || tcg;
         if (!src) return '';
-        return '<img loading="lazy" alt="' + esc(c.name) + '" src="' + esc(src) + '"' +
+        return '<img' + lazy + ' alt="' + alt + '" src="' + esc(src) + '" width="200" height="280"' +
           (tcg && src !== tcg ? ' data-fallback="' + esc(tcg) + '"' : '') + '>';
       }
+      function cardPic(c, opts) { return '<div class="card-img' + (c.kind === 'item' ? ' item' : '') + '">' + picture(c, opts) + '</div>'; }
       function number(c) { return c.number ? '#' + c.number + (c.printedTotal ? '/' + c.printedTotal : '') : ''; }
       var COND = { NM: 'Near Mint', LP: 'Lightly Played', MP: 'Moderately Played', HP: 'Heavily Played', DMG: 'Damaged' };
 
@@ -950,27 +910,36 @@
       function tcgLink(c) {
         return /^https:\/\/(www\.)?tcgplayer\.com\//.test(c.tcgUrl || '') ? c.tcgUrl : '';
       }
-      function cardPanel(c, chip) {
+      // A highlighted card in the hero (featured item, biggest jump): the box opens its price page, "TCGplayer" its TCGplayer page
+      function spot(c, jump) {
         var tcg = tcgLink(c);
-        var subs = c.kind === 'item' ? [c.description || ''] :
-          [(c.setName || '') + ' ' + number(c), [COND[c.cond] || c.cond, c.rarity].filter(Boolean).join(' · ')];
-        return '<a class="panel" href="' + cardLink(c) + '">' +
-          '<div class="panel-pic">' + picture(c) + '</div>' +
-          '<div class="panel-info">' +
-            '<div class="panel-name">' + esc(c.name) + '</div>' +
-            subs.filter(Boolean).map(function (t) { return '<div class="panel-sub">' + esc(t) + '</div>'; }).join('') +
-            '<div class="panel-price"><strong>' + money(c.price) + '</strong>' + (chip || '') + '</div>' +
-            (tcg ? '<span class="panel-link" role="link" tabindex="0" data-href="' + esc(tcg) + '">TCGplayer ↗</span>' : '') +
-          '</div>' +
-        '</a>';
+        var meta = c.kind === 'item' ? (c.description ? '<p class="meta">' + esc(c.description) + '</p>' : '') :
+          '<p class="meta">' + esc(((c.setName || '') + ' ' + number(c)).trim()) + '</p>' +
+          '<p class="meta">' + [COND[c.cond] || esc(c.cond || ''), c.rarity ? '<b>' + esc(c.rarity) + '</b>' : ''].filter(Boolean).join(' · ') + '</p>';
+        return cardPic(c, { eager: true }) +
+          '<h3><a href="' + cardLink(c) + '">' + esc(c.name) + '</a></h3>' + meta +
+          '<div class="price-row"><span><span class="price">' + money(c.price) + '</span>' + (jump || '') + '</span>' +
+            (tcg ? '<a class="ext" href="' + esc(tcg) + '" target="_blank" rel="noopener">TCGplayer <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>' : '') +
+          '</div>';
       }
-      function empty(text) { return '<div class="show"><div class="empty">' + text + '</div></div>'; }
+      function spotEmpty(text) { return '<p class="spot-empty">' + text + '</p>'; }
+      // One card of the newest Illustration Rares (the homepage's binder and the New arrivals page)
+      function pocket(c) {
+        return '<li class="pocket"><a href="' + cardLink(c) + '">' + cardPic(c, { alt: '' }) +
+          '<span class="name">' + esc(c.name) + '</span>' +
+          '<span class="set">' + esc(((c.setName || '') + ' ' + number(c)).trim()) + '</span>' +
+          '<span class="p">' + money(c.price) + '</span></a></li>';
+      }
 
       var data = { settings: null, cards: null };
       function today() {
         var d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
+      function socialsOf(set) {
+        return (set.socials || []).filter(function (x) { return x && safeUrl(x.url) && NAMES[x.kind]; });
+      }
+      function tel(p) { return 'tel:' + String(p).replace(/[^0-9+]/g, ''); }
 
       function render() {
         var set = data.settings || {};
@@ -978,56 +947,74 @@
         var loading = !data.cards;
 
         // Featured: picked by the shop admin
-        $('featured').innerHTML = cards.featured ? cardPanel(cards.featured) : empty(loading ? 'Loading…' : 'Check back soon!');
+        $('featured').innerHTML = cards.featured ? spot(cards.featured) : spotEmpty(loading ? 'Loading…' : 'Check back soon!');
 
         // Biggest price jump in our stock this week
         var j = (cards.priceJump || [])[0];
-        $('jump').innerHTML = j ? cardPanel(j, '<span class="chip chip-up">▲ $' + Number(j.change).toFixed(2) + ' (' + Math.round(Number(j.percent) || 0) + '%)</span>')
-          : empty(loading ? 'Loading…' : 'No big moves this week');
+        $('jump').innerHTML = j ? spot(j, '<span class="jump mp-up">▲ $' + Number(j.change).toFixed(2) + ' (' + Math.round(Number(j.percent) || 0) + '%)</span>')
+          : spotEmpty(loading ? 'Loading…' : 'No big moves this week');
 
         // Next show
-        var shows = (set.shows || []).filter(function (s) { return s && s.date >= today(); })
-          .sort(function (a, b) { return (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')); });
-        var s = shows[0];
+        var s = upcoming(set)[0];
+        var tile = $('next-show');
+        tile.classList.toggle('is-empty', !s);
         if (s) {
-          var d = new Date(s.date + 'T12:00:00');
-          var link = safeUrl(s.link);
-          $('show').innerHTML = '<div class="show">' +
-            '<div class="show-date"><div class="show-cal"><span>' + d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase() +
-              '</span><strong>' + d.getDate() + '</strong></div>' +
-              '<div><div class="show-name">' + esc(s.name) + '</div>' +
-              '<div class="show-when">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) +
-                (s.start ? ' · ' + time(s.start) + (s.end ? '–' + time(s.end) : '') : '') + '</div></div></div>' +
-            '<div class="show-where"><strong>' + esc(s.place || '') + '</strong>' + esc(s.address || '') + '</div>' +
-            (link ? '<a class="panel-link" href="' + esc(link) + '" target="_blank" rel="noopener">Show details ↗</a>' : '') +
-          '</div>';
+          var details = safeUrl(s.link);
+          tile.innerHTML = '<div class="ic"><i data-lucide="calendar-days" aria-hidden="true"></i></div><div>' +
+            '<h2>Next show</h2><p><strong>' + esc(s.name) + '</strong><br>' + esc(showDate(s, true)) + (s.place ? ' · ' + esc(s.place) : '') + '</p>' +
+            '<div class="tile-links">' + (details ? '<a href="' + esc(details) + '" target="_blank" rel="noopener">Show details <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>' : '') +
+              '<a href="/schedule">Full schedule <i data-lucide="chevron-right" aria-hidden="true"></i></a></div></div>';
         } else {
-          $('show').innerHTML = empty(data.settings ? 'No shows on the calendar yet.<br>Check back soon!' : 'Loading…');
+          tile.innerHTML = '<div class="ic"><i data-lucide="calendar-days" aria-hidden="true"></i></div><div>' +
+            '<h2>Next show</h2><p>' + (data.settings ? 'No shows on the calendar yet. Check back soon!' : 'Loading…') + '</p>' +
+            '<div class="tile-links"><a href="/schedule">Full schedule <i data-lucide="chevron-right" aria-hidden="true"></i></a></div></div>';
         }
 
-        // Newest IR / SIR in stock
-        $('newest').innerHTML = (cards.newestArt || []).map(artTile).join('') || '<p>' + (loading ? 'Loading…' : 'Check back soon!') + '</p>';
-        railEdge($('newest'));
-
-        // Contact and socials
+        // Say hi: however the shop can be reached (contact and socials from the settings)
         var contact = set.contact || {};
-        $('contactEmail').innerHTML = contact.email ? '<a href="mailto:' + esc(contact.email) + '">' + esc(contact.email) + '</a>' : '';
-        $('contactPhone').innerHTML = contact.phone ? '<a href="tel:' + esc(String(contact.phone).replace(/[^0-9+]/g, '')) + '">' + esc(contact.phone) + '</a>' : '';
-        $('contactNone').hidden = !!(contact.email || contact.phone);
-        var socials = (set.socials || []).filter(function (x) { return x && safeUrl(x.url) && NAMES[x.kind]; });
-        $('socials').innerHTML = socials.map(function (x) {
-          return '<a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + ICONS[x.kind] + esc(NAMES[x.kind]) + '</a>';
-        }).join('');
-        $('followBox').hidden = !socials.length;
+        var socials = socialsOf(set);
+        var ways = [contact.email ? 'Email' : '', contact.phone ? 'call or text' : ''].filter(Boolean)
+          .concat(socials.map(function (x) { return NAMES[x.kind]; }));
+        var waysText = !ways.length ? 'Come say hi at our next show.'
+          : ways.length === 1 ? ways[0] + ' us any time.'
+          : ways.slice(0, -1).join(', ') + ' or ' + ways[ways.length - 1] + ', whichever you like.';
+        $('sayHi').innerHTML = '<div class="ic"><i data-lucide="message-circle" aria-hidden="true"></i></div><div>' +
+          '<h2>Say hi</h2><p>' + esc(waysText.charAt(0).toUpperCase() + waysText.slice(1)) + '</p>' +
+          '<div class="tile-links"><a href="/contact">Contact details <i data-lucide="chevron-right" aria-hidden="true"></i></a></div></div>';
 
-        // The menu's TCGplayer item: the shop's own TCGplayer store
+        // Newest IR / SIR in stock
+        $('newest').innerHTML = (cards.newestArt || []).map(pocket).join('') ||
+          '<li class="binder-note">' + (loading ? 'Loading…' : 'Check back soon!') + '</li>';
+
+        // Shop the case: the same categories and counts as the menus
+        var counts = itemCounts(cards);
+        $('caseSingles').innerHTML = (cards.singles || []).map(function (c) {
+          return '<li>' + link('/stock?type=cards&cat=' + encodeURIComponent(c.name), '<span>' + esc(c.name) + '</span><span class="count">' + Number(c.count) + '</span>') + '</li>';
+        }).join('') + '<li>' + link('/stock?type=cards&sort=high', '<span>Highest value first</span>') + '</li>' +
+          '<li>' + link('/stock?type=cards', '<span>All singles</span>') + '</li>';
+        var caseRow = function (n) {
+          return '<li>' + link('/stock?type=items&set=' + encodeURIComponent(n), '<span>' + esc(n) + '</span>' + (counts[n] ? '<span class="count">' + counts[n] + '</span>' : '')) + '</li>';
+        };
+        $('caseSupplies').innerHTML = SUPPLY_CATEGORIES.map(caseRow).join('');
+        $('casePacks').innerHTML = '<li>' + link('/stock?type=sealed', '<span>Sealed products</span>') + '</li>' + PACK_CATEGORIES.map(caseRow).join('');
+
+        // Footer contact
+        $('footContact').innerHTML = (contact.email ? '<li>' + link('mailto:' + contact.email, 'Email') + '</li>' : '') +
+          (contact.phone ? '<li>' + link(tel(contact.phone), 'Call or text') + '</li>' : '') +
+          socials.map(function (x) { return '<li>' + link(safeUrl(x.url), esc(NAMES[x.kind]), ' target="_blank" rel="noopener"') + '</li>'; }).join('') +
+          '<li>' + link('/contact', 'All contact details') + '</li>';
+
+        // The shop's own TCGplayer store: the header button on computers, the menu's last item on phones (linked once each)
         var store = safeUrl(set.tcgplayerStore);
-        var storeLink = document.querySelector('[data-tcgplayer]');
-        storeLink.parentNode.hidden = !store;
-        if (store) { storeLink.href = store; storeLink.target = '_blank'; storeLink.rel = 'noopener'; }
+        document.querySelectorAll('[data-tcgplayer]').forEach(function (a) {
+          var holder = a.closest('li') || a;
+          holder.hidden = !store;
+          if (store) { a.href = store; a.target = '_blank'; a.rel = 'noopener'; }
+        });
 
         drawMenus();
         renderPage();
+        icons();
 
         // Card pictures: TCGplayer's when the first one fails
         Array.prototype.forEach.call(document.querySelectorAll('img[data-fallback]'), function (img) {
@@ -1043,24 +1030,7 @@
         discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.4A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.4C1.8 9.3 1.1 13.1 1.5 16.8a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.4 0l.4.3a10.8 10.8 0 0 1-1.7.8l1.1 1.7a16.7 16.7 0 0 0 5-2.5c.5-4.3-.8-8.1-2.9-11.4zM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>'
       };
       var NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', x: 'X', discord: 'Discord' };
-      // The card row's faded right edge goes once there's nothing more to swipe to
-      function railEdge(rail) {
-        function check() { rail.classList.toggle('at-end', rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4); }
-        if (!rail.dataset.edge) { rail.dataset.edge = 1; rail.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check); }
-        check();
-      }
 
-      // One card of the newest Illustration Rares (the homepage's row and the New arrivals page)
-      function artTile(c) {
-        var sir = /Special/.test(c.rarity);
-        return '<a class="tile" href="' + cardLink(c) + '">' +
-          '<div class="tile-pic">' + picture(c) + '</div>' +
-          '<div class="tile-name">' + esc(c.name) + '</div>' +
-          '<div class="tile-sub">' + esc(c.setName) + ' ' + esc(number(c)) + '</div>' +
-          '<span class="rarity' + (sir ? ' sir' : '') + '">' + (sir ? 'SIR' : 'IR') + (/Art/.test(c.rarity) ? ' · JP' : '') + '</span>' +
-          '<div class="tile-price">' + money(c.price) + '</div>' +
-        '</a>';
-      }
       function upcoming(set) {
         return (set.shows || []).filter(function (x) { return x && x.date >= today(); })
           .sort(function (a, b) { return (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')); });
@@ -1076,9 +1046,9 @@
         document.title = pageSection.getAttribute('data-title') + ' · Kanto Misplay Society';
       }
       var ICON = {
-        mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-        phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
-        pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+        mail: '<i data-lucide="mail" aria-hidden="true"></i>',
+        phone: '<i data-lucide="phone" aria-hidden="true"></i>',
+        pin: '<i data-lucide="map-pin" aria-hidden="true"></i>'
       };
       function showDate(x, long) {
         var d = new Date(x.date + 'T12:00:00');
@@ -1091,10 +1061,10 @@
         var cards = data.cards || {};
         if (PAGE === 'contact') {
           var contact = set.contact || {};
-          var socials = (set.socials || []).filter(function (x) { return x && safeUrl(x.url) && NAMES[x.kind]; });
+          var socials = socialsOf(set);
           var tiles = '';
           if (contact.email) tiles += '<a class="contact-tile" href="mailto:' + esc(contact.email) + '"><span class="contact-icon">' + ICON.mail + '</span><span><strong>Email</strong><span>' + esc(contact.email) + '</span></span></a>';
-          if (contact.phone) tiles += '<a class="contact-tile" href="tel:' + esc(String(contact.phone).replace(/[^0-9+]/g, '')) + '"><span class="contact-icon">' + ICON.phone + '</span><span><strong>Call or text</strong><span>' + esc(contact.phone) + '</span></span></a>';
+          if (contact.phone) tiles += '<a class="contact-tile" href="' + esc(tel(contact.phone)) + '"><span class="contact-icon">' + ICON.phone + '</span><span><strong>Call or text</strong><span>' + esc(contact.phone) + '</span></span></a>';
           tiles += socials.map(function (x) {
             return '<a class="contact-tile" href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener"><span class="contact-icon">' + ICONS[x.kind] + '</span><span><strong>' + esc(NAMES[x.kind]) + '</strong><span>Follow us</span></span></a>';
           }).join('');
@@ -1135,8 +1105,8 @@
             if (target) target.scrollIntoView();
           }
         } else if (PAGE === 'new-arrivals') {
-          $('pageNew').innerHTML = (cards.newestArt || []).map(artTile).join('') ||
-            '<div class="page-empty">' + (data.cards ? 'Check back soon!' : 'Loading…') + '</div>';
+          $('pageNew').innerHTML = (cards.newestArt || []).map(pocket).join('') ||
+            '<li class="page-empty">' + (data.cards ? 'Check back soon!' : 'Loading…') + '</li>';
         }
       }
 
@@ -1145,19 +1115,6 @@
         var p = String(t).split(':'), h = parseInt(p[0], 10) || 0, m = String(p[1] || '').replace(/\D/g, '').slice(0, 2);
         return (h % 12 || 12) + (m && m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM');
       }
-
-      // The TCGplayer button inside a card box opens TCGplayer, not the card page
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && e.target.closest && e.target.closest('.panel-link[data-href]')) e.target.click();
-      });
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest('.panel-link[data-href]');
-        if (!link) return;
-        e.preventDefault();
-        e.stopPropagation();
-        var href = link.getAttribute('data-href');
-        if (href) window.open(href, '_blank', 'noopener');
-      });
 
       $('menuBtn').addEventListener('click', function () {
         var open = $('nav').classList.toggle('open');
@@ -1170,6 +1127,12 @@
       // ---- Menu dropdowns ----
       function link(href, text, extra) {
         return '<a href="' + esc(href) + '"' + (extra || '') + '>' + text + '</a>';
+      }
+      // Every item category is listed (owner's request), with how many are in stock when there are any
+      function itemCounts(cards) {
+        var counts = {};
+        (cards.supplies || []).concat(cards.packs || []).forEach(function (c) { counts[c.name] = Number(c.count) || 0; });
+        return counts;
       }
       function drawMenus() {
         var set = data.settings || {};
@@ -1186,14 +1149,7 @@
         // Supplies and Packs: the shop's own items in stock by category (picked on each item in the app: deck boxes,
         // damage counters, sleeves, playmats / official packs, unofficial packs, misc items); Packs also has the sealed
         // products from the card database
-        var itemLinks = function (list) {
-          return (list || []).map(function (c) {
-            return link('/stock?type=items&set=' + encodeURIComponent(c.name), '<span>' + esc(c.name) + '</span><span class="menu-count">' + Number(c.count) + '</span>');
-          }).join('');
-        };
-        // Every category is listed (owner's request), with how many are in stock when there are any
-        var counts = {};
-        (cards.supplies || []).concat(cards.packs || []).forEach(function (c) { counts[c.name] = Number(c.count) || 0; });
+        var counts = itemCounts(cards);
         var catLinks = function (names) {
           return names.map(function (n) {
             return link('/stock?type=items&set=' + encodeURIComponent(n), '<span>' + esc(n) + '</span>' + (counts[n] ? '<span class="menu-count">' + counts[n] + '</span>' : ''));
@@ -1204,10 +1160,10 @@
 
         // Contact: email, phone, socials
         var contact = set.contact || {};
-        var socials = (set.socials || []).filter(function (x) { return x && safeUrl(x.url) && NAMES[x.kind]; });
+        var socials = socialsOf(set);
         var rows = '';
         if (contact.email) rows += link('mailto:' + contact.email, '<span>Email<span class="menu-sub">' + esc(contact.email) + '</span></span>');
-        if (contact.phone) rows += link('tel:' + String(contact.phone).replace(/[^0-9+]/g, ''), '<span>Call or text<span class="menu-sub">' + esc(contact.phone) + '</span></span>');
+        if (contact.phone) rows += link(tel(contact.phone), '<span>Call or text<span class="menu-sub">' + esc(contact.phone) + '</span></span>');
         if (socials.length) {
           rows += (rows ? '<div class="menu-sep"></div>' : '') + '<div class="menu-head">Follow us</div>' + socials.map(function (x) {
             return link(safeUrl(x.url), '<span>' + esc(NAMES[x.kind]) + '</span>', ' target="_blank" rel="noopener"');
@@ -1245,7 +1201,7 @@
           li.querySelector('.nav-top').setAttribute('aria-expanded', 'false');
         });
       }
-      document.querySelectorAll('.nav-top').forEach(function (btn) {
+      document.querySelectorAll('button.nav-top').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var li = btn.parentNode;
           closeMenus(li);
@@ -1267,6 +1223,10 @@
           closeMenus();
           if (open) open.focus();
         }
+      });
+      // "See what's new" on a phone: close the menu if it's open
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function () { $('nav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); });
       });
 
       function load(file, key) {
@@ -1296,7 +1256,7 @@
         window.kmsTurnstileReady = function () {
           visible.forEach(function (f) {
             var box = f.querySelector('[data-turnstile]');
-            widgets.push({ form: f, id: window.turnstile.render(box, { sitekey: TURNSTILE_SITE_KEY, theme: 'light' }) });
+            widgets.push({ form: f, id: window.turnstile.render(box, { sitekey: TURNSTILE_SITE_KEY, theme: 'dark' }) });
           });
         };
         var sc = document.createElement('script');

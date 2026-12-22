@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Misplay theme: colors, type and the header wordmark.
+   Drop this file into the app and load it after the app's existing CSS.
+   Then replace old hard-coded colors with these variables over time.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --mp-bg: #0b0b0d;          /* page background (near-black lets card art pop) */
+  --mp-surface: #16161b;     /* cards, panels, list rows */
+  --mp-surface-2: #1c1c22;   /* raised panels, e.g. the binder */
+  --mp-line: #2a2a31;        /* borders and dividers */
+
+  /* Text */
+  --mp-text: #f4f4f6;
+  --mp-muted: #9c9ca8;       /* secondary text; don't go darker than this for text */
+
+  /* Brand */
+  --mp-red: #e0304c;         /* "Misplay red": primary buttons, the mark, Scan button */
+  --mp-pink: #ff4d67;        /* "Play pink": links, active nav, text accents */
+  --mp-gold: #f5c451;        /* "Foil gold": value and rarity highlights */
+
+  /* Meaning */
+  --mp-up: #34d399;          /* price gains (always pair with ▲) */
+  --mp-down: #f87171;        /* price losses (always pair with ▼) */
+
+  /* Shape */
+  --mp-radius-sm: 8px;       /* small controls, card thumbnails */
+  --mp-radius: 14px;         /* buttons, list rows */
+  --mp-radius-lg: 18px;      /* panels */
+
+  /* Type */
+  --mp-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--mp-bg);
+  color: var(--mp-text);
+  font-family: var(--mp-font);
+}
+
+/* Prices and counts line up when digits are the same width */
+.mp-num { font-variant-numeric: tabular-nums; }
+
+/* --------------------------------------------------------------------------
+   Header wordmark: "Misplay" with the tilted-card mark.
+   HTML:
+   <a class="mp-wordmark" href="#/" aria-label="Misplay, home">
+     <img class="mp-mark" src="icons/mark.svg" alt="">
+     <span>Mis<em>play</em></span>
+   </a>
+   -------------------------------------------------------------------------- */
+.mp-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mp-text);
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.mp-wordmark em { font-style: italic; color: var(--mp-pink); }
+.mp-mark { width: 26px; height: 34px; display: block; }
+
+/* --------------------------------------------------------------------------
+   Section header used on every home-screen section:
+   <div class="mp-section-head"><h2>Biggest movers</h2><a href="...">See all</a></div>
+   -------------------------------------------------------------------------- */
+.mp-section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 28px 0 12px; }
+.mp-section-head h2 { font-size: 18px; font-weight: 800; margin: 0; }
+.mp-section-head a { color: var(--mp-pink); font-size: 14px; font-weight: 600; text-decoration: none; }
+
+/* Price change text */
+.mp-up { color: var(--mp-up); }
+.mp-down { color: var(--mp-down); }
+
+/* Primary button */
+.mp-btn-primary {
+  background: var(--mp-red); color: #fff; border: 0;
+  border-radius: var(--mp-radius); min-height: 48px; padding: 0 20px;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+
+/* Keyboard focus that's visible on dark backgrounds */
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
