@@ -1,0 +1,4165 @@
+{
+  "_about": "Pull rates for the website's Pack value calculator (kantomisplay.cc/pack-value), kept by hand. pack_values.py reads this file and tonight's prices and writes pack_values.json. Each set: its pack layout as slots; each slot's picks give odds as '1 in N packs' (per pack), and one pick per slot is the filler ('rest': true) that gets the chance left over. 'rarity' must match prices.json's rarity names (a list pools them); 'nameHas' / 'nameNot' / 'numberHas' / 'numberNot' narrow a pick by card name or number. 'alsoNamed': the set's other names in prices.json. 'products': a set's own pack counts for sealed products (name or pattern -> packs) where the usual ones in pack_values.py are wrong. Only sets with slots show on the page.",
+  "eras": {
+    "sv": {
+      "etb": 9,
+      "pcEtb": 11
+    },
+    "me": {
+      "etb": 9,
+      "pcEtb": 11
+    },
+    "swsh": {
+      "etb": 8,
+      "pcEtb": 10
+    }
+  },
+  "sets": [
+    {
+      "name": "Scarlet & Violet",
+      "code": "sv1",
+      "era": "sv",
+      "alsoNamed": [
+        "Scarlet & Violet Base Set"
+      ],
+      "released": "2023-03-31",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Scarlet & Violet Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Scarlet-Violet-Pull-Rates/a7702fce-dd64-4a58-beb1-0f871c853215/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/scarlet-and-violet",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 13.76%, UR 6.57%, IR 7.67%, SIR 3.15%, HR 1.85%). 10 game cards per pack; the bonus basic Energy and code card are left out.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 13.0
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 31.7
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 54.1
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 7.3
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.2
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Paldea Evolved",
+      "code": "sv2",
+      "era": "sv",
+      "released": "2023-06-09",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Paldea Evolved Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Paldea-Evolved-Pull-Rates/1b7d3e70-9542-4a50-8692-1661e2316521/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/paldea-evolved",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 13.72%, UR 6.64%, IR 7.7%, SIR 3.17%, HR 1.76%). 10 game cards per pack; the bonus basic Energy and code card are left out.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 13.0
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 31.5
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 56.8
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 7.3
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.1
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Obsidian Flames",
+      "code": "sv3",
+      "era": "sv",
+      "released": "2023-08-11",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Obsidian Flames Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Obsidian-Flames-Pull-Rates/e2a66999-a7b5-4621-9765-c9a132e04bd2/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/obsidian-flames",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 13.61%, UR 6.63%, IR 7.6%, SIR 3.13%, HR 1.92%). 10 game cards per pack; the bonus basic Energy and code card are left out.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 13.2
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 31.9
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 52.1
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 7.3
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.1
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Paradox Rift",
+      "code": "sv4",
+      "era": "sv",
+      "released": "2023-11-03",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Paradox Rift Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Paradox-Rift-Pull-Rates/0b5fb648-38fc-4f61-a6af-57c2737b4a48/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/paradox-rift",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 15.57%, UR 6.64%, IR 7.7%, SIR 2.11%, HR 1.22%). 10 game cards per pack; the bonus basic Energy and code card are left out.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 13.0
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 47.4
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 82.0
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 6.4
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.1
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Temporal Forces",
+      "code": "sv5",
+      "era": "sv",
+      "released": "2024-03-22",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Temporal Forces Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Temporal-Forces-Pull-Rates/28c0ad22-00a4-428f-b22d-e7fee9ec50bc/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/temporal-forces",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 16.83%, UR 6.67%, ACE 5.0%, IR 7.72%, SIR 1.17%, HR 0.72%). 10 game cards per pack; the bonus basic Energy and code card are left out. ACE SPEC Rare replaces the first reverse holo.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or ACE SPEC",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "ACE SPEC Rare",
+              "odds": 20.0
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 13.0
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 85.5
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 138.9
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 5.9
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.0
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Twilight Masquerade",
+      "code": "sv6",
+      "era": "sv",
+      "released": "2024-05-24",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Twilight Masquerade Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Twilight-Masquerade-Pull-Rates/f3eea967-e5fb-4108-8655-bb1c89587628/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/twilight-masquerade",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 16.93%, UR 6.61%, ACE 5.06%, IR 7.73%, SIR 1.17%, HR 0.68%). 10 game cards per pack; the bonus basic Energy and code card are left out. ACE SPEC Rare replaces the first reverse holo.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or ACE SPEC",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "ACE SPEC Rare",
+              "odds": 19.8
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 12.9
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 85.5
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 147.1
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 5.9
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.1
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stellar Crown",
+      "code": "sv7",
+      "era": "sv",
+      "released": "2024-09-13",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Stellar Crown Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Stellar-Crown-Pull-Rates/2c0743dd-dbd0-4504-9ff8-be5a72dd04d1/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/stellar-crown",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 16.9%, UR 6.75%, ACE 4.94%, IR 7.79%, SIR 1.11%, HR 0.73%). 10 game cards per pack; the bonus basic Energy and code card are left out. ACE SPEC Rare replaces the first reverse holo.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or ACE SPEC",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "ACE SPEC Rare",
+              "odds": 20.2
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 12.8
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 90.1
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 137.0
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 5.9
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 14.8
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Surging Sparks",
+      "code": "sv8",
+      "era": "sv",
+      "released": "2024-11-08",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Surging Sparks Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Surging-Sparks-Pull-Rates/6ccfb6ab-f26a-4ce8-bab5-5f91c85ec70e/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/surging-sparks",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 16.94%, UR 6.74%, ACE 5.03%, IR 7.67%, SIR 1.15%, HR 0.53%). 10 game cards per pack; the bonus basic Energy and code card are left out. ACE SPEC Rare replaces the first reverse holo.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or ACE SPEC",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "ACE SPEC Rare",
+              "odds": 19.9
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 13.0
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 87.0
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 188.7
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 5.9
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 14.8
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Journey Together",
+      "code": "sv9",
+      "era": "sv",
+      "released": "2025-03-28",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Journey Together Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Journey-Together-Pull-Rates/1b9f379f-97cb-45cc-b6f6-a1a070a422cd/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/journey-together",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 20.29%, UR 6.54%, IR 8.5%, SIR 1.16%, HR 0.73%). 10 game cards per pack; the bonus basic Energy and code card are left out.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 11.8
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 86.2
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 137.0
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.9
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.3
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Destined Rivals",
+      "code": "sv10",
+      "era": "sv",
+      "released": "2025-05-30",
+      "packCards": 10,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Destined Rivals Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Destined-Rivals-Pull-Rates/43ba832e-44c9-45a4-ae2e-594df2defdda/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com (restates TCGplayer study with 95% CIs)",
+          "url": "https://pullrates.com/set/destined-rivals",
+          "packs": 8000
+        }
+      ],
+      "notes": "Odds are 100 / TCGplayer's per-pack percentage (rounded study figures: DR 19.83%, UR 6.39%, IR 8.29%, SIR 1.06%, HR 0.67%). 10 game cards per pack; the bonus basic Energy and code card are left out.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 12.1
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 94.3
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 149.3
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 5.0
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.6
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "151",
+      "code": "sv3pt5",
+      "era": "sv",
+      "alsoNamed": [
+        "Scarlet & Violet 151"
+      ],
+      "released": "2023-09-22",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Infinite: Scarlet & Violet-151 Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Scarlet-Violet%E2%80%94151-Pull-Rates/b237df74-fbb0-40d0-9e13-d69ee6e804d9/",
+          "packs": 1500
+        }
+      ],
+      "notes": "Odds are 1/percent from the study (rounded: DR 1 in 8, UR 16, IR 12, SIR 32, HR 51). In the price data most of this set's Commons/Uncommons (62/58) are filed under setName 'Scarlet & Violet 151', the rest under '151'; match both. Energy slot (foil energy 1 in 4) left out. English 151 has no Poke Ball/Master Ball patterns.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 11.8
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 32.2
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 51.5
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 7.5
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.5
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Paldean Fates",
+      "code": "sv4pt5",
+      "era": "sv",
+      "released": "2024-01-26",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Infinite: Paldean Fates Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Paldean-Fates-Pull-Rates/23de3e93-0d0f-4ae0-abc4-13664f3001a3/",
+          "packs": 1500
+        }
+      ],
+      "notes": "Shiny Rare / Shiny Ultra Rare come in the first reverse holo slot (about 1 in 3 packs combined); IR/SIR/HR in the second. Rounded study odds: DR 1 in 6, UR 15, SR 4, SUR 13, IR 14, SIR 58, HR 62.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or shiny",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Shiny Rare",
+              "odds": 3.9
+            },
+            {
+              "rarity": "Shiny Ultra Rare",
+              "odds": 13.0
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 13.9
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 58.1
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 62.1
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 6.3
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 15.1
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shrouded Fable",
+      "code": "sv6pt5",
+      "era": "sv",
+      "released": "2024-08-02",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Pokemon Investing & Collecting (Skool) community tracker",
+          "url": "https://www.skool.com/pokemon/shrouded-fable-pull-rates",
+          "packs": 2354
+        },
+        {
+          "title": "ThePriceDex Shrouded Fable pull rates (DR, ACE SPEC)",
+          "url": "https://www.thepricedex.com/set/sv6pt5/shrouded-fable/pull-rates",
+          "packs": null
+        },
+        {
+          "title": "PokePatch (Dripshop data) cross-check",
+          "url": "https://pokepatch.com/2025/05/24/shrouded-fable-pull-rates-in-pokemon-tcg-set/",
+          "packs": 1000
+        }
+      ],
+      "notes": "No TCGplayer study exists for this set. IR/UR/SIR/HR counted from a 2,354-pack community tracker (UR = its 'FA' 97 + 'FA-SP' 66 pulls, assumed full-art ex + full-art supporters; ThePriceDex's UR 1 in 14.3 agrees). ACE SPEC 1 in 20 and DR 1 in 6 are widely repeated community figures with no stated sample; ACE SPEC slot assumed to be the first reverse holo slot as in TCGplayer's Prismatic Evolutions study. PokePatch/Dripshop (1,000+ packs) gives IR 12, UR 15, SIR 67, HR 144. Basic Energies 1-8 are filed as rarity Common (two foil ones with '(Reverse Holofoil)'), hence nameNot 'Basic '.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "nameNot": [
+                "Basic "
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or ACE SPEC",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "ACE SPEC Rare",
+              "odds": 20
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "nameNot": [
+                "Basic "
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 12.4
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 63.6
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 117.7
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "nameNot": [
+                "Basic "
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 6
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 14.4
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prismatic Evolutions",
+      "code": "sv8pt5",
+      "era": "sv",
+      "released": "2025-01-17",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Infinite: Prismatic Evolutions Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Prismatic-Evolutions-Pull-Rates/d94889ea-f76a-4a13-b74d-5b0b071220a7/",
+          "packs": 1200
+        }
+      ],
+      "notes": "Price data names: '<card> (Poke Ball Pattern)' / '<card> (Master Ball Pattern)' under rarity Common/Uncommon/Rare (100 Poke Ball, 67 Master Ball). Study assumes equal odds per pattern card regardless of printed rarity, which the pooled average matches. SIR odds are SIRs per pack (God/Demigod packs exist). Study DR is 16.51% in its summary table but 16.94% in its detail table.",
+      "products": {
+        "Super-Premium Collection$": 17,
+        "Binder Collection$": 5,
+        "Poster Collection$": 3,
+        "Surprise Box$": 4,
+        "Tech Sticker Collection \\[(Glaceon|Leafeon|Sylveon)\\]": 3,
+        "Accessory Pouch Special Collection$": 5
+      },
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo, Poke Ball pattern or ACE SPEC",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "Poke Ball Pattern",
+              "odds": 3.0,
+              "label": "Poké Ball pattern"
+            },
+            {
+              "rarity": "ACE SPEC Rare",
+              "odds": 21.4
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo, Master Ball pattern or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "Master Ball Pattern",
+              "odds": 20.3,
+              "label": "Master Ball pattern"
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 45.0
+            },
+            {
+              "rarity": "Hyper Rare",
+              "odds": 178.6
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 6.1
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 13.4
+            },
+            {
+              "rarity": "Rare",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "White Flare",
+      "code": "rsv10pt5",
+      "era": "sv",
+      "released": "2025-07-18",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "TCGplayer Infinite: Black Bolt and White Flare Pull Rates (both sets combined)",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Black-Bolt-and-White-Flare-Pull-Rates/bac92199-a2a7-4668-b4a4-2647a111776f/",
+          "packs": 700
+        },
+        {
+          "title": "Dripshop livestream openings via PokePatch (Black White Rare only)",
+          "url": "https://pokepatch.com/2025/07/20/black-bolt-white-flare-pull-rates-in-pokemon-tcg-sets/",
+          "packs": 1800
+        }
+      ],
+      "notes": "TCGplayer pooled 350+ packs of each set (700+) assuming identical rates; it found no Black White Rare at all, so BWR 1 in 496 is Dripshop's 1,800-pack livestream figure (low confidence; PullRates also uses ~1 in 500). Per TCGplayer the Master Ball card is in the first reverse slot here (second in Prismatic). Price data names: '(Poke Ball Pattern)' / '(Master Ball Pattern)' under Common/Uncommon/Rare; no Energy Symbol Pattern in these sets. A few Commons are split '(Holo)' / '(Non-Holo)' (Snivy, Tepig, Oshawott: probably a product-only holo print), harmless in the pool.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo, Poke Ball or Master Ball pattern",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "Poke Ball Pattern",
+              "odds": 3.3,
+              "label": "Poké Ball pattern"
+            },
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "Master Ball Pattern",
+              "odds": 19.5,
+              "label": "Master Ball pattern"
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 6.1
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 80.0
+            },
+            {
+              "rarity": "Black White Rare",
+              "odds": 496
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.7
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 17.2
+            },
+            {
+              "rarity": "Rare",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Black Bolt",
+      "code": "zsv10pt5",
+      "era": "sv",
+      "released": "2025-07-18",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "TCGplayer Infinite: Black Bolt and White Flare Pull Rates (both sets combined)",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Black-Bolt-and-White-Flare-Pull-Rates/bac92199-a2a7-4668-b4a4-2647a111776f/",
+          "packs": 700
+        },
+        {
+          "title": "Dripshop livestream openings via PokePatch (Black White Rare only)",
+          "url": "https://pokepatch.com/2025/07/20/black-bolt-white-flare-pull-rates-in-pokemon-tcg-sets/",
+          "packs": 1800
+        }
+      ],
+      "notes": "TCGplayer pooled 350+ packs of each set (700+) assuming identical rates; it found no Black White Rare at all, so BWR 1 in 496 is Dripshop's 1,800-pack livestream figure (low confidence; PullRates also uses ~1 in 500). Per TCGplayer the Master Ball card is in the first reverse slot here (second in Prismatic). Price data names: '(Poke Ball Pattern)' / '(Master Ball Pattern)' under Common/Uncommon/Rare; no Energy Symbol Pattern in these sets. A few Commons are split '(Holo)' / '(Non-Holo)' (Snivy, Tepig, Oshawott: probably a product-only holo print), harmless in the pool.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo, Poke Ball or Master Ball pattern",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "Poke Ball Pattern",
+              "odds": 3.3,
+              "label": "Poké Ball pattern"
+            },
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "Master Ball Pattern",
+              "odds": 19.5,
+              "label": "Master Ball pattern"
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 6.1
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 80.0
+            },
+            {
+              "rarity": "Black White Rare",
+              "odds": 496
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.7
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 17.2
+            },
+            {
+              "rarity": "Rare",
+              "nameNot": [
+                "Poke Ball Pattern",
+                "Master Ball Pattern"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mega Evolution",
+      "code": "me1",
+      "era": "me",
+      "released": "2025-09-26",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Mega Evolution Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Mega-Evolution-Pull-Rates/40cbeedc-21ce-473b-aef1-74e3969d9f91/",
+          "packs": 5000
+        },
+        {
+          "title": "PullRates (repeats TCGplayer figures)",
+          "url": "https://pullrates.com/set/mega-evolution",
+          "packs": 5000
+        },
+        {
+          "title": "ThePriceDex pack layout",
+          "url": "https://www.thepricedex.com/set/me1/mega-evolution/pull-rates"
+        }
+      ],
+      "notes": "Layout: 4 Common, 3 Uncommon, 2 reverse holo slots (the 2nd can be IR/SIR), 1 rare slot (Rare/Double/Ultra), 1 basic Energy. Mega Hyper Rare slot is not stated in any study; placed in the reverse/hit slot as Hyper Rares were in Scarlet & Violet. Only Double Rare had an exact % (20.91%); others are TCGplayer's rounded 1-in-N.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 9
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 101
+            },
+            {
+              "rarity": "Mega Hyper Rare",
+              "odds": 1260
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.8
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 12
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phantasmal Flames",
+      "code": "me2",
+      "era": "me",
+      "released": "2025-11-14",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Phantasmal Flames Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Phantasmal-Flames-Pull-Rates/9abae60d-b7fb-448f-874e-176f78d6a6ca/",
+          "packs": 5000
+        },
+        {
+          "title": "PullRates (repeats TCGplayer figures)",
+          "url": "https://pullrates.com/set/phantasmal-flames",
+          "packs": 5000
+        }
+      ],
+      "notes": "Layout: 4 Common, 3 Uncommon, 2 reverse holo slots (the 2nd can be IR/SIR), 1 rare slot (Rare/Double/Ultra), 1 basic Energy. Mega Hyper Rare slot is not stated in any study; placed in the reverse/hit slot as Hyper Rares were in Scarlet & Violet. TCGplayer's rounded 1-in-N figures (exact % not available).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 9
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 80
+            },
+            {
+              "rarity": "Mega Hyper Rare",
+              "odds": 1260
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 5
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 12
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Perfect Order",
+      "code": "me3",
+      "era": "me",
+      "released": "2026-03-27",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Perfect Order Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Perfect-Order-Pull-Rates/73148119-ebcb-40b7-84b6-52b3a6d0c631/",
+          "packs": 3500
+        },
+        {
+          "title": "PullRates (TCGplayer % with CI)",
+          "url": "https://pullrates.com/set/perfect-order",
+          "packs": 3500
+        }
+      ],
+      "notes": "Layout: 4 Common, 3 Uncommon, 2 reverse holo slots (the 2nd can be IR/SIR), 1 rare slot (Rare/Double/Ultra), 1 basic Energy. Mega Hyper Rare slot is not stated in any study; placed in the reverse/hit slot as Hyper Rares were in Scarlet & Violet. Mega Hyper Rare (0.06% +/- 0.08%) is very uncertain; other sites quote 1 in 1,670.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 8.9
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 81.3
+            },
+            {
+              "rarity": "Mega Hyper Rare",
+              "odds": 1786
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.8
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 11.7
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chaos Rising",
+      "code": "me4",
+      "era": "me",
+      "released": "2026-05-22",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Chaos Rising Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Chaos-Rising-Pull-Rates/304e8bfc-175a-4d31-93fe-5bb1be11e5d2/",
+          "packs": 8500
+        },
+        {
+          "title": "PullRates (TCGplayer % with CI)",
+          "url": "https://pullrates.com/set/chaos-rising",
+          "packs": 8500
+        }
+      ],
+      "notes": "Layout: 4 Common, 3 Uncommon, 2 reverse holo slots (the 2nd can be IR/SIR), 1 rare slot (Rare/Double/Ultra), 1 basic Energy. Mega Hyper Rare slot is not stated in any study; placed in the reverse/hit slot as Hyper Rares were in Scarlet & Violet.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 9.4
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 82.6
+            },
+            {
+              "rarity": "Mega Hyper Rare",
+              "odds": 956
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.9
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 12.1
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pitch Black",
+      "code": "me5",
+      "era": "me",
+      "released": "2026-07-17",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Pitch Black Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Pitch-Black-Pull-Rates/069a5fda-2d1f-44a1-97de-b6dcdc5abfb8/",
+          "packs": 4000
+        },
+        {
+          "title": "PullRates (TCGplayer % with CI)",
+          "url": "https://pullrates.com/set/pitch-black",
+          "packs": 4000
+        }
+      ],
+      "notes": "Layout: 4 Common, 3 Uncommon, 2 reverse holo slots (the 2nd can be IR/SIR), 1 rare slot (Rare/Double/Ultra), 1 basic Energy. Mega Hyper Rare slot is not stated in any study; placed in the reverse/hit slot as Hyper Rares were in Scarlet & Violet. Mega Hyper Rare 0.09% +/- 0.09% is uncertain (TCGplayer text also says ~1 in 1,111).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 9.1
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 80.0
+            },
+            {
+              "rarity": "Mega Hyper Rare",
+              "odds": 1081
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.8
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 12.0
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Delta Reign",
+      "code": "me6",
+      "era": "me",
+      "released": "2026-11-06",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Independent 1,836-pack study (51 booster boxes), reported by OBSIDIA TCG",
+          "url": "https://obsidia-tcg.store/blogs/news/pokemon-tcg-delta-reign-pull-rates-rarity-odds-and-chase-cards",
+          "packs": 1836
+        }
+      ],
+      "notes": "Layout: 4 Common, 3 Uncommon, 2 reverse holo slots (the 2nd can be IR/SIR), 1 rare slot (Rare/Double/Ultra), 1 basic Energy. Mega Hyper Rare slot is not stated in any study; placed in the reverse/hit slot as Hyper Rares were in Scarlet & Violet. No TCGplayer study yet; opener not named. Mega Hyper Rare from only 2 pulls (2/1836), unreliable; TCGplayer-based estimates for prior sets put it near 1 in 1,100.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 8.8
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 80.0
+            },
+            {
+              "rarity": "Mega Hyper Rare",
+              "odds": 918
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.8
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 12.5
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ascended Heroes",
+      "code": "me2pt5",
+      "era": "me",
+      "released": "2026-01-30",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: Ascended Heroes Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Ascended-Heroes-Pull-Rates/60143d94-88a7-42ce-8e73-babd7b3fabd6/",
+          "packs": 2000
+        },
+        {
+          "title": "PullRates (TCGplayer % with CI)",
+          "url": "https://pullrates.com/set/ascended-heroes",
+          "packs": 2000
+        },
+        {
+          "title": "PokeBeach: multiple reverse holo styles (Energy + Poke Ball per non-ex Pokemon)",
+          "url": "https://www.pokebeach.com/2026/01/ascended-heroes-to-feature-multiple-reverse-holo-styles"
+        },
+        {
+          "title": "ThePriceDex layout (4C/3U/energy, 11 cards)",
+          "url": "https://www.thepricedex.com/set/me2pt5/ascended-heroes/pull-rates"
+        }
+      ],
+      "notes": "In the price data the pattern reverses sit under Common/Uncommon/Rare with the pattern in the name: '(Energy Symbol Pattern)' or a ball tag '(Poke Ball)', '(Love Ball)', '(Friend Ball)', '(Dusk Ball)', '(Quick Ball)', '(Team Rocket)'; plain cards have no '(' in the name. Trainers get plain reverse holos (the '... Reverse Holo' rarities); their share of the reverse slots is unknown and left out. Slot layout (one Energy-pattern reverse + one Ball/Rocket reverse per pack) is a community report, not official; MAR placed in the rare slot (it displaced Ultra Rares, 1 in 21 vs 1 in 12), MHR placed with IR/SIR. No god packs in TCGplayer's sample; MHR 0.19% +/- 0.18% is uncertain.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 4,
+          "pick": [
+            {
+              "rarity": "Common",
+              "nameNot": [
+                "Energy Symbol Pattern",
+                "Ball)",
+                "(Team Rocket)"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "nameNot": [
+                "Energy Symbol Pattern",
+                "Ball)",
+                "(Team Rocket)"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Energy Symbol Pattern reverse",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "Energy Symbol Pattern",
+              "rest": true,
+              "label": "Energy pattern"
+            }
+          ]
+        },
+        {
+          "label": "Ball / Team Rocket pattern reverse or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 8.9
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 69.4
+            },
+            {
+              "rarity": "Mega Hyper Rare",
+              "odds": 526.3
+            },
+            {
+              "rarity": [
+                "Common",
+                "Uncommon",
+                "Rare"
+              ],
+              "nameHas": "(",
+              "nameNot": [
+                "Energy Symbol Pattern",
+                "Reverse Holo"
+              ],
+              "rest": true,
+              "label": "Ball pattern"
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.9
+            },
+            {
+              "rarity": "Ultra Rare",
+              "odds": 20.8
+            },
+            {
+              "rarity": "Mega Attack Rare",
+              "odds": 28.8
+            },
+            {
+              "rarity": "Rare",
+              "nameNot": [
+                "Energy Symbol Pattern",
+                "Ball)",
+                "(Team Rocket)"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "30th Celebration",
+      "code": "me55",
+      "era": "me",
+      "released": "2026-09-16",
+      "packCards": 6,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer Authentication Center: 30th Celebration Pull Rates",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-30th-Celebration-Pull-Rates/587b3657-481a-4ab8-827c-68cd3ab585b0/",
+          "packs": 3000
+        },
+        {
+          "title": "PullRates (TCGplayer % with CI, pack layout)",
+          "url": "https://pullrates.com/set/30th-anniversary",
+          "packs": 3000
+        },
+        {
+          "title": "TCG Card Investor retail study (cross-check: SIR ~1 in 17, Futuristic ~1 in 80)",
+          "url": "https://www.tcgcardinvestor.com/articles/30th-celebration-pull-rates",
+          "packs": 2003
+        }
+      ],
+      "notes": "6 cards, all foil: 2 Common, slot 3 Common/IR/Classic Collection, slot 4 Rare/DR/SIR/Futuristic/RGB Mew, guaranteed Pikachu Rare, foil basic Energy; slots 3 and 4 upgrade independently. Classic Collection (1 in 10, slot 3) is not in this set's price data (it is filed as a separate set '30th Classic Collection', rarity 'Classic Collection') so it is left out and its share falls to Common. RGB Rare: none in TCGplayer's 3,000+ packs; the ~1 in 4,000 figure is an unverified estimate, so it is left out.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 2,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Common or Illustration Rare",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Illustration Rare",
+              "odds": 5.1
+            },
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare or hit",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Double Rare",
+              "odds": 4.8
+            },
+            {
+              "rarity": "Special Illustration Rare",
+              "odds": 20.5
+            },
+            {
+              "rarity": "Futuristic Rare",
+              "odds": 120.5
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Pikachu",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Pikachu Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Evolving Skies",
+      "code": "swsh7",
+      "era": "swsh",
+      "released": "2021-08-27",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer: Pokemon TCG Evolving Skies Pull Rates (via pullrates.com table)",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Evolving-Skies-Pull-Rates/6a743d7b-e5ee-4fd6-9d18-64a636990e8c/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com Evolving Skies (TCGplayer figures)",
+          "url": "https://pullrates.com/set/evolving-skies",
+          "packs": 8000
+        }
+      ],
+      "notes": "Packs: 10 cards + 1 basic energy (5C/3U/1 reverse/1 rare+). Ultra Rare split by name: regular V+VMAX 10.56%+5.60%, Full Art (non-alt) 2.78%, Alternate Full Art V 1.10%. Alt-art VMAX are 'Secret Rare' named '(Alternate Art Secret)' 0.30%; rainbow+gold 0.84%+0.91% pooled. Holo Rare odds not measured, so Rare and Holo Rare are pooled as the rare-slot filler (each card weighted equally).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.2,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 36.0,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Alternate",
+              "odds": 90.9,
+              "label": "Alternate Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "nameHas": "Alternate",
+              "odds": 333.3,
+              "label": "Alternate Art (Secret)"
+            },
+            {
+              "rarity": "Secret Rare",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 57.1
+            },
+            {
+              "rarity": [
+                "Rare",
+                "Holo Rare"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Brilliant Stars",
+      "code": "swsh9",
+      "era": "swsh",
+      "alsoNamed": [
+        "Brilliant Stars Trainer Gallery"
+      ],
+      "released": "2022-02-25",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "DigitalTQ Brilliant Stars pull rates (per-card tallies)",
+          "url": "https://www.digitaltq.com/brilliant-stars-pull-rates-pokemon-tcg",
+          "packs": 1004
+        },
+        {
+          "title": "TCGplayer: The 10 Most Valuable Pokemon Cards in Brilliant Stars (alt-art Charizard V ~1 in 450)",
+          "url": "https://www.tcgplayer.com/content/article/The-10-Most-Valuable-Pok%C3%A9mon-Cards-in-Brilliant-Stars/aeafa051-3b3b-4856-acb1-29369d050ff6/",
+          "packs": 10000
+        }
+      ],
+      "notes": "Main-set counts from DigitalTQ with TG cards removed: V/VMAX/VSTAR 166, Full Art 38, gold+rainbow 19, Holo Rare 175 of 1004; TG 132 total (non-V+supporters 101, V/VMAX 22, gold Urshifu 9). Alternate Full Art V odds = TCGplayer's 1 in 450 per card x 4 alts (DigitalTQ saw only 1). Trainer Gallery cards are in the price data under their own set name 'Brilliant Stars Trainer Gallery' (numbers TG01-TG30, rarity 'Ultra Rare', gold VMAX '(Secret)' ones sometimes 'Secret Rare'); the TG picks need that set's cards. TG split by name: no ' V' in name = non-V Pokemon plus supporters, ' V' = V/VMAX; studies group supporters with V, so their share was moved by card count.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameNot": [
+                " V"
+              ],
+              "odds": 9.9,
+              "label": "Trainer Gallery"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameHas": " V",
+              "nameNot": [
+                "(Secret)"
+              ],
+              "odds": 45.6,
+              "label": "Trainer Gallery V"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameHas": "(Secret)",
+              "odds": 111.6,
+              "label": "Trainer Gallery gold"
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.0,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 26.4,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Alternate",
+              "odds": 112,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Alternate Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 52.8,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Holo Rare",
+              "odds": 5.7,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Rare",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Astral Radiance",
+      "code": "swsh10",
+      "era": "swsh",
+      "alsoNamed": [
+        "Astral Radiance Trainer Gallery"
+      ],
+      "released": "2022-05-27",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer: Pokemon TCG Astral Radiance Pull Rates (via pullrates.com)",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Astral-Radiance-Pull-Rates/10da749f-9c8b-45c0-b80a-dbd86ca5dcde/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com Astral Radiance (TCGplayer figures)",
+          "url": "https://pullrates.com/set/astral-radiance",
+          "packs": 8000
+        },
+        {
+          "title": "DigitalTQ Astral Radiance (Holo Rare and Radiant only)",
+          "url": "https://www.digitaltq.com/astral-radiance-pull-rates-pokemon-tcg",
+          "packs": 615
+        }
+      ],
+      "notes": "TCGplayer did not measure Radiant or Holo Rare: Radiant 30/615 and main-set Holo Rare 105/615 from DigitalTQ. Radiant placed in the reverse-holo slot (community reports; not confirmed by TCGplayer). TG gold VMAX (TG29-30) not measured, left out (worth ~$5). Trainer Gallery cards are in the price data under their own set name 'Astral Radiance Trainer Gallery' (numbers TG01-TG30, rarity 'Ultra Rare', gold VMAX '(Secret)' ones sometimes 'Secret Rare'); the TG picks need that set's cards. TG split by name: no ' V' in name = non-V Pokemon plus supporters, ' V' = V/VMAX; studies group supporters with V, so their share was moved by card count.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameNot": [
+                " V"
+              ],
+              "odds": 10.2,
+              "label": "Trainer Gallery"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameHas": " V",
+              "nameNot": [
+                "(Secret)"
+              ],
+              "odds": 35.5,
+              "label": "Trainer Gallery V"
+            },
+            {
+              "rarity": "Radiant Rare",
+              "odds": 20.5,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.2,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 31.2,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Alternate",
+              "odds": 135.1,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Alternate Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 48.8,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Holo Rare",
+              "odds": 5.9,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Rare",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lost Origin",
+      "code": "swsh11",
+      "era": "swsh",
+      "alsoNamed": [
+        "Lost Origin Trainer Gallery"
+      ],
+      "released": "2022-09-09",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "pullrates.com Lost Origin (TCGplayer Authentication Center figures)",
+          "url": "https://pullrates.com/set/lost-origin",
+          "packs": 8000
+        },
+        {
+          "title": "Elite Fourum thread quoting TCGplayer Lost Origin rates",
+          "url": "https://www.elitefourum.com/t/lost-origin-silver-tempest-fusion-strike-and-more-pull-rates/38824"
+        },
+        {
+          "title": "DigitalTQ Lost Origin (Holo Rare only)",
+          "url": "https://www.digitaltq.com/lost-origin-pull-rates-pokemon-tcg",
+          "packs": 718
+        }
+      ],
+      "notes": "Main-set Holo Rare 131/718 from DigitalTQ (TCGplayer did not measure it). Radiant placed in the reverse-holo slot. TG gold VMAX (TG29 Pikachu is 'Ultra Rare', TG30 Mew is 'Secret Rare' in the data) 0.86%. Trainer Gallery cards are in the price data under their own set name 'Lost Origin Trainer Gallery' (numbers TG01-TG30, rarity 'Ultra Rare', gold VMAX '(Secret)' ones sometimes 'Secret Rare'); the TG picks need that set's cards. TG split by name: no ' V' in name = non-V Pokemon plus supporters, ' V' = V/VMAX; studies group supporters with V, so their share was moved by card count.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameNot": [
+                " V"
+              ],
+              "odds": 10.6,
+              "label": "Trainer Gallery"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameHas": " V",
+              "nameNot": [
+                "(Secret)"
+              ],
+              "odds": 48.8,
+              "label": "Trainer Gallery V"
+            },
+            {
+              "rarity": [
+                "Ultra Rare",
+                "Secret Rare"
+              ],
+              "numberHas": "TG",
+              "nameHas": "(Secret)",
+              "odds": 116.3,
+              "label": "Trainer Gallery gold"
+            },
+            {
+              "rarity": "Radiant Rare",
+              "odds": 20.0,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.2,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 29.4,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Alternate",
+              "odds": 200.0,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Alternate Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 48.8,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Holo Rare",
+              "odds": 5.5,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Rare",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Silver Tempest",
+      "code": "swsh12",
+      "era": "swsh",
+      "alsoNamed": [
+        "Silver Tempest Trainer Gallery"
+      ],
+      "released": "2022-11-11",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "TCGplayer: Pokemon TCG Silver Tempest Pull Rates (via pullrates.com)",
+          "url": "https://www.tcgplayer.com/content/article/Pok%C3%A9mon-TCG-Silver-Tempest-Pull-Rates/6490d591-e582-4930-8446-00e190876d30/",
+          "packs": 8000
+        },
+        {
+          "title": "pullrates.com Silver Tempest (TCGplayer figures)",
+          "url": "https://pullrates.com/set/silver-tempest",
+          "packs": 8000
+        },
+        {
+          "title": "DigitalTQ Silver Tempest (Holo Rare only)",
+          "url": "https://www.digitaltq.com/silver-tempest-pull-rates-pokemon-tcg",
+          "packs": 718
+        }
+      ],
+      "notes": "Main-set Holo Rare 116/718 from DigitalTQ (TCGplayer did not measure it). Radiant placed in the reverse-holo slot. Trainer Gallery cards are in the price data under their own set name 'Silver Tempest Trainer Gallery' (numbers TG01-TG30, rarity 'Ultra Rare', gold VMAX '(Secret)' ones sometimes 'Secret Rare'); the TG picks need that set's cards. TG split by name: no ' V' in name = non-V Pokemon plus supporters, ' V' = V/VMAX; studies group supporters with V, so their share was moved by card count.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameNot": [
+                " V"
+              ],
+              "odds": 10.7,
+              "label": "Trainer Gallery"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "TG",
+              "nameHas": " V",
+              "nameNot": [
+                "(Secret)"
+              ],
+              "odds": 50.2,
+              "label": "Trainer Gallery V"
+            },
+            {
+              "rarity": "Secret Rare",
+              "numberHas": "TG",
+              "nameHas": "(Secret)",
+              "odds": 111.1,
+              "label": "Trainer Gallery gold"
+            },
+            {
+              "rarity": "Radiant Rare",
+              "odds": 22.0,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.5,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 32.2,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Alternate",
+              "odds": 166.7,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Alternate Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 45.5,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Holo Rare",
+              "odds": 6.2,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Rare",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Crown Zenith",
+      "code": "swsh12pt5",
+      "era": "swsh",
+      "alsoNamed": [
+        "Crown Zenith: Galarian Gallery"
+      ],
+      "released": "2023-01-20",
+      "packCards": 11,
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "pullrates.com Crown Zenith (TCGplayer Authentication Center figures)",
+          "url": "https://pullrates.com/set/crown-zenith",
+          "packs": 1900
+        },
+        {
+          "title": "CardShopLive Crown Zenith hit rates (slot layout; cross-check)",
+          "url": "https://cardshoplive.com/pages/hit-rates-for-pokemon-crown-zenith",
+          "packs": 1000
+        },
+        {
+          "title": "DigitalTQ Crown Zenith (main-set Holo Rare only)",
+          "url": "https://www.digitaltq.com/crown-zenith-pull-rates-pokemon-tcg",
+          "packs": 615
+        }
+      ],
+      "notes": "Sold in ETBs/bundles/tins, no booster box. Layout per CardShopLive: 5C/3U, one reverse-holo slot that can be a Galarian Gallery card or Radiant, one rare+ slot, plus energy. Galarian Gallery cards are in the price data as set 'Crown Zenith: Galarian Gallery' (GG01-GG70; GG67-70 gold VSTAR are 'Secret Rare'). GG split by name (Hisuian Voltorb and Gardenia's Vigor match neither pick, both cheap; no ' V' = non-V Pokemon + supporters 22.40% + supporters' share of 12.00%; ' V' = V/VMAX/VSTAR). Main Ultra Rare: V 12.35%, VMAX/VSTAR 5.30%; 'Full Art' = Texture energy 1.90% + trainers 0.95%. Secret Rare is Pikachu 160 only (TCGplayer 1 in 133; CardShopLive saw 1 in 67). Main Holo Rare 106/615 from DigitalTQ.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "GG",
+              "nameNot": [
+                " V"
+              ],
+              "odds": 3.8,
+              "label": "Galarian Gallery"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "numberHas": "GG",
+              "nameHas": " V",
+              "nameNot": [
+                "Voltorb",
+                "Vigor"
+              ],
+              "odds": 12.1,
+              "label": "Galarian Gallery V"
+            },
+            {
+              "rarity": "Secret Rare",
+              "numberHas": "GG",
+              "odds": 125.0,
+              "label": "Galarian Gallery gold"
+            },
+            {
+              "rarity": "Radiant Rare",
+              "odds": 22.0,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 5.7,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "odds": 35.1,
+              "numberNot": [
+                "GG",
+                "TG"
+              ],
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 133.3,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Holo Rare",
+              "odds": 5.8,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            },
+            {
+              "rarity": "Rare",
+              "rest": true,
+              "numberNot": [
+                "GG",
+                "TG"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fusion Strike",
+      "code": "swsh8",
+      "era": "swsh",
+      "released": "2021-11-12",
+      "packCards": 11,
+      "confidence": "low",
+      "sources": [
+        {
+          "title": "ThePriceDex Fusion Strike pull rates (cites an Instagram pull-rate study and Elite Fourum)",
+          "url": "https://www.thepricedex.com/set/swsh8/fusion-strike/pull-rates"
+        }
+      ],
+      "notes": "TCGplayer opened 4,000+ packs (tweet) but its numbers could not be read; these come from a secondary site with no stated sample. V 1 in 11.1, VMAX 1 in 26.5, Full Art incl. alt arts 1 in 26.0 (alt arts valued at the full-art pooled average), rainbow (likely incl. alt-art VMAX) 1 in 91.9 + gold 1 in 120 pooled. Holo Rare odds not measured, so Rare and Holo Rare are pooled as the rare-slot filler (each card weighted equally).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 7.8,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "odds": 26.0,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 52.0
+            },
+            {
+              "rarity": [
+                "Rare",
+                "Holo Rare"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chilling Reign",
+      "code": "swsh6",
+      "era": "swsh",
+      "released": "2021-06-18",
+      "packCards": 11,
+      "confidence": "low",
+      "sources": [
+        {
+          "title": "ThePriceDex Chilling Reign pull rates (from a r/PokemonTCG 5,000-pack post by cardzardgaming)",
+          "url": "https://www.thepricedex.com/set/swsh6/chilling-reign/pull-rates",
+          "packs": 5000
+        }
+      ],
+      "notes": "Original Reddit post could not be read; numbers via a secondary site. V 1 in 12.7, VMAX 1 in 23.7, Full Art incl. alternate full arts 1 in 25 (alt arts valued at the pooled full-art average), rainbow 1 in 96.2 + gold 1 in 100 pooled (alt-art VMAX are 'Secret Rare'). Holo Rare odds not measured, so Rare and Holo Rare are pooled as the rare-slot filler (each card weighted equally).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 8.3,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "odds": 25.0,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 49.0
+            },
+            {
+              "rarity": [
+                "Rare",
+                "Holo Rare"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Battle Styles",
+      "code": "swsh5",
+      "era": "swsh",
+      "released": "2021-03-19",
+      "packCards": 11,
+      "confidence": "low",
+      "sources": [
+        {
+          "title": "ThePriceDex Battle Styles pull rates (from a r/PokemonTCG 1,405-pack post)",
+          "url": "https://www.thepricedex.com/set/swsh5/battle-styles/pull-rates",
+          "packs": 1405
+        }
+      ],
+      "notes": "Original Reddit post could not be read; numbers via a secondary site. V 1 in 12.4, VMAX 1 in 24.8, Full Art incl. alternate full arts 1 in 27.4, rainbow 1 in 93.6 + gold 1 in 117 pooled. Holo Rare odds not measured, so Rare and Holo Rare are pooled as the rare-slot filler (each card weighted equally).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 8.3,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "odds": 27.4,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 52.0
+            },
+            {
+              "rarity": [
+                "Rare",
+                "Holo Rare"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vivid Voltage",
+      "code": "swsh4",
+      "era": "swsh",
+      "released": "2020-11-13",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "DigitalTQ Vivid Voltage booster pull rates",
+          "url": "https://www.digitaltq.com/vivid-voltage-booster-pull-rates-pokemon-tcg",
+          "packs": 630
+        }
+      ],
+      "notes": "Counts of 630: V 80, VMAX 27, Ultra Rare (full art) 25, Amazing Rare 36 (rare slot), rainbow 8 + gold 7, Holo Rare 137. The price data has an extra rarity 'Amazing Rare' (6 cards) for this set.",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 5.9,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 25.2,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Amazing Rare",
+              "odds": 17.5
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 42.0
+            },
+            {
+              "rarity": "Holo Rare",
+              "odds": 4.6
+            },
+            {
+              "rarity": "Rare",
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sword & Shield",
+      "code": "swsh1",
+      "era": "swsh",
+      "alsoNamed": [
+        "Sword & Shield Base Set"
+      ],
+      "released": "2020-02-07",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Elite Fourum: Pull Rates in Sun & Moon - Sword & Shield Sets (video tallies)",
+          "url": "https://www.elitefourum.com/t/pull-rates-in-sun-moon-sword-shield-sets/25220",
+          "packs": 4628
+        }
+      ],
+      "notes": "Tallied from opening videos. V 14.20%, VMAX 2.20%, full art (Pokemon+trainer) 3.74%, rainbow 1.23% + gold 0.91% pooled. Holo Rare odds not measured, so Rare and Holo Rare are pooled as the rare-slot filler (each card weighted equally). In the price data this set is named 'Sword & Shield Base Set' (setName 'Sword & Shield' holds only 20 stray cards).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.1,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 26.7,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 46.7
+            },
+            {
+              "rarity": [
+                "Rare",
+                "Holo Rare"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rebel Clash",
+      "code": "swsh2",
+      "era": "swsh",
+      "released": "2020-05-01",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Elite Fourum: Pull Rates in Sun & Moon - Sword & Shield Sets (video tallies)",
+          "url": "https://www.elitefourum.com/t/pull-rates-in-sun-moon-sword-shield-sets/25220",
+          "packs": 2736
+        }
+      ],
+      "notes": "Tallied from opening videos. V 12.65%, VMAX 3.40%, full art (Pokemon+trainer) 3.76%, rainbow 1.50% + gold 0.95% pooled. Holo Rare odds not measured, so Rare and Holo Rare are pooled as the rare-slot filler (each card weighted equally).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.2,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 26.6,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 40.8
+            },
+            {
+              "rarity": [
+                "Rare",
+                "Holo Rare"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Darkness Ablaze",
+      "code": "swsh3",
+      "era": "swsh",
+      "released": "2020-08-14",
+      "packCards": 11,
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Elite Fourum: Pull Rates in Sun & Moon - Sword & Shield Sets (video tallies)",
+          "url": "https://www.elitefourum.com/t/pull-rates-in-sun-moon-sword-shield-sets/25220",
+          "packs": 5040
+        }
+      ],
+      "notes": "Tallied from opening videos. V 12.58%, VMAX 3.85%, full art (Pokemon+trainer) 3.85%, rainbow 1.19% + gold 0.87% pooled. Holo Rare odds not measured, so Rare and Holo Rare are pooled as the rare-slot filler (each card weighted equally).",
+      "slots": [
+        {
+          "label": "Commons",
+          "count": 5,
+          "pick": [
+            {
+              "rarity": "Common",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Uncommons",
+          "count": 3,
+          "pick": [
+            {
+              "rarity": "Uncommon",
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Reverse holo slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": [
+                "Common Reverse Holo",
+                "Uncommon Reverse Holo",
+                "Rare Reverse Holo",
+                "Holo Rare Reverse Holo"
+              ],
+              "rest": true
+            }
+          ]
+        },
+        {
+          "label": "Rare slot",
+          "count": 1,
+          "pick": [
+            {
+              "rarity": "Ultra Rare",
+              "nameNot": [
+                "Full Art"
+              ],
+              "odds": 6.1,
+              "label": "V, VMAX and VSTAR"
+            },
+            {
+              "rarity": "Ultra Rare",
+              "nameHas": "Full Art",
+              "nameNot": [
+                "Alternate"
+              ],
+              "odds": 26.0,
+              "label": "Full Art"
+            },
+            {
+              "rarity": "Secret Rare",
+              "odds": 48.5
+            },
+            {
+              "rarity": [
+                "Rare",
+                "Holo Rare"
+              ],
+              "rest": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

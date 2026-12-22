@@ -2146,6 +2146,9 @@ def build_price_catalog(part):
         update_condition_market(catalog, stock)
 
     write_card_shards(catalog)
+    # The website's /pack-value page (pack_values.py): what opening each sealed product is expected to return
+    from pack_values import write_pack_values
+    write_pack_values(catalog)
     # Last, so nobody sees a new version before its files are written. The shop app checks this tiny
     # file often and only downloads the big prices.json when it changed (also after a run started by
     # hand during the day); the price page uses it to know when its saved shards are out of date.
