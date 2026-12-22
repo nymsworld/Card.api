@@ -240,6 +240,106 @@
     .app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
     .app-links .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; box-shadow: none; }
     .page-empty { padding: 28px; text-align: center; color: var(--muted); background: var(--bg-soft); border: 1px dashed #3a3a44; border-radius: var(--mp-radius-lg); list-style: none; grid-column: 1 / -1; }
+    /* Pack value (/pack-value), in the Misplay look: raised dark panels like .page-card, the binder for the top hits,
+       Misplay red for the range, Play pink for links and buttons, gold for value */
+    .pv-controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin-bottom: 22px; }
+    .pv-controls label { display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .pv-controls select { font: inherit; font-size: 1rem; font-weight: 650; color: var(--text); text-transform: none; letter-spacing: 0; padding: 11px 14px; min-height: 48px; border-radius: 12px; border: 1px solid #3a3a44; background: var(--bg); }
+    .pv-controls select:focus-visible { outline: 2px solid var(--mp-pink); outline-offset: 1px; border-color: transparent; }
+    .pv-set { flex: 1 1 260px; }
+    .pv-hero { display: grid; grid-template-columns: 1fr auto; gap: 6px 22px; align-items: center; padding: 26px; border-radius: var(--mp-radius-lg); border: 1px solid var(--border); color: var(--text);
+      background: radial-gradient(120% 90% at 0% 100%, rgba(224, 48, 76, 0.3), rgba(224, 48, 76, 0) 60%), linear-gradient(180deg, var(--mp-surface-2), #141418); }
+    .pv-hero.has-art { position: relative; isolation: isolate; overflow: hidden; min-height: 220px; padding-bottom: 38px; align-content: center; }
+    .pv-art { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center 35%; }
+    .pv-art.card { background-position: center 22%; }
+    .pv-art::after { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(11, 11, 13, 0.92), rgba(11, 11, 13, 0.45) 55%, rgba(11, 11, 13, 0.8)), linear-gradient(0deg, rgba(11, 11, 13, 0.7), rgba(11, 11, 13, 0) 55%); }
+    .pv-hero.has-art h2, .pv-hero.has-art .pv-big strong { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); }
+    .pv-credit { position: absolute; right: 16px; bottom: 10px; left: 16px; text-align: right; font-size: 0.75rem; font-weight: 600; color: rgba(255, 255, 255, 0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pv-hero h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; font-style: italic; letter-spacing: -0.035em; line-height: 1.1; }
+    .pv-hero p { margin: 0; color: #c9c9d2; font-size: 0.95rem; }
+    .pv-big { grid-row: 1 / span 2; grid-column: 2; text-align: right; }
+    .pv-big strong { display: block; font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--mp-gold); font-variant-numeric: tabular-nums; }
+    .pv-big span { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #c9c9d2; }
+    .pv-kinds { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 26px; }
+    .pv-kinds .pv-big { grid-row: auto; grid-column: auto; }
+    .pv-tag { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; font-style: normal; letter-spacing: 0; vertical-align: 4px; background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    .pv-h { margin: 36px 0 12px; font-size: 1.4rem; font-weight: 900; font-style: italic; letter-spacing: -0.03em; }
+    .pv-h small { display: block; margin-top: 4px; font-size: 0.92rem; font-weight: 500; font-style: normal; letter-spacing: 0; color: var(--muted); }
+    .pv-list { border-radius: var(--mp-radius-lg); border: 1px solid var(--border); background: linear-gradient(180deg, var(--mp-surface-2), #141418); overflow: hidden; }
+    .pv-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; padding: 16px 20px; }
+    .pv-row + .pv-row { border-top: 1px solid var(--border); }
+    .pv-row-plain { grid-template-columns: 1fr auto; }
+    .pv-row img, .pv-noimg { width: 52px; height: 52px; object-fit: contain; border-radius: var(--mp-radius-sm); background: #0f0f12; }
+    .pv-main { min-width: 0; }
+    .pv-main strong { display: block; font-weight: 800; line-height: 1.3; }
+    .pv-val { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pv-val strong { display: block; font-size: 1.15rem; font-weight: 850; }
+    .pv-val span { display: block; font-size: 0.85rem; }
+    .pv-sub { display: block; font-size: 0.85rem; font-weight: 500; color: var(--muted); line-height: 1.45; }
+    .pv-up { color: var(--mp-up); font-weight: 800; }
+    .pv-down { color: var(--mp-down); font-weight: 800; }
+    .pv-bar { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: var(--mp-red); min-width: 2px; }
+    /* Top 5 hits: the binder and card pockets of New arrivals */
+    .pv-hits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; }
+    .pv-card { position: relative; display: block; text-decoration: none; color: var(--text); border-radius: 10px; }
+    .pv-card .card-img { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .pv-card:hover .card-img, .pv-card:focus-visible .card-img { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.6), inset 0 0 0 2px var(--mp-red); }
+    .pv-card:focus-visible { outline: 2px solid var(--mp-pink); outline-offset: 4px; }
+    .pv-card .pv-rank { position: absolute; top: 8px; left: 8px; z-index: 1; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--mp-red); color: #fff; font-size: 0.85rem; font-weight: 900; font-style: italic; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+    .pv-card strong { display: block; margin-top: 10px; font-size: 0.9rem; font-weight: 750; line-height: 1.25; }
+    .pv-card span { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+    .pv-card b { display: block; margin-top: 4px; font-size: 1rem; font-weight: 850; color: var(--mp-gold); font-variant-numeric: tabular-nums; }
+    .pv-card .pv-odds { margin-top: 4px; color: var(--text); font-weight: 700; }
+    /* A product's range: where 8 in 10 openings land, the price to buy, and the spread of every simulated opening */
+    .pv-range { grid-column: 2 / 4; }
+    .pv-track { position: relative; height: 10px; margin: 28px 0 8px; border-radius: 5px; background: #2a2a31; }
+    .pv-span { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: linear-gradient(90deg, rgba(224, 48, 76, 0.35), var(--mp-red)); }
+    .pv-mark { position: absolute; top: -5px; width: 3px; height: 20px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+    .pv-mark i { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+    .pv-mark.end i { left: auto; right: -2px; transform: none; }
+    .pv-mark.start i { left: -2px; transform: none; }
+    .pv-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pv-ends b { color: var(--text); font-weight: 800; }
+    .pv-chance { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; font-size: 0.88rem; font-weight: 700; }
+    .pv-more { font: inherit; font-weight: 700; color: var(--link); background: none; border: 0; min-height: 48px; padding: 0 2px; cursor: pointer; }
+    .pv-more:hover { text-decoration: underline; }
+    .pv-more:focus-visible { outline: 2px solid var(--mp-pink); outline-offset: 2px; border-radius: 6px; }
+    .pv-spread { grid-column: 1 / 4; padding: 16px; border-radius: var(--mp-radius); background: var(--bg); border: 1px solid var(--border); }
+    .pv-spread[hidden] { display: none; }
+    .pv-spread > strong { font-weight: 800; }
+    .pv-hist { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin: 12px 0 6px; }
+    .pv-hist span { flex: 1; min-height: 2px; background: #3a3a44; border-radius: 2px 2px 0 0; }
+    .pv-hist span.paid { background: var(--mp-up); }
+    .pv-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .pv-stats div { background: var(--mp-surface); border: 1px solid var(--border); border-radius: var(--mp-radius-sm); padding: 10px 12px; }
+    .pv-stats b { display: block; font-size: 1.05rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .pv-stats span { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .pv-notes { margin-top: 36px; max-width: 780px; }
+    .pv-notes ul { margin: 0; padding-left: 20px; line-height: 1.6; color: #c9c9d2; }
+    .pv-notes li { margin-bottom: 6px; }
+    .pv-notes a { color: var(--link); font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .pv-card .card-img { transition: none; } }
+    /* Narrower than five cards fit: one row that scrolls sideways, faded at the far edge until it reaches the end */
+    @media (max-width: 900px) {
+      .pv-hits { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 29%; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x mandatory;
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+      .pv-hits.at-end { -webkit-mask-image: none; mask-image: none; }
+      .pv-card { scroll-snap-align: start; }
+    }
+    @media (max-width: 640px) {
+      .pv-hero { grid-template-columns: 1fr; padding: 22px; }
+      .pv-big { grid-row: auto; grid-column: 1; text-align: left; margin-top: 10px; }
+      .pv-kinds { grid-row: auto; grid-column: 1; flex-wrap: wrap; gap: 4px 26px; }
+      .pv-controls label { flex: 1 1 100%; }
+      .pv-row { grid-template-columns: 44px 1fr auto; gap: 12px; padding: 14px; }
+      .pv-row-plain { grid-template-columns: 1fr auto; }
+      .pv-row img, .pv-noimg { width: 44px; height: 44px; }
+      .pv-range { grid-column: 1 / 4; }
+      .pv-stats { grid-template-columns: repeat(2, 1fr); }
+      .pv-hits { grid-auto-columns: 44%; }
+    }
 
     /* Developer's updates (posts written in the shop app; formatPost below) */
     .posts { display: flex; flex-direction: column; gap: 18px; }
@@ -570,6 +670,14 @@
         <p>The QR sticker on every card opens its price for today, in every condition. Scan it with your phone's camera or at our table.</p>
       </div>
       <p class="page-more"><a href="/condition-guide">Card condition guide <i data-lucide="arrow-right" aria-hidden="true"></i></a> <a href="/?scan" data-scan>Check a price <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
+    </section>
+    <!-- Pack value (owner's request, Dec 2026): what opening a sealed product is expected to return, from tonight's
+         market prices and published pull rates. pack_values.json is written by pack_values.py from pull_rates.json -->
+    <section data-page="pack-value" data-title="Pack value calculator" hidden>
+      <h1 class="page-title">Pack value calculator</h1>
+      <p class="page-lead">What opening a sealed Pokémon or Magic product is worth on average, from tonight's market prices and published pull rates.</p>
+      <div id="pagePacks"><div class="page-empty">Loading…</div></div>
+      <p class="page-more"><a href="/?scan" data-scan>Check a card's price <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="/how-we-price">How our prices work <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="updates" data-title="Developer's updates" hidden>
       <h1 class="page-title">Developer's updates</h1>
@@ -1112,8 +1220,397 @@
         } else if (PAGE === 'new-arrivals') {
           $('pageNew').innerHTML = (cards.newestArt || []).map(pocket).join('') ||
             '<li class="page-empty">' + (data.cards ? 'Check back soon!' : 'Loading…') + '</li>';
+        } else if (PAGE === 'pack-value') {
+          drawPacks();
         }
       }
+
+      // ---- Pack value (/pack-value): pack_values.json holds each set's booster kinds (Pokémon: one pack; Magic: play,
+      // collector...) with their pull-rate slots and the market prices of the cards each slot can be, its top cards, and
+      // its sealed products with the boosters and promo cards in them (pack_values.py). The maths is here so the "cheap
+      // cards" choice can change it: a booster's value = for each slot, count x (chance of each pick x its average price).
+      var packState = { built: false, code: null, bulk: 0 };
+      var PACK_GAMES = { pokemon: 'Pokémon', magic: 'Magic: The Gathering' };
+      function usd(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function packSets() { return (data.packs && data.packs.sets) || []; }
+      function packSet() {
+        var sets = packSets();
+        for (var i = 0; i < sets.length; i++) if (sets[i].code === packState.code) return sets[i];
+        return sets[0];
+      }
+      function pickName(slot, pick) {
+        if (pick.label) return pick.label;
+        var tidy = { '(': 'Ball pattern', 'TG': 'Trainer Gallery', 'GG': 'Galarian Gallery' };
+        var has = pick.nameHas || pick.numberHas;
+        if (has) return tidy[has] || has.replace(/[()]/g, '').replace(/Poke Ball/, 'Poké Ball').trim();
+        if (Array.isArray(pick.rarity)) return pick.rarity.every(function (r) { return /Reverse Holo/.test(r); }) ? 'Reverse holos' : slot.label;
+        return { C: 'Common', U: 'Uncommon', R: 'Rare', M: 'Mythic rare', L: 'Land', T: 'Token', S: 'Special' }[pick.rarity] || pick.rarity || slot.label;
+      }
+      function pickChance(p) { return p.chance ? Number(p.chance) : p.odds ? 1 / p.odds : 0; }
+      function packMaths(booster, bulk) {
+        var rows = [], value = 0;
+        (booster.slots || []).forEach(function (slot) {
+          var count = Number(slot.count) || 1, taken = 0, rest = null;
+          slot.pick.forEach(function (p) { if (pickChance(p) && p.prices.length) taken += pickChance(p); else if (p.rest) rest = p; });
+          slot.pick.forEach(function (p) {
+            if (!p.prices.length) return;
+            var chance = pickChance(p) || (p === rest ? Math.max(0, 1 - taken) : 0);
+            if (!chance) return;
+            var sum = 0;
+            p.prices.forEach(function (x) { if (x >= bulk) sum += x; });
+            var avg = sum / p.prices.length, perPack = count * chance * avg;
+            value += perPack;
+            rows.push({ name: pickName(slot, p), hit: !!pickChance(p), perSlot: chance, count: count, avg: avg,
+                        perPack: perPack, cards: p.prices.length });
+          });
+        });
+        // The same card type can be in more than one slot (reverse holos, foils): one row each, chances added up
+        var merged = [], byName = {};
+        rows.forEach(function (r) {
+          var m = byName[r.name];
+          if (!m) { m = byName[r.name] = { name: r.name, hit: r.hit, perPack: 0, chancePerPack: 0, pools: [] }; merged.push(m); }
+          m.perPack += r.perPack;
+          m.chancePerPack += r.count * r.perSlot;
+          m.hit = m.hit || r.hit;
+          if (m.pools.indexOf(r.cards) < 0) m.pools.push(r.cards);  // the same cards in two slots count once
+        });
+        merged.forEach(function (m) {
+          m.avg = m.chancePerPack ? m.perPack / m.chancePerPack : 0;  // what one pull of this kind is worth on average
+          m.cards = m.pools.reduce(function (n, c) { return n + c; }, 0);
+        });
+        return { value: value, rows: merged };
+      }
+      // A product's promo cards: every one of them, or one at random (their average)
+      function promoValue(p, bulk) {
+        var cards = (p.promos || []).filter(function (c) { return c.market != null; });
+        if (!cards.length) return 0;
+        var sum = cards.reduce(function (n, c) { return n + (c.market >= bulk ? c.market : 0); }, 0);
+        return p.promoHow === 'random' ? sum / cards.length : sum;
+      }
+      // ---- A product's range: open it many times at random with the same odds and prices. Each kind of booster is
+      // opened BOOSTER_RUNS times once; a product's openings add up boosters drawn from those. Seeded by the set and
+      // the product, so the numbers stay the same every time the page draws (the averages above stay the exact maths).
+      var PACK_RUNS = 2000, BOOSTER_RUNS = 5000, packSpread = {}, boosterRuns = {};
+      function seeded(text) {
+        var h = 2166136261;
+        for (var i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return function () {  // mulberry32
+          h = (h + 0x6D2B79F5) | 0;
+          var t = Math.imul(h ^ (h >>> 15), 1 | h);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function boosterDraw(booster, bulk) {
+        return (booster.slots || []).map(function (slot) {
+          var taken = 0, rest = null, upTo = 0, table = [];
+          slot.pick.forEach(function (p) { if (pickChance(p) && p.prices.length) taken += pickChance(p); else if (p.rest) rest = p; });
+          slot.pick.forEach(function (p) {
+            if (!p.prices.length) return;
+            var chance = pickChance(p) || (p === rest ? Math.max(0, 1 - taken) : 0);
+            if (!chance) return;
+            upTo += chance;
+            table.push({ upTo: upTo, prices: p.prices.map(function (x) { return x >= bulk ? x : 0; }) });
+          });
+          return { count: Number(slot.count) || 1, table: table, total: upTo };
+        });
+      }
+      // What BOOSTER_RUNS boosters of one kind came to, opened one by one
+      function openedBoosters(set, booster, bulk) {
+        var key = set.code + '|' + bulk + '|' + booster.id;
+        if (boosterRuns[key]) return boosterRuns[key];
+        var slots = boosterDraw(booster, bulk), rand = seeded(key), out = new Float64Array(BOOSTER_RUNS);
+        for (var n = 0; n < BOOSTER_RUNS; n++) {
+          var v = 0;
+          for (var s = 0; s < slots.length; s++) {
+            var slot = slots[s];
+            for (var c = 0; c < slot.count; c++) {
+              // Slots whose chances add up to less than 1 (a hit slot): the rest of the time it holds nothing counted
+              var r = rand() * Math.max(1, slot.total);
+              for (var t = 0; t < slot.table.length; t++) {
+                if (r < slot.table[t].upTo) { var pr = slot.table[t].prices; v += pr[Math.floor(rand() * pr.length)]; break; }
+              }
+            }
+          }
+          out[n] = v;
+        }
+        return (boosterRuns[key] = out);
+      }
+      function productSpread(set, p, bulk) {
+        var key = set.code + '|' + bulk + '|' + p.name;
+        if (packSpread[key]) return packSpread[key];
+        var opened = {}, rand = seeded(key), inside = p.boosters || { pack: p.packs }, runs = [];
+        (set.boosters || []).forEach(function (b) { if (inside[b.id]) opened[b.id] = openedBoosters(set, b, bulk); });
+        var promos = (p.promos || []).filter(function (c) { return c.market != null; }).map(function (c) { return c.market >= bulk ? c.market : 0; });
+        for (var n = 0; n < PACK_RUNS; n++) {
+          var v = 0;
+          Object.keys(inside).forEach(function (id) {
+            var pool = opened[id];
+            if (pool) for (var k = 0; k < inside[id]; k++) v += pool[Math.floor(rand() * pool.length)];
+          });
+          if (promos.length) v += p.promoHow === 'random' ? promos[Math.floor(rand() * promos.length)] : promos.reduce(function (a, b) { return a + b; }, 0);
+          runs.push(v);
+        }
+        runs.sort(function (a, b) { return a - b; });
+        function at(q) { return runs[Math.min(runs.length - 1, Math.floor(q * runs.length))]; }
+        var paid = p.market ? runs.filter(function (v) { return v >= p.market; }).length / runs.length : null;
+        return (packSpread[key] = { runs: runs, floor: at(0.1), typical: at(0.5), ceiling: at(0.9), best: at(0.99), paid: paid });
+      }
+      function spreadHtml(r, p) {
+        var lo = r.runs[0], hi = Math.max(r.best, lo + 0.01), bins = 30, counts = [];
+        for (var i = 0; i < bins; i++) counts.push(0);
+        r.runs.forEach(function (v) { counts[Math.min(bins - 1, Math.floor((Math.min(v, hi) - lo) / (hi - lo) * bins))]++; });
+        var most = Math.max.apply(null, counts);
+        return '<strong>' + PACK_RUNS.toLocaleString('en-US') + ' openings of this product</strong>' +
+          '<div class="pv-hist" role="img" aria-label="' + esc('Most openings come to between ' + usd(r.floor) + ' and ' + usd(r.ceiling) +
+            (r.paid != null ? '; ' + chanceText(r.paid) + ' are worth more than the price to buy' : '')) + '">' +
+          counts.map(function (c, i) {
+            return '<span' + (p.market && lo + (hi - lo) * i / bins >= p.market ? ' class="paid"' : '') + ' style="height:' + Math.round(c / most * 100) + '%"></span>';
+          }).join('') + '</div>' +
+          '<div class="pv-ends"><span>' + usd(lo) + '</span><span>' + usd(hi) + '+</span></div>' +
+          '<span class="pv-sub">Each bar is how many openings came to that much' + (p.market ? '; green ones are worth more than the price to buy' : '') + '.</span>' +
+          '<div class="pv-stats">' +
+            '<div><b>' + usd(r.floor) + '</b><span>Unlucky (1 in 10)</span></div>' +
+            '<div><b>' + usd(r.typical) + '</b><span>Typical</span></div>' +
+            '<div><b>' + usd(r.ceiling) + '</b><span>Lucky (1 in 10)</span></div>' +
+            '<div><b>' + usd(r.best) + '</b><span>Best 1 in 100</span></div>' +
+          '</div>';
+      }
+      function rangeHtml(r, p, id) {
+        var scale = Math.max(r.ceiling, p.market || 0) * 1.08 || 1, at = function (v) { return Math.min(100, v / scale * 100); };
+        var mark = p.market ? at(p.market) : null;
+        return '<div class="pv-track"><span class="pv-span" style="left:' + at(r.floor).toFixed(1) + '%;width:' + Math.max(1, at(r.ceiling) - at(r.floor)).toFixed(1) + '%"></span>' +
+            (mark != null ? '<span class="pv-mark' + (mark > 80 ? ' end' : mark < 20 ? ' start' : '') + '" style="left:' + mark.toFixed(1) + '%"><i>▼ ' + usd(p.market) + '</i></span>' : '') + '</div>' +
+          '<div class="pv-ends"><span>Floor <b>' + usd(r.floor) + '</b></span><span>Ceiling <b>' + usd(r.ceiling) + '</b></span></div>' +
+          '<div class="pv-chance"><span>' + (r.paid != null ? chanceText(r.paid) + ' chance to get your money back' : '') + '</span>' +
+          '<button type="button" class="pv-more" aria-expanded="false" aria-controls="' + id + '">See every opening</button></div>';
+      }
+      // Fills in each product's range a few at a time after the page draws; a newer draw stops an older fill
+      var fillToken = 0;
+      function fillRanges(set) {
+        var token = ++fillToken, products = (set.products || []).filter(function (x) { return x.packs; }), i = 0, bulk = packState.bulk;
+        (function next() {
+          if (token !== fillToken) return;
+          var until = performance.now() + 12;
+          while (i < products.length && performance.now() < until) {
+            var row = document.querySelector('.pv-row[data-product="' + i + '"]');
+            if (row) {
+              var id = 'pvSpread' + i;
+              row.querySelector('.pv-range').innerHTML = rangeHtml(productSpread(set, products[i], bulk), products[i], id);
+              var box = document.createElement('div');
+              box.className = 'pv-spread'; box.id = id; box.hidden = true;
+              row.appendChild(box);
+            }
+            i++;
+          }
+          if (i < products.length) setTimeout(next, 0);
+        })();
+      }
+      function chanceText(x) { return x > 0.99 ? 'over 99%' : x < 0.01 ? 'under 1%' : Math.round(x * 100) + '%'; }
+      // A Magic card's treatments in brackets go on their own line: "Llanowar Elves" / "Showcase · Fracture Foil"
+      function cardTitle(name, magic) {
+        if (!magic) return { name: name, extra: '' };
+        var extra = [], plain = String(name || '').replace(/\s*\(([^)]*)\)/g, function (m, x) { if (!/^(foil|\d+)$/i.test(x)) extra.push(x); return ''; });
+        return { name: plain.trim(), extra: extra.join(' · ') };
+      }
+      function drawPacks() {
+        var box = $('pagePacks');
+        if (!data.packs) return;
+        var sets = packSets();
+        if (!sets.length) { box.innerHTML = '<div class="page-empty">Check back soon!</div>'; return; }
+        if (!packState.built) {
+          packState.built = true;
+          var asked = (location.search.match(/[?&]set=([a-z0-9-]+)/i) || [])[1];
+          packState.code = asked && sets.some(function (s) { return s.code === asked; }) ? asked : sets[0].code;
+          var games = Object.keys(PACK_GAMES).filter(function (g) { return sets.some(function (s) { return (s.game || 'pokemon') === g; }); });
+          box.innerHTML =
+            '<div class="pv-controls">' +
+              (games.length > 1 ? '<label>Game<select id="pvGame">' + games.map(function (g) {
+                return '<option value="' + g + '">' + esc(PACK_GAMES[g]) + '</option>';
+              }).join('') + '</select></label>' : '') +
+              '<label class="pv-set">Set<select id="pvSet"></select></label>' +
+              '<label>Cheap cards<select id="pvBulk">' +
+                '<option value="0">Count every card</option>' +
+                '<option value="0.25">Count cards under $0.25 as $0</option>' +
+                '<option value="1">Count cards under $1 as $0</option>' +
+                '<option value="2">Count cards under $2 as $0</option>' +
+              '</select></label>' +
+            '</div><div id="pvBody"></div>';
+          if ($('pvGame')) {
+            $('pvGame').value = packSet().game || 'pokemon';
+            $('pvGame').addEventListener('change', function () {
+              var game = this.value;
+              packState.code = sets.filter(function (s) { return (s.game || 'pokemon') === game; })[0].code;
+              fillPackSets();
+              history.replaceState(null, '', '/pack-value?set=' + encodeURIComponent(packState.code));
+              drawPackBody();
+            });
+          }
+          fillPackSets();
+          $('pvSet').addEventListener('change', function () {
+            packState.code = this.value;
+            history.replaceState(null, '', '/pack-value?set=' + encodeURIComponent(this.value));
+            drawPackBody();
+          });
+          $('pvBulk').addEventListener('change', function () { packState.bulk = Number(this.value) || 0; drawPackBody(); });
+        }
+        drawPackBody();
+      }
+      // The set list for the chosen game, Pokémon sets grouped by era
+      function fillPackSets() {
+        var game = packSet().game || 'pokemon';
+        var eras = { me: 'Mega Evolution', sv: 'Scarlet & Violet', swsh: 'Sword & Shield' }, groups = {}, order = [];
+        packSets().forEach(function (s) {
+          if ((s.game || 'pokemon') !== game) return;
+          var e = game === 'magic' ? 'Magic: The Gathering' : eras[s.era] || 'Other sets';
+          if (!groups[e]) { groups[e] = []; order.push(e); }
+          groups[e].push(s);
+        });
+        $('pvSet').innerHTML = order.map(function (e) {
+          var options = groups[e].map(function (s) {
+            return '<option value="' + esc(s.code) + '"' + (s.code === packState.code ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+          }).join('');
+          return order.length > 1 ? '<optgroup label="' + esc(e) + '">' + options + '</optgroup>' : options;
+        }).join('');
+      }
+      function drawPackBody() {
+        var set = packSet();
+        if (!set) return;
+        var magic = set.game === 'magic', unit = magic ? 'booster' : 'pack';
+        var boosters = (set.boosters || []).map(function (b) { return { b: b, m: packMaths(b, packState.bulk) }; });
+        var value = {};
+        boosters.forEach(function (x) { value[x.b.id] = x.m.value; });
+        var products = (set.products || []).filter(function (p) { return p.packs; });
+        var released = set.released ? new Date(set.released + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '';
+        var conf = magic ? { high: 'Published odds', medium: 'Partly published', low: 'Rough estimate' }[set.confidence]
+          : { high: 'Big study', medium: 'Smaller study', low: 'Rough estimate' }[set.confidence];
+        var first = boosters[0];
+        var art = set.art && /^https:\/\//.test(set.art.image || '') ? set.art : null;
+        var html = '<div class="pv-hero' + (art ? ' has-art' : '') + '">' +
+          (art ? '<span class="pv-art' + (art.crop ? '' : ' card') + '" style="background-image:url(&quot;' + esc(art.image) + '&quot;)" aria-hidden="true"></span>' +
+            '<span class="pv-credit">' + esc(cardTitle(art.card, magic).name + (art.artist ? ' · art by ' + art.artist : '')) + '</span>' : '') +
+          '<h2>' + esc(set.name) + (conf ? '<span class="pv-tag">' + conf + '</span>' : '') + '</h2>' +
+          '<p>' + esc([released, !magic && first && first.b.cards ? first.b.cards + ' cards a pack' : ''].filter(Boolean).join(' · ')) + '</p>' +
+          (boosters.length > 1 ? '<div class="pv-kinds">' + boosters.map(function (x) {
+            return '<div class="pv-big"><strong>' + usd(x.m.value) + '</strong><span>Average ' + esc(x.b.name || 'booster') + '</span></div>';
+          }).join('') + '</div>'
+            : first ? '<div class="pv-big"><strong>' + usd(first.m.value) + '</strong><span>Average value of one pack</span></div>' : '') +
+          '</div>';
+
+        // The 5 most valuable cards a booster can hold, and how rare each one is
+        var boxOf = {};
+        boosters.forEach(function (x) {
+          boxOf[x.b.id] = products.reduce(function (n, p) { return Math.max(n, (p.boosters || { pack: p.packs })[x.b.id] || 0); }, 0) || (magic ? 1 : 36);
+        });
+        if ((set.top || []).length) {
+          html += '<h2 class="pv-h">Top 5 hits<small>The most valuable cards you can pull, and how rare each one is.</small></h2><div class="binder"><div class="pv-hits" id="pvHits">' +
+            set.top.map(function (c, i) {
+              var t = cardTitle(c.name, magic), best = null, lines = [];
+              boosters.forEach(function (x) {
+                var ch = (c.chance || {})[x.b.id];
+                if (!ch) return;
+                var name = magic ? x.b.name + 's' : 'packs';
+                lines.push('1 in ' + Math.round(1 / ch).toLocaleString('en-US') + ' ' + esc(name));
+                var inBox = 1 - Math.pow(1 - ch, boxOf[x.b.id]);
+                if (!best || inBox > best.p) best = { p: inBox, n: boxOf[x.b.id], name: magic ? x.b.name + 's' : 'packs' };
+              });
+              return '<a class="pv-card"' + (c.url ? ' href="' + esc(c.url) + '" target="_blank" rel="noopener"' : '') + '>' +
+                '<span class="pv-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+                '<span class="card-img">' + (c.image ? '<img src="' + esc(c.image) + '" alt="" loading="lazy" decoding="async">' : '') + '</span>' +
+                '<strong>' + esc(t.name) + '</strong><span>' + esc([t.extra || (magic ? pickName({}, { rarity: c.rarity }) : c.rarity)].concat(c.number ? '#' + c.number : []).filter(Boolean).join(' · ')) + '</span>' +
+                '<b>' + usd(c.market) + '</b><span class="pv-odds">' + lines.join('<br>') + '</span>' +
+                (best && best.n > 1 ? '<span>' + chanceText(best.p) + ' chance in ' + best.n + ' ' + esc(best.name) + '</span>' : '') + '</a>';
+            }).join('') + '</div></div>';
+        }
+
+        // Products: their boosters' and promos' value against their market price, and the range one opening can land in
+        html += '<h2 class="pv-h">Sealed products<small>The bar shows where 8 in 10 openings land, from the floor to the ceiling. ▼ is the price to buy.</small></h2>';
+        var setName = new RegExp('^' + set.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*(-\\s*)?', 'i');
+        var kindName = {};
+        boosters.forEach(function (x) { kindName[x.b.id] = x.b.name; });
+        html += products.length ? '<div class="pv-list">' + products.map(function (p) {
+            var inside = p.boosters || { pack: p.packs }, worth = 0, parts = [];
+            Object.keys(inside).forEach(function (id) {
+              var n = inside[id];
+              worth += n * (value[id] || 0);
+              parts.push(magic ? n + ' ' + (kindName[id] || 'booster') + (n === 1 ? '' : 's') : n + ' pack' + (n === 1 ? '' : 's'));
+            });
+            var promo = promoValue(p, packState.bulk);
+            worth += promo;
+            if ((p.promos || []).length) {
+              parts.push((p.promoHow === 'random' ? '1 of ' + p.promos.length + ' promos' : p.promos.map(function (c) { return c.name; }).join(', ') + ' promo') +
+                ' (' + usd(promo) + ')');
+            }
+            var ret = p.market ? worth / p.market : null;
+            // The range is filled in just after the page draws (fillRanges), so a big set doesn't hold the page up
+            var range = '<div class="pv-range"><div class="pv-track"></div><div class="pv-ends"><span>Floor</span><span>Ceiling</span></div>' +
+              '<div class="pv-chance"><span></span></div></div>';
+            return '<div class="pv-row" data-product="' + products.indexOf(p) + '">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" decoding="async">' : '<span class="pv-noimg"></span>') +
+              '<span class="pv-main"><strong>' + esc((magic ? p.name.replace(/^.* - /, '') : p.name.replace(setName, '')) || p.name) + '</strong>' +
+              '<span class="pv-sub">' + esc(parts.join(' + ')) + ' · ' + (p.market ? usd(p.market) + ' to buy' : 'no market price') + '</span></span>' +
+              '<span class="pv-val"><strong>' + usd(worth) + '</strong>' +
+              (ret == null ? '' : '<span class="' + (ret >= 1 ? 'pv-up' : 'pv-down') + '">' + Math.round(ret * 100) + '% back</span>') + '</span>' + range + '</div>';
+          }).join('') + '</div>'
+          : '<div class="page-empty">No sealed products with a market price for this set.</div>';
+
+        // Where each booster's value comes from
+        boosters.forEach(function (x) {
+          var count = products.reduce(function (n, p) { return Math.max(n, (p.boosters || { pack: p.packs })[x.b.id] || 0); }, 0) || (magic ? 1 : 36);
+          var rows = x.m.rows.slice().sort(function (a, b) { return b.perPack - a.perPack; });
+          var top = rows.reduce(function (n, r) { return Math.max(n, r.perPack); }, 0) || 1;
+          var many = count === 1 ? unit : unit + 's';
+          html += '<h2 class="pv-h">Where ' + (boosters.length > 1 ? 'a ' + esc(x.b.name) + '\'s' : 'the') + ' value comes from</h2><div class="pv-list">' +
+            rows.map(function (r) {
+              var c = r.chancePerPack;
+              var odds = r.hit && c < 0.95 ? '1 in ' + (1 / c >= 10 ? Math.round(1 / c).toLocaleString('en-US') : (Math.round(10 / c) / 10)) + ' ' + unit + 's'
+                : c >= 1.5 ? Math.round(c) + ' a ' + unit : c >= 0.995 ? 'every ' + unit : r.hit ? 'almost every ' + unit : 'most ' + unit + 's';
+              var chance = r.hit && c < 0.95 ? (1 - Math.pow(1 - Math.min(1, c), count)) * 100 : 0;
+              var atLeast = chance ? ' · ' + (chance > 99 ? 'over 99' : chance < 1 ? 'under 1' : Math.round(chance)) + '% chance in ' + count + ' ' + many : '';
+              return '<div class="pv-row pv-row-plain"><span class="pv-main"><strong>' + esc(r.name) + '</strong>' +
+                '<span class="pv-sub">' + odds + ' · ' + r.cards + ' card' + (r.cards === 1 ? '' : 's') + ', ' + usd(r.avg) + ' average' + atLeast + '</span>' +
+                '<span class="pv-bar" style="width:' + Math.max(1, Math.round(r.perPack / top * 100)) + '%"></span></span>' +
+                '<span class="pv-val"><strong>' + usd(r.perPack) + '</strong><span class="pv-sub">per ' + unit + '</span></span></div>';
+            }).join('') + '</div>';
+        });
+
+        // How it's worked out, and where the pull rates come from
+        var sources = (set.sources || []).filter(function (s) { return s && /^https:\/\//.test(s.url || ''); });
+        var notes = Array.isArray(set.notes) ? set.notes.join(' ') : set.notes || '';
+        html += '<div class="pv-notes page-card page-text"><h2 class="pv-h" style="margin-top:6px">How this is worked out</h2><ul>' +
+          '<li>Each card type\'s average TCGplayer market price, updated every night, times how often it\'s pulled. It\'s an average over many ' + unit + 's: one box can land well above or below it.</li>' +
+          '<li>The floor and ceiling come from opening each product ' + PACK_RUNS.toLocaleString('en-US') + ' times at random with the same odds and prices: 1 in 10 openings came in under the floor, 1 in 10 over the ceiling. The top hits\' odds assume every card of a rarity is equally likely.</li>' +
+          '<li>Counted: the booster ' + unit + 's and the promo cards a product lists on the box. Not counted: decks, coins, dice, sleeves and other extras. ' +
+            (magic ? 'Boxes and bundles hold ordinary boosters: nothing extra is promised in a box.' : 'English booster boxes and Elite Trainer Boxes have no guaranteed hits: their packs pull like any other.') + '</li>' +
+          '<li>Market price is what cards sell for, not what a store will pay for them. ' + (magic ? 'Most commons and uncommons' : 'Most commons and uncommons') + ' are hard to sell one at a time: pick "Count cards under $1 as $0" for a more cautious number.</li>' +
+          (sources.length ? '<li>' + (magic ? 'Booster contents' : 'Pull rates') + ': ' + sources.map(function (s) {
+            return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title || 'source') + '</a>' + (s.packs ? ' (' + Number(s.packs).toLocaleString('en-US') + '+ packs)' : '');
+          }).join(', ') + '.' + (notes ? ' ' + esc(notes) : '') + '</li>' : '') +
+          (magic ? '<li>Wizards of the Coast publishes what each kind of booster holds and how often; the averages here use those numbers.</li>'
+            : '<li>Pokémon doesn\'t publish pull rates; these come from fans and stores opening thousands of packs and counting.</li>') +
+          (art ? '<li>Art at the top: ' + esc(cardTitle(art.card, magic).name) + (art.artist ? ' by ' + esc(art.artist) : '') + ', from ' +
+            (magic ? '<a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>' : '<a href="https://pokemontcg.io" target="_blank" rel="noopener">pokemontcg.io</a>') + '.</li>' : '') + '</ul></div>';
+        $('pvBody').innerHTML = html;
+        fillRanges(set);
+        var hits = $('pvHits');
+        if (hits) {
+          var edge = function () { hits.classList.toggle('at-end', hits.scrollLeft + hits.clientWidth >= hits.scrollWidth - 4); };
+          hits.addEventListener('scroll', edge, { passive: true });
+          edge();
+        }
+      }
+      // "See every opening": draws a product's spread when it's first opened
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.pv-more');
+        if (!btn) return;
+        var row = btn.closest('.pv-row'), box = $(btn.getAttribute('aria-controls')), set = packSet();
+        var p = (set.products || []).filter(function (x) { return x.packs; })[Number(row.getAttribute('data-product'))];
+        if (!box || !p) return;
+        var open = box.hidden;
+        if (open && !box.innerHTML) box.innerHTML = spreadHtml(productSpread(set, p, packState.bulk), p);
+        box.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Hide' : 'See every opening';
+      });
 
       function time(t) {
         // Digits only: the result goes into the page as HTML
@@ -1191,6 +1688,7 @@
         $('menuBox-resources').innerHTML =
           link('/condition-guide', '<span>Card condition guide<span class="menu-sub">What NM, LP, MP, HP and DMG mean</span></span>') +
           link('/how-we-price', '<span>How our prices work</span>') +
+          link('/pack-value', '<span>Pack value calculator<span class="menu-sub">What opening sealed Pokémon or Magic returns</span></span>') +
           '<div class="menu-sep"></div>' + link(SCAN, '<span>Check a price</span>');
       }
       // The custom item categories (kms-app's KMSSales.ITEM_CATEGORIES): Packs = the two pack ones, Supplies = the rest
@@ -1243,6 +1741,7 @@
       load('home_kms.json', 'settings');
       load('home_kms_cards.json', 'cards');
       if (PAGE === 'updates') load('dev_updates.json', 'updates');
+      if (PAGE === 'pack-value') load('pack_values.json', 'packs');
     })();
   </script>
   <script>
