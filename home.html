@@ -185,12 +185,14 @@
     .promo-links a:hover { text-decoration: underline; }
 
     /* ---------- The website's own pages (contact, schedule, guides, new arrivals) ---------- */
-    .page { max-width: 960px; margin: 0 auto; padding: 8px 24px 24px; }
-    .page-title { display: flex; align-items: center; gap: 12px; margin: 34px 0 6px; font-size: 2rem; font-weight: 900; font-style: italic; letter-spacing: -0.035em; line-height: 1.15; }
-    .page-title::before { content: ""; flex: 0 0 auto; width: 5px; height: 1em; border-radius: 3px; background: var(--mp-red); }
-    .page-lead { margin: 0 0 22px; color: var(--muted); font-size: 1.02rem; }
-    .page-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 6px 22px; }
-    .page-text { padding: 18px 22px; }
+    /* Same 1200px column as the homepage so the page lines up with the wordmark; the soft red glow echoes the app strip */
+    .page { max-width: 1200px; margin: 0 auto; padding: 8px 24px 24px; }
+    .subpage #main { background: radial-gradient(640px 300px at 0 0, rgba(224, 48, 76, 0.16), transparent 70%) no-repeat; }
+    .page-title { margin: 48px 0 10px; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; font-style: italic; letter-spacing: -0.045em; line-height: 1.05; }
+    .page-lead { margin: 0 0 28px; color: #c9c9d2; font-size: 1.06rem; max-width: 62ch; }
+    .page-card { background: linear-gradient(180deg, var(--mp-surface-2), #141418); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 6px 22px; }
+    .page-text, .site-form, [data-page="feature-request"] .page-card, [data-page="beta"] .page-card, .posts { max-width: 780px; }
+    .page-text { padding: 22px 26px; }
     .page-text p { margin: 0 0 12px; line-height: 1.6; }
     .page-text p:last-child { margin-bottom: 0; }
     .page-text.legal h2 { margin: 22px 0 6px; font-size: 1.08rem; font-weight: 800; }
@@ -198,49 +200,52 @@
     .page-text.legal ul { margin: 0 0 12px; padding-left: 22px; line-height: 1.6; }
     .page-text.legal li { margin-bottom: 4px; }
     .page-text.legal a { color: var(--link); font-weight: 600; }
-    .page-more { margin: 22px 0 0; display: flex; gap: 22px; flex-wrap: wrap; }
-    .page-more a { color: var(--link); font-weight: 700; text-decoration: none; }
+    .page-more { margin: 26px 0 0; display: flex; gap: 6px 22px; flex-wrap: wrap; }
+    .page-more a { color: var(--link); font-size: 15px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+    .page-more a svg { width: 16px; height: 16px; }
     .page-more a:hover { text-decoration: underline; }
     .page-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .contact-tile { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--mp-radius-lg); text-decoration: none; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); transition: transform 0.15s ease, border-color 0.15s ease; }
-    a.contact-tile:hover { transform: translateY(-2px); border-color: #3d3d47; }
-    .contact-icon { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 77, 103, 0.12); color: var(--mp-pink); }
+    .contact-tile { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: var(--mp-radius-lg); text-decoration: none; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); transition: transform 0.15s ease, border-color 0.15s ease; }
+    a.contact-tile:hover { transform: translateY(-2px); border-color: rgba(255, 77, 103, 0.45); }
+    .contact-icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 77, 103, 0.12); color: var(--mp-pink); }
     .contact-icon svg { width: 22px; height: 22px; }
     .contact-tile strong { display: block; font-size: 1.02rem; }
-    .contact-tile span span { color: var(--muted); font-size: 0.9rem; word-break: break-word; }
+    .contact-tile > span:last-child { min-width: 0; }
+    .contact-tile span span { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+    #pageContact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
     .contact-wide { grid-column: 1 / -1; }
     .show-list { display: flex; flex-direction: column; gap: 16px; }
-    .show-row { display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 18px; border-radius: var(--mp-radius-lg); color: #fff; scroll-margin-top: 130px; border: 1px solid var(--border); background: radial-gradient(120% 90% at 0% 100%, rgba(224, 48, 76, 0.3), rgba(224, 48, 76, 0) 60%), linear-gradient(160deg, var(--panel-top), var(--panel-bottom)); }
+    .show-row { display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 18px; border-radius: var(--mp-radius-lg); color: var(--text); scroll-margin-top: 130px; border: 1px solid var(--border); background: radial-gradient(90% 120% at 0% 0%, rgba(224, 48, 76, 0.16), transparent 60%), linear-gradient(180deg, var(--mp-surface-2), #141418); }
     .show-row:target { outline: 3px solid var(--mp-pink); outline-offset: 3px; }
     .show-row h2 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 800; }
-    .show-row p { margin: 0 0 4px; color: rgba(255, 255, 255, 0.78); }
-    .show-row p strong { color: #fff; }
-    .show-cal { flex: 0 0 auto; width: 76px; align-self: start; border-radius: 12px; overflow: hidden; background: #fff; color: #121214; text-align: center; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+    .show-row p { margin: 0 0 4px; color: var(--muted); }
+    .show-row p strong { color: var(--text); }
+    .show-cal { flex: 0 0 auto; width: 76px; align-self: start; border-radius: 12px; overflow: hidden; background: var(--mp-bg); border: 1px solid var(--border); color: var(--text); text-align: center; transform: rotate(-3deg); }
     .show-cal span { display: block; background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 0; }
     .show-cal strong { display: block; font-size: 1.7rem; font-weight: 900; padding: 2px 0 4px; }
     .show-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .panel-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; font-weight: 700; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
-    .panel-link:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.7); }
+    .panel-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: var(--mp-radius); border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+    .panel-link:hover { background: var(--bg-soft); border-color: #3d3d47; }
     /* Our apps (/apps): one card per app, its download and web buttons below */
     .app-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .app-tile { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: var(--mp-radius-lg); background: var(--bg-soft); border: 1px solid var(--border); }
+    .app-tile { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 22px; background: var(--bg-soft); border: 1px solid var(--border); }
+    .app-tile:first-child { background: radial-gradient(120% 140% at 0% 0%, rgba(224, 48, 76, 0.22), transparent 55%), var(--bg-soft); }
     .app-head { display: flex; align-items: center; gap: 14px; }
     .app-icon { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; overflow: hidden; background: var(--red); color: #fff; }
     .app-icon img { width: 100%; height: 100%; object-fit: cover; }
     .app-icon svg { width: 30px; height: 30px; }
-    .app-head h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .app-head h2 { margin: 0; font-size: 1.4rem; font-weight: 900; font-style: italic; letter-spacing: -0.03em; }
     .app-tag { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--tile); color: var(--muted); font-size: 0.8rem; font-weight: 700; }
     .app-tile p { margin: 0; color: var(--muted); line-height: 1.55; }
     .app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
     .app-links .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; box-shadow: none; }
     .page-empty { padding: 28px; text-align: center; color: var(--muted); background: var(--bg-soft); border: 1px dashed #3a3a44; border-radius: var(--mp-radius-lg); list-style: none; grid-column: 1 / -1; }
-    #pageNew { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 
     /* Developer's updates (posts written in the shop app; formatPost below) */
     .posts { display: flex; flex-direction: column; gap: 18px; }
-    .post { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 20px 24px; scroll-margin-top: 130px; }
+    .post { background: linear-gradient(180deg, var(--mp-surface-2), #141418); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); padding: 24px 28px; scroll-margin-top: 130px; }
     .post-date { display: inline-block; margin-bottom: 6px; color: var(--mp-pink); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-    .post h2 { margin: 0 0 10px; font-size: 1.35rem; font-weight: 900; line-height: 1.25; }
+    .post h2 { margin: 0 0 12px; font-size: 1.5rem; font-weight: 900; font-style: italic; letter-spacing: -0.03em; line-height: 1.2; }
     .post-body { line-height: 1.65; overflow-wrap: anywhere; }
     .post-body > :last-child { margin-bottom: 0; }
     .post-body p { margin: 0 0 12px; }
@@ -250,8 +255,9 @@
     .post-body hr { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
     .post-body a { color: var(--link); font-weight: 700; }
     .post-body code { background: var(--tile); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
-    .post-tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.74em; font-weight: 800; color: #fff; background: #555; vertical-align: 1px; }
-    .post-tag-new { background: #19692c; } .post-tag-fixed { background: #16409b; } .post-tag-improved { background: #3d2391; } .post-tag-soon { background: #9a5b00; }
+    .post-tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.74em; font-weight: 800; color: var(--text); background: rgba(255, 255, 255, 0.1); vertical-align: 1px; }
+    .post-tag-new { color: #5ee39a; background: rgba(52, 211, 153, 0.14); } .post-tag-fixed { color: #8ab8ff; background: rgba(96, 165, 250, 0.14); }
+    .post-tag-improved { color: #c4adff; background: rgba(167, 139, 250, 0.14); } .post-tag-soon { color: var(--mp-gold); background: rgba(245, 196, 81, 0.14); }
 
     /* The App menu's forms (feature request, beta access) */
     .site-form { display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; }
@@ -288,11 +294,11 @@
     .flip-wrap figcaption strong { display: block; font-size: 1.02rem; }
     .flip-wrap figcaption span { color: var(--muted); font-size: 0.88rem; }
     .cond-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .cond-box { --c: #555; background: var(--bg-soft); border: 2px solid var(--c); border-radius: 16px; overflow: hidden; }
-    .cond-box h2 { margin: 0; padding: 10px 14px; background: var(--c); color: #fff; text-align: center; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.01em; }
+    .cond-box { --c: #555; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--mp-radius-lg); overflow: hidden; }
+    .cond-box h2 { margin: 0; padding: 12px 16px; background: var(--c); color: #fff; text-align: center; font-size: 1.3rem; font-weight: 900; font-style: italic; letter-spacing: -0.02em; }
     .cond-box > div { padding: 14px 18px 16px; }
     .cond-tag { display: table; margin: 0 auto 8px; padding: 2px 12px; border-radius: 5px; background: var(--c); color: #fff; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-    .cond-box p { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 2px solid var(--c); text-align: center; font-weight: 600; line-height: 1.4; }
+    .cond-box p { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); text-align: center; font-weight: 600; line-height: 1.4; }
     .cond-box ul { margin: 0; padding: 0; list-style: none; }
     .cond-box li { position: relative; padding-left: 20px; margin: 0 0 6px; font-size: 0.93rem; line-height: 1.4; }
     .cond-box li::before { content: ""; position: absolute; left: 2px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
@@ -355,7 +361,6 @@
       .price { font-size: 21px; }
       .price-row { flex-direction: column; align-items: flex-start; }
       .pockets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #pageNew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .mp-section-head { align-items: flex-start; }
       .mp-section-head h2 { font-size: 21px; }
       .app-promo { padding: 24px 20px; }
@@ -555,7 +560,7 @@
           <span class="cond-tag">Key details</span><ul><li>May have major border wear, scratching or scuffing</li><li>May have bends, tears, splitting, or other damage that impacts the card&rsquo;s integrity</li><li>May have foreign substances such as food or liquid</li><li>Corners may be heavily worn, frayed, or rounded</li><li>Surface may have deep scratches, stains, or discoloration</li></ul>
         </div></section>
       </div>
-      <p class="page-more"><a href="/how-we-price">How our prices work →</a></p>
+      <p class="page-more"><a href="/how-we-price">How our prices work <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="how-we-price" data-title="How our prices work" hidden>
       <h1 class="page-title">How our prices work</h1>
@@ -564,13 +569,13 @@
         <p>Played cards use TCGplayer's market price for that condition when there is one. When there isn't, our staff price the card by hand, and some show "Ask staff" until they do.</p>
         <p>The QR sticker on every card opens its price for today, in every condition. Scan it with your phone's camera or at our table.</p>
       </div>
-      <p class="page-more"><a href="/condition-guide">Card condition guide →</a> <a href="/?scan" data-scan>Check a price →</a></p>
+      <p class="page-more"><a href="/condition-guide">Card condition guide <i data-lucide="arrow-right" aria-hidden="true"></i></a> <a href="/?scan" data-scan>Check a price <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="updates" data-title="Developer's updates" hidden>
       <h1 class="page-title">Developer's updates</h1>
       <p class="page-lead">What's new in our shop app.</p>
       <div class="posts" id="pageUpdates"><div class="page-empty">Loading…</div></div>
-      <p class="page-more"><a href="/feature-request">Suggest a feature →</a></p>
+      <p class="page-more"><a href="/feature-request">Suggest a feature <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="feature-request" data-title="Feature request" hidden>
       <h1 class="page-title">Feature request</h1>
@@ -591,7 +596,7 @@
           <button class="btn btn-red" type="submit">Send my idea</button>
         </form>
       </div>
-      <p class="page-more"><a href="/updates">Developer's updates →</a></p>
+      <p class="page-more"><a href="/updates">Developer's updates <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="beta" data-title="Request beta access" hidden>
       <h1 class="page-title">Request beta access</h1>
@@ -607,7 +612,7 @@
           <button class="btn btn-red" type="submit">Request access</button>
         </form>
       </div>
-      <p class="page-more"><a href="/updates">Developer's updates →</a></p>
+      <p class="page-more"><a href="/updates">Developer's updates <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <!-- Terms and privacy for the shop app's paying vendor shops (GOALS.md A2b, Dec 2026). Written from the T7 (tax) and
          T8 (legal) research; plain English on purpose. When a promise here changes (price, grace period, how long data
@@ -668,7 +673,7 @@
         <h2>17. Contact</h2>
         <p>Email <a href="mailto:kantomisplaysociety@gmail.com">kantomisplaysociety@gmail.com</a>.</p>
       </div>
-      <p class="page-more"><a href="/privacy">Privacy policy →</a></p>
+      <p class="page-more"><a href="/privacy">Privacy policy <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="privacy" data-title="Privacy policy" hidden>
       <h1 class="page-title">Privacy policy</h1>
@@ -713,7 +718,7 @@
         <h2>Changes and contact</h2>
         <p>We'll post any change here, and email shops about changes that matter at least 30 days ahead. Questions or requests: <a href="mailto:kantomisplaysociety@gmail.com">kantomisplaysociety@gmail.com</a>.</p>
       </div>
-      <p class="page-more"><a href="/terms">Terms of service →</a></p>
+      <p class="page-more"><a href="/terms">Terms of service <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="apps" data-title="Our apps" hidden>
       <h1 class="page-title">Our apps</h1>
@@ -744,13 +749,13 @@
           </div>
         </article>
       </div>
-      <p class="page-more"><a href="/updates">Developer's updates →</a></p>
+      <p class="page-more"><a href="/updates">Developer's updates <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
     <section data-page="new-arrivals" data-title="New arrivals" hidden>
       <h1 class="page-title">Newest Illustration Rares in stock</h1>
       <p class="page-lead">The latest Illustration Rares and Special Illustration Rares to join our stock. Tap a card for its price in every condition.</p>
-      <ul class="pockets" id="pageNew"></ul>
-      <p class="page-more"><a href="/stock?type=cards">See all our singles →</a></p>
+      <div class="binder"><ul class="pockets" id="pageNew"></ul></div>
+      <p class="page-more"><a href="/stock?type=cards">See all our singles <i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
     </section>
   </main>
   </div>
