@@ -26432,7 +26432,7 @@
       "DMG": 3.88
     },
     "tcg-556444": {
-      "LP": 5.99,
+      "LP": 6.0,
       "MP": 5.96,
       "HP": 4.18
     },
@@ -33052,6 +33052,6 @@
     "outOfOrder": 707
   },
   "plan": "starter",
-  "lastAttempt": "2026-12-29T16:11:41+00:00",
+  "lastAttempt": "2026-12-29T17:14:57+00:00",
   "lastProblem": "JustTCG HTTP 400: {\"error\":\"Batch request exceeds maximum allowed limit of 20 for your plan.\",\"code\":\"INVALID_REQUEST\"}"
 }
