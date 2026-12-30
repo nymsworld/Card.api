@@ -77,7 +77,7 @@ How the other projects in `C:\Users\nmartin\Documents\GitHub` relate (from files
 | **Cloudflare Turnstile** | Bot check on forms (`challenges.cloudflare.com` allowed in headers) | Keys unsure (likely in the kms-app/Cloudflare settings) | Unsure. |
 | **Domain kantomisplay.cc** | The shop's address | registrar login: unsure which registrar | Keep registrar login safe; unsure otherwise. |
 
-How the website is deployed to Cloudflare Pages: **unsure**. There is no deploy workflow in `.github/`, and no wrangler.toml, so it is most likely Cloudflare's own "connect to GitHub" automatic deploy on each push to `main` (check Cloudflare dashboard > Workers & Pages > the project; `card-api.pages.dev` is mentioned in commit history as the old address). Verify this in the dashboard before relying on it.
+The website is deployed by Cloudflare Pages (project `card-api`) on each push to `main`, **except commits that say `[skip ci]`**, which is every price run's. So files served from kantomisplay.cc itself (not data.kantomisplay.cc or GitHub) are as old as the last normal commit. To remove a data file from the site, push a commit without `[skip ci]` afterwards. `condition_market.json` (JustTCG's prices) is private since Dec 30, 2026 and must not be served there.
 
 ## 5. Tools to install on a fresh PC
 
