@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T23:50:58.031Z",
+ "updatedAt": "2026-12-31T14:09:34.392Z",
  "shops": {
   "kms": {
    "name": "Kanto Misplay Society",
@@ -16,14 +16,6 @@
    "slug": "gg",
    "color": "#fbdcdc",
    "logo": "gg-logo.png"
-  },
-  "v-a2test": {
-   "name": "A2 Test Shop",
-   "shortName": "A2 Test",
-   "code": "TST",
-   "slug": "a2-test",
-   "color": "#0d9488",
-   "logo": "shop-logos/v-a2test.png"
   }
  }
 }
